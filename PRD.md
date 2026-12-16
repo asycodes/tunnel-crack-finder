@@ -109,16 +109,19 @@ Each fills an undefined detail of a **confirmed** BR so design can proceed, and 
 
 | ID | Assumption | For | Question |
 |---|---|---|---|
-| WA-01 | **Generic tunnel:** a single bore with a path where people normally walk. Cross-section and distance to surface are `UNVERIFIED`. | BR-05 | Q-05a–b |
+| WA-01 | **Generic tunnel:** a single bore with a path where people normally walk. **Width 2 m** (author, 2026-12-17). Height, and so the distance to the ceiling, is `UNVERIFIED`. | BR-05 | Q-05a–b |
 | WA-02 | The device **may carry its own light**. Ambient light is treated as near zero. | BR-02 | Q-02a–b |
 | WA-03 | The surface is a concrete or shotcrete lining. Other materials are `UNVERIFIED`. | BR-01 | Q-01c |
-| WA-04 | "Any form of crack" means any visible linear discontinuity, whatever its orientation or pattern. The **minimum width is a parameter** (`min_crack_width_mm`, `initial`) until the customer gives one. | BR-01 | Q-01a–b |
-| WA-05 | Severity uses a **proposed** ordinal scale (§7.3). Width in mm only where a known scale exists; otherwise `width_mm` is empty. | BR-03 | Q-03a–c |
+| WA-04 | "Any form of crack" means any visible linear discontinuity, whatever its orientation or pattern. The **minimum width is a parameter** (`min_crack_width_mm`, `initial`) until the customer gives one; the author's working value is **2 mm** (2026-12-17). | BR-01 | Q-01a–b |
+| WA-05 | Severity uses a **proposed** ordinal scale (§7.3) **based on crack size** (author, 2026-12-17), so it needs width and length in mm and a known scale. Without a scale, `width_mm` and the size-based severity are empty. | BR-03 | Q-03a–c |
 | WA-06 | The VLM grades and describes cracks the detector has already found. It does not do per-frame detection. | BR-04 | Q-04a–b |
 | WA-07 | Inspection completes with no connection; the tunnel connection is used for sync and upload to the platform. | BR-07, BR-13 | Q-07a–c |
 | WA-09 | Personas A and B in §3 | KIV-03 | Q-K3 |
 | WA-10 | BR-06 and BR-10 are taken at face value but checked as risks on the first footage. BR-10 is in tension with BR-11. | BR-06, BR-10 | Q-06, Q-10 |
 | WA-11 | **Walls, floor and ceiling are all in scope**, wherever the user points the camera. Distance varies and coverage depends on the user. Areas not seen are reported as not inspected. | BR-05 | Q-05c |
+| WA-12 | The VLM runs **on the device** (author, 2026-12-17). | BR-04, BR-09 | Q-04b |
+| WA-13 | Crack position is given as **map coordinates** with a target error of **±0.5 m** (author, 2026-12-17). The surface (left wall, right wall, ceiling, floor) is determined from the image. | BR-12 | Q-12a–b |
+| WA-14 | BR-15 is a **soft target**: a carried system close to the reference is acceptable, and an **off-the-shelf phone** is acceptable (author, 2026-12-17). "Close" has no tolerance yet. | BR-15 | Q-15a, Q-15c |
 
 ---
 
@@ -363,8 +366,8 @@ Mirrored in `requirements/open_questions.md` (to be created). **Blocking** = nee
 | Q-03b | Does severity need crack width in mm, or is a visual grade enough? | BR-03 | **Yes** | WA-05 |
 | Q-03c | Can you share cracks you have already graded? | BR-03 | No | KIV-06 |
 | Q-04a | What should the VLM do: detect, grade, describe, or answer questions? | BR-04 | **Yes** | WA-06 |
-| Q-04b | Must the VLM run on the device, or may it run on a server over the tunnel connection? | BR-04, BR-07 | **Yes** | WA-06 |
-| Q-05a | Tunnel shape and size (width, height or diameter)? | BR-05 | **Yes** | WA-01 |
+| Q-04b | Must the VLM run on the device, or may it run on a server over the tunnel connection? | BR-04, BR-07 | **Yes** | WA-06, WA-12 |
+| Q-05a | Tunnel shape and size (width, height or diameter)? We currently assume a width of 2 m: please confirm or correct it, and give the height. | BR-05 | **Yes** | WA-01 |
 | Q-05b | Where do people walk, and how far is that from the walls and the ceiling? | BR-05 | **Yes** | WA-01 |
 | Q-05c | Confirm that walls, floor and ceiling are all in scope | BR-05 | No | WA-11 |
 | Q-05d | How long may one 1 km inspection take? Normal walking pace? | BR-05 | No | — |
@@ -379,14 +382,14 @@ Mirrored in `requirements/open_questions.md` (to be created). **Blocking** = nee
 | Q-10 | Please restate "no similar-looking objects", given spalling is present (BR-11) | BR-10 | **Yes** | WA-10 |
 | Q-11a | Should spalling be ignored, or reported as its own class? | BR-11 | **Yes** | — |
 | Q-11b | Are there other look-alikes to separate (joints, stains, cables, markings)? | BR-11 | No | — |
-| Q-12a | How accurate must a crack's position be? | BR-12 | **Yes** | — |
-| Q-12b | Coordinates (latitude/longitude) or distance along the tunnel from an entrance? Is there a surveyed tunnel line or chainage markers? | BR-12 | **Yes** | — |
+| Q-12a | How accurate must a crack's position be? | BR-12 | **Yes** | WA-13 |
+| Q-12b | Coordinates (latitude/longitude) or distance along the tunnel from an entrance? Is there a surveyed tunnel line or chainage markers? | BR-12 | **Yes** | WA-13 |
 | Q-13a | Who uses the platform, and where is it hosted (your servers, cloud)? | BR-13 | No | — |
 | Q-13b | Should the platform follow the same crack across repeat inspections? | BR-13 | **Yes** | — |
 | Q-14a | What is the maximum delay for a live alert? | BR-14 | **Yes** | — |
 | Q-14b | Sound, vibration, screen, or a mix? | BR-14 | No | — |
-| Q-15a | How close to an iPhone 13 must the size and weight be: a hard limit or a target, and with what tolerance? | BR-15 | **Yes** | — |
-| Q-15c | Is an off-the-shelf phone acceptable, or must it be a dedicated device? | BR-15 | No | — |
+| Q-15a | How close to an iPhone 13 must the size and weight be: a hard limit or a target, and with what tolerance? | BR-15 | **Yes** | WA-14 |
+| Q-15c | Is an off-the-shelf phone acceptable, or must it be a dedicated device? | BR-15 | No | WA-14 |
 | Q-K3 | Who uses the device and the results, and what should they receive besides the platform? | KIV-03 | No | WA-09 |
 | Q-K4 | Do you have a specific VLM in mind? | KIV-04 | No | — |
 | Q-K5 | When the user gets an alert, what should they do? | KIV-05 | No | — |
