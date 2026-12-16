@@ -29,7 +29,7 @@ Request: $ARGUMENTS
 3. When a BR changes, list every TR, decision and research file that depends on it and say what must be rechecked. Do not rewrite those files without asking.
 4. Run the check and fix every error:
    `uv run python .claude/skills/requirement/scripts/check_register.py`
-5. If a BR or KIV row changed, update the digest in `CLAUDE.md` to match.
+5. If a BR or KIV row changed, update the digest in `PRD.md` §4 to match.
 
 ## Report
 State the rows changed (old → new), what is affected downstream, and any question it opens.

@@ -1,59 +1,68 @@
-# Product Requirements Document: Wearable / Handheld Tunnel Crack Inspection
+# Product Requirements Document: Handheld / Wearable Tunnel Crack Inspection
 
-Author: **Muhammad Asyraf Bin Omar** · Status: **Draft v1 (working baseline)** · Audience: internal (project team and author) · Current phase: **1 → 2** (see `CLAUDE.md`)
+Author: **Muhammad Asyraf Bin Omar** · Status: **Draft v2** · Audience: internal (project team and author) · Current phase: **Discover → Define** (see `CLAUDE.md`)
 
-> **How to read this document.** The customer's requirements are ambiguous. This PRD keeps four kinds of statement apart and labels every one:
+> **How to read this document.** This PRD says *what* we build and *why*. How Claude works on it is in `CLAUDE.md`. The customer's requirements are ambiguous, so every statement here carries one of four labels:
 >
 > | Label | Meaning | Can a TR be derived from it? |
 > |---|---|---|
-> | `BR-*` **Confirmed** | The customer said it. Wording is kept as given. | Yes |
-> | `KIV-*` **Unconfirmed (Keep In View)** | Asked for or implied, but not confirmed by the customer. | **No** (CLAUDE.md rule 2). Can only be named as KIV. |
-> | `WA-*` **Working assumption** | Our placeholder for an undefined detail of a *confirmed* BR, so that design work can proceed. Replaced as soon as the customer answers. | Only as a provisional TR, marked `WA-dependent` |
+> | `BR-*` **Confirmed** | The customer said it. Wording kept as given in the register. | Yes |
+> | `KIV-*` **Unconfirmed (Keep In View)** | Raised or implied, not confirmed by the customer. | **No** (CLAUDE.md rule 2). Named only as KIV. |
+> | `WA-*` **Working assumption** | Our placeholder for an undefined detail of a *confirmed* BR, so work can proceed. Replaced when the customer answers. | Only as a provisional TR, marked `WA-dependent` |
 > | `UNVERIFIED` | A number or claim with no customer statement, cited datasheet/paper, or saved measurement behind it. | Never quoted as a result |
 >
-> The open questions for the customer are in Section 17. `requirements/register.csv` is the source of truth once it exists. If this document and the register differ, the register wins.
+> `requirements/register.csv` is the source of truth. If this document and the register differ, the register wins. Open questions for the customer are in §17.
 
 ---
 
 ## 1. Executive Summary
 
-The product is a lightweight inspection device that a person carries or wears while walking through a **1 km tunnel in low light**. It records the tunnel surface, **detects cracks of any form**, and **classifies their severity**. A **vision-language model (VLM)** is part of the solution. Live detection on the device is **preferred but not mandatory**.
+A person carries or wears a lightweight device through a **1 km tunnel in low light**. The device **detects cracks of any form**, **tells them apart from similar damage such as spalling**, **classifies their severity**, **alerts the person live**, and **tags each crack with a position**. A **vision-language model (VLM)** is part of the solution. Results feed a **software platform that monitors the detected cracks**. The device should be **similar in size and weight to an iPhone 13**. Running detection on the device itself is **preferred, not mandatory**.
 
-Because the customer's requirements are still ambiguous, this PRD sets out a **working baseline (v1)** for hardware, software and how they fit together. Its purpose is to let research, feasibility tests and planning start now. **The baseline is not a G3 decision.** The G3 hardware and software choices must be recorded in `decisions/` and backed by measured values from an evaluation unit, or by the author's written acceptance of the risk (CLAUDE.md rule 5).
+The size and weight targets (BR-15) are hardware specifications for the whole system, which must be light and holdable. They do not prescribe a product type; §7.1 lists the hardware concepts compared in Develop.
 
-**MVP (P0) goal:** recorded video in, one record per physical crack out (with evidence image and proposed severity), end to end on the chosen edge device. Live alerts while walking and VLM tuning come after P0 works.
+**MVP (P0) goal:** recorded video in, one record per physical crack out (evidence image, proposed severity, position with its source and error), end to end on the chosen device. Distillation, tracking improvements and VLM tuning (P1) come after P0 works.
+
+**Deliverables, in order:**
+1. **Business requirements**: what the customer confirmed (`requirements/register.csv`, `BR-*` rows).
+2. **Requirement gaps**: the missing details, as questions ready to send to the customer (`requirements/open_questions.md`, mirrored in §17).
+3. **Technical requirements**: hardware first, then the software that fits it (`TR-*` rows, `research/`, `decisions/`).
+4. **Designs**: hardware (`design/hardware/`), software (`design/software/`) and the interface between them (`design/interfaces.md`).
+5. **Supporting reports**: one per double diamond phase (`docs/`), every design choice traced to a requirement.
 
 ---
 
 ## 2. Mission
 
-**Mission statement:** let one person cover a 1 km tunnel on foot and come out with a reliable, traceable list of cracks and their severity, without heavy equipment and without depending on good lighting.
+**Mission statement:** enable one person to inspect a 1 km tunnel on foot with a handheld device, producing a located and traceable list of cracks with their severity, in low light and without heavy equipment.
 
 **Core principles:**
 
-1. **Requirements before solutions.** Every technical requirement traces to a confirmed BR. Anything else is a KIV item or an open question, not scope.
-2. **Honest numbers.** Vendor specs are declared, not measured. Public dataset scores say nothing about this tunnel. Unknown values stay `UNVERIFIED` or empty, never guessed.
-3. **Hardware sets the budget.** Software is chosen to fit the device's sustained memory, power, heat and operator support, not its peak or brochure numbers.
-4. **Offline-first, live-preferred.** The pipeline must work on recorded video. Running live on the device is an upgrade path (BR-09 is preferred, not mandatory).
-5. **Severity is the customer's.** Severity classes stay `proposed` until the customer supplies or approves a scale. A VLM's opinion is never presented as a measurement.
+1. **Requirements before solutions.** Every TR traces to a confirmed BR. Other items are recorded as KIV or as open questions.
+2. **Several concepts until G3.** Hardware and software concepts are compared until a decision in `decisions/` selects one.
+3. **Honest numbers.** Vendor specs are declared, not measured. Public dataset scores say nothing about this tunnel. Unknown values stay `UNVERIFIED` or empty.
+4. **Hardware sets the budget.** Software is chosen to fit the device's sustained memory, power, heat and operator support.
+5. **Live alert from the detector.** The live alert (BR-14) never waits for the VLM. The pipeline also runs on recorded video.
+6. **Severity is the customer's.** Severity classes stay `proposed` until the customer supplies or approves a scale.
+7. **Position with its source.** Every position carries its source and error estimate, or is empty. Areas not covered are reported as not inspected.
 
 ---
 
 ## 3. Target Users
 
-> Who uses the device and who uses its results has **not been confirmed** (see `KIV-03`). The personas below are a **working assumption (`WA-09`)** used only to write user stories. They are not requirements.
+> Who uses the device and who uses its results has **not been confirmed** (`KIV-03`). The personas below are a **working assumption (`WA-09`)** used only to write user stories. BR-13 confirms a monitoring platform exists, but not who uses it.
 
 ### Persona A (assumed): Field inspector, the person who walks
-- Walks the normal walkway through the tunnel carrying or wearing the device.
-- Needs the device to be light, hands-free or one-handed, safe to wear, and simple: start, walk, stop.
-- May receive a live crack alert (BR-09, preferred). **What they do with an alert is unconfirmed (`KIV-05`).**
+- Walks the tunnel carrying or wearing the device and points it at walls, floor and ceiling (WA-11).
+- Needs the device to be light and holdable (BR-15), safe to handle, and simple to operate: start, walk, stop.
+- Receives a live crack alert (BR-14). **What they do with an alert is unconfirmed (`KIV-05`).**
 
 ### Persona B (assumed): Reviewer / engineer
-- Reviews the crack list and evidence images after the walk and confirms or corrects severity (`severity_source = human`).
-- **The output format (CSV, report, review screen) is unconfirmed (`KIV-03`).** The baseline produces only the crack record CSV plus evidence images, as defined in the proposed Crack Record Contract (Section 12).
+- Uses the monitoring platform (BR-13) to review cracks, their positions and evidence, and to confirm or correct severity (`severity_source = human`).
+- **Who this is and what output they need beyond the platform is unconfirmed (`KIV-03`).**
 
 ### Persona C: Project team (us)
-- Needs repeatable experiments, traceable requirements, and a pipeline that runs on the same recorded video on a laptop, in Colab and on the edge device.
+- Needs repeatable experiments, traceable requirements, and a pipeline that runs on the same recorded video on a laptop, in Colab and on the device.
 
 ---
 
@@ -61,228 +70,212 @@ Because the customer's requirements are still ambiguous, this PRD sets out a **w
 
 ### 4.1 Confirmed Business Requirements
 
-From `CLAUDE.md` (digest). The customer's exact wording and source are still to be recorded in `requirements/register.csv` (Gate G1).
+Digest of `requirements/register.csv` (the register wins if they differ). Source for BR-01 to BR-15: customer (lucas@zapdoslabs.com), 2026-12-16.
 
-| ID | Requirement (customer) | Still undefined → question in Section 17 |
+| ID | Requirement | Still undefined → question in §17 |
 |---|---|---|
 | BR-01 | Detect any form of crack | Smallest crack width that counts; crack types; surface material |
 | BR-02 | Works in low lighting | Lux level; whether the device may carry its own light |
 | BR-03 | Classify crack severity | Severity scale, who owns it, whether it needs width in mm |
-| BR-04 | Uses a VLM | Its role (detect / grade / describe / answer questions); on device or not |
-| BR-05 | Operates in a tunnel, 1 km long | Cross-section, distance to surface, which surfaces, time allowed |
-| BR-06 | No other occlusion | Customer's statement; to confirm on footage |
+| BR-04 | Uses a VLM | Its role: detect, grade, describe or answer questions; on device or not |
+| BR-05 | Operates in a tunnel, 1 km long | Cross-section, distance to surface, time allowed. Surfaces: see WA-11 |
+| BR-06 | No other occlusion | Customer's statement; confirm on footage |
 | BR-07 | There is connection in the tunnel | Type (Wi-Fi / cellular / wired / power), bandwidth, coverage |
-| BR-08 | Hardware light enough to carry and wear | Max weight, where it is worn, shift length |
-| BR-09 | **Preferred** (not mandatory): live detection on the edge | Max delay; what the user does with a live alert |
-| BR-10 | No similar-looking objects in the tunnel | Customer's statement; to confirm on footage |
+| BR-08 | Hardware light enough to carry and wear | Where it is worn or held, shift length. Weight now anchored by BR-15 |
+| BR-09 | **Preferred** (not mandatory): detection runs on the edge device | Whether off-device detection is acceptable if alerts stay live |
+| BR-10 | No similar-looking objects in the tunnel | **In tension with BR-11**: spalling is present. Ask the customer to restate it |
+| BR-11 | Tell cracks apart from similar damage such as spalling | Ignore spalling, or report it as its own class? Other look-alikes? |
+| BR-12 | GPS tag on each crack | Accuracy needed; coordinates or distance along the tunnel; see §16 |
+| BR-13 | Software platform to monitor detected cracks | Users, hosting, whether the same crack is followed across visits |
+| BR-14 | Device alerts the user live | Max delay; sound, vibration or screen; what the user does next |
+| BR-15 | Size and weight similar to an iPhone 13 | Tolerance; hard limit or target |
+
+**BR-15 specification.** Reference: iPhone 13, 146.7 × 71.5 × 7.65 mm, 173 g (Apple, declared; https://support.apple.com/en-au/111872). The target applies to the whole carried system, including light, battery and any mount, which must be light and holdable (author, 2026-12-17). Off-device equipment, such as a server reached over the tunnel connection, is not part of the carried system. The tolerance is open (Q-15a), so each concept is reported with its difference from the reference values and none is rejected on an assumed tolerance.
 
 ### 4.2 Unconfirmed Business Requirements (KIV)
 
 These must **not** drive design, cost, schema fields or scoring until the author promotes them after customer confirmation (`/requirement`).
 
-| ID | Item | Origin | Effect on the baseline if it were promoted |
-|---|---|---|---|
-| KIV-01 | GPS tag per crack | Raised, not confirmed | Satellite positioning generally does not work inside a tunnel. The real question would be how to locate a crack along the tunnel (e.g. distance from portal). Not in the schema. |
-| KIV-02 | Platform to track cracks over time | Raised, not confirmed | Would need stable crack identity across visits plus a backend. Not in scope. |
-| KIV-03 | **Users and outputs:** who walks, who reviews, and what deliverable they receive (CSV + images / PDF report / review screen) | Author, 2026-12-16 | A review screen or report generator would add a UI work package. It must not grow into KIV-02. |
-| KIV-04 | **VLM specifics:** whether the customer names a specific VLM, requires it on the device, or expects a specific role (grading, description, Q&A) | Author, 2026-12-16 | Could force option A or rule out option C (Section 7.2), changing the hardware class. |
-| KIV-05 | **Live behaviour:** maximum alert delay; what the walker does on an alert (stop, mark, re-scan, ignore) | Author, 2026-12-16 | Determines whether live mode needs a display, audio/haptic feedback, or a "re-scan" workflow. |
-| KIV-06 | **Tunnel data:** existing footage, a recording date, site access, and crack samples the customer has already graded | Author, 2026-12-16 | Until it exists, success criteria have methods but no targets, and severity remains `proposed`. |
+| ID | Item | Effect if promoted |
+|---|---|---|
+| KIV-03 | **Users and outputs:** who walks, who reviews, and what they receive beyond the platform (CSV, PDF report) | Adds report outputs and user roles to the platform design. |
+| KIV-04 | **A specific VLM**, or a required VLM role or location | Could require software option A or exclude option C (§7.2), which changes the compute class. |
+| KIV-05 | **What the user does on a live alert** (stop, mark, re-scan, continue) | Determines the alert workflow and any on-device marking or re-scan function. |
+| KIV-06 | **Tunnel data:** existing footage, a recording date, site access, and graded crack samples | Until available, success criteria define methods but no targets, and severity remains `proposed`. |
 
-### 4.3 Working Assumptions (v1 baseline only)
+### 4.3 Working Assumptions
 
-Each assumption fills an undefined detail of a **confirmed** BR so that design can proceed. Each is replaced when the linked question is answered. The author must accept each one in writing for G2 (CLAUDE.md G2 rule).
+Each fills an undefined detail of a **confirmed** BR so design can proceed, and is replaced when the linked question is answered. The author must accept each in writing for G2.
 
 | ID | Assumption | For | Question |
 |---|---|---|---|
-| WA-01 | **Generic tunnel:** a single bore with a walkway (path where people normally walk) along at least one side. The inspector stays on the walkway. Surfaces in scope are the lining visible from the walkway (side wall and, if the optics allow, the crown). Cross-section and distance to surface are `UNVERIFIED`. | BR-05 | Q-05a–d |
+| WA-01 | **Generic tunnel:** a single bore with a path where people normally walk. Cross-section and distance to surface are `UNVERIFIED`. | BR-05 | Q-05a–b |
 | WA-02 | The device **may carry its own light**. Ambient light is treated as near zero. | BR-02 | Q-02a–b |
-| WA-03 | The surface is a concrete or shotcrete lining. Other materials (masonry, segments with joints, rock) are `UNVERIFIED`. | BR-01 | Q-01c |
-| WA-04 | "Any form of crack" means any visible linear discontinuity in the lining, whatever its orientation or pattern (longitudinal, transverse, diagonal, map cracking). The **minimum width is a parameter** (`min_crack_width_mm`, provenance `initial`) until the customer gives one. | BR-01 | Q-01a–b |
-| WA-05 | Severity uses a **proposed** ordinal scale (Section 7.3). Width in mm is estimated only where a range measurement gives a known scale. Otherwise `width_mm` is empty. | BR-03 | Q-03a–c |
-| WA-06 | The VLM grades and describes cracks that the detector has already found. It does not do the per-frame detection. | BR-04 | Q-04a–b, KIV-04 |
-| WA-07 | The tunnel connection is used only for non-critical sync and upload. Inspection must complete with no connection. | BR-07 | Q-07a–c |
-| WA-08 | The device is worn on the body (chest-mounted sensor head, compute and battery at the waist or back). A handheld variant of the same sensor head is the fallback. | BR-08 | Q-08a–c |
-| WA-09 | Personas A and B in Section 3 | KIV-03 | Q-K3 |
-| WA-10 | BR-06 and BR-10 are taken at face value (no occlusion, no look-alike objects) but are treated as **risks to check** on the first real footage, not as guarantees. | BR-06, BR-10 | Q-06, Q-10 |
+| WA-03 | The surface is a concrete or shotcrete lining. Other materials are `UNVERIFIED`. | BR-01 | Q-01c |
+| WA-04 | "Any form of crack" means any visible linear discontinuity, whatever its orientation or pattern. The **minimum width is a parameter** (`min_crack_width_mm`, `initial`) until the customer gives one. | BR-01 | Q-01a–b |
+| WA-05 | Severity uses a **proposed** ordinal scale (§7.3). Width in mm only where a known scale exists; otherwise `width_mm` is empty. | BR-03 | Q-03a–c |
+| WA-06 | The VLM grades and describes cracks the detector has already found. It does not do per-frame detection. | BR-04 | Q-04a–b |
+| WA-07 | Inspection completes with no connection; the tunnel connection is used for sync and upload to the platform. | BR-07, BR-13 | Q-07a–c |
+| WA-09 | Personas A and B in §3 | KIV-03 | Q-K3 |
+| WA-10 | BR-06 and BR-10 are taken at face value but checked as risks on the first footage. BR-10 is in tension with BR-11. | BR-06, BR-10 | Q-06, Q-10 |
+| WA-11 | **Walls, floor and ceiling are all in scope**, wherever the user points the camera. Distance varies and coverage depends on the user. Areas not seen are reported as not inspected. | BR-05 | Q-05c |
 
 ---
 
 ## 5. Scope
 
 ### In scope (P0 / MVP)
-- Capturing lit video of the tunnel lining while walking the walkway, on a body-worn sensor head (WA-08).
-- Storing raw video plus per-frame metadata (timestamp, exposure, range to surface) on the device.
-- Detecting or segmenting cracks on frames, **on the edge device**, from recorded video (P0) and, where the budget allows, live (BR-09, preferred).
+- Capturing lit video of tunnel surfaces (walls, floor, ceiling; WA-11) with a holdable device that meets BR-15.
+- Detecting cracks and distinguishing them from spalling and other look-alikes (BR-01, BR-11).
 - Tracking detections across frames into **one record per physical crack**.
-- Proposed severity per crack from rules and/or the VLM, with `severity_source` recorded.
-- Exporting the crack record CSV and evidence images (Section 12).
-- An evaluation harness that uses splits by tunnel section (CLAUDE.md rule 8).
+- Proposed severity per crack from rules and/or the VLM, with `severity_source` recorded (BR-03, BR-04).
+- A live alert to the user, driven by the detector (BR-14).
+- A position for each crack with its source and error estimate, or empty (BR-12).
+- Exporting crack records and evidence to a monitoring platform (BR-13); coverage reported as inspected / not inspected.
+- An evaluation harness that splits by tunnel section (CLAUDE.md rule 8).
 
 ### Out of scope until promoted (KIV) or later phases
-- ❌ Locating cracks by GPS (KIV-01). Locating them along the tunnel by other means is also not in scope until KIV-01 is promoted.
-- ❌ Tracking cracks over time, dashboards, a central platform (KIV-02).
-- ❌ Review UI, PDF report generator (KIV-03).
-- ❌ Customer-specified VLM, or VLM conversation/Q&A (KIV-04).
-- ❌ Alert workflow beyond a basic signal (KIV-05).
-- ❌ Distillation, ensemble teachers, VLM fine-tuning: these start in **P1**, after P0 works.
-- ❌ Any `src/` code or full training run before G3 passes (CLAUDE.md).
+- ❌ Report formats and user roles beyond the platform (KIV-03).
+- ❌ A customer-specified VLM, or VLM Q&A (KIV-04).
+- ❌ Alert workflow beyond the alert itself (KIV-05).
+- ❌ Matching the same crack across visits, until Q-13b is answered.
+- ❌ Distillation, ensemble teachers, VLM fine-tuning: **P1**, after P0 works.
+- ❌ Any `src/` code or full training run before G3 passes.
 
 ---
 
 ## 6. User Stories
 
-> Stories tagged *(WA)* rest on a working assumption and are revised when it is answered.
+> Stories tagged *(WA)* rest on a working assumption.
 
-1. **As the field inspector** *(WA-08, WA-09)*, I want to start a run with one action and walk the tunnel at my normal pace, so that the inspection fits within a shift. *Pace and shift length are `UNVERIFIED` (Q-05d, Q-08c).*
-2. **As the field inspector**, I want the device to light the surface itself *(WA-02)*, so that low ambient light does not stop the inspection (BR-02).
-3. **As the field inspector**, I want the device to be light and comfortable on my body and never hot where it touches me, so that I can wear it for the whole walk (BR-08).
-4. **As the field inspector**, I would like to be told about a crack while I am still near it (BR-09, preferred), so that I can respond on the spot. *How I respond is KIV-05.*
-5. **As the reviewer** *(WA-09)*, I want one row per physical crack with an evidence image, so that I am not reviewing the same crack across hundreds of frames.
-6. **As the reviewer**, I want each severity to show where it came from (rule, classifier, VLM or human) and its confidence, so that I know what to double-check (BR-03, CLAUDE.md rule 7).
-7. **As the project team**, I want the whole pipeline to run on recorded video, so that every result can be reproduced and compared on a laptop, in Colab and on the edge device.
-8. **As the project team**, I want every threshold in `configs/default.yaml` with a provenance tag, so that no placeholder is mistaken for a result (CLAUDE.md rule 9).
+1. **As the field inspector** *(WA-09)*, I want to start a run with one action and walk at my normal pace, so that the inspection fits in a shift. *Pace and shift length are `UNVERIFIED` (Q-05d, Q-08c).*
+2. **As the field inspector**, I want a device of about the size and weight of a phone (BR-15) that I can carry for a full shift (BR-08) and that stays at a safe surface temperature.
+3. **As the field inspector**, I want the device to light the surface itself *(WA-02)*, so that low ambient light does not stop the inspection (BR-02).
+4. **As the field inspector**, I want to be alerted while I am still near a crack (BR-14). *What I then do is KIV-05.*
+5. **As the field inspector**, I want to see which surfaces I have not yet covered *(WA-11)*, so that "not inspected" is not mistaken for "no cracks".
+6. **As the reviewer** *(WA-09)*, I want one record per physical crack with an evidence image and a position along the tunnel (BR-12, BR-13).
+7. **As the reviewer**, I want cracks and spalling kept apart (BR-11), and each severity to show its source and confidence (BR-03).
+8. **As the project team**, I want the pipeline to run on recorded video, so every result can be reproduced on a laptop, in Colab and on the device.
 
 ---
 
-## 7. Working Baseline v1: Architecture
+## 7. Solution Space (input to Develop)
 
-> **Status: `proposed`.** This is the starting point for `/hardware-study` and `/cv-study`. It is not a decision. Every spec quoted for a product is *declared* until measured on our unit with our model.
+> **Status: `proposed`.** Nothing here is a decision. Concepts are compared in `/hardware-study` and `/cv-study` and closed only in `decisions/`. Every product spec is *declared* until measured on our unit with our model.
 
-### 7.1 Hardware baseline (v1)
+### 7.1 Hardware concept families
 
-**Form factor:** a split, body-worn system *(WA-08)*:
+Every concept is a single holdable unit. Its whole carried mass and size, light and battery included, are reported against the BR-15 reference values. Designs that split the carried equipment across several units (for example a chest sensor head with a hip pack) exceed BR-15 and are not considered.
 
-| Module | Where worn | Baseline v1 content | Why | Alternatives kept open |
-|---|---|---|---|---|
-| **Sensor head** | Chest harness or shoulder mount, facing the lining on the walkway side | Global-shutter colour camera + lens chosen with the sizing method in 7.1.1; co-located LED illumination, ideally **strobed in sync with exposure**; single-point laser range sensor aimed at the centre of the frame; IMU | Global shutter and short strobed exposure limit motion blur while walking (low light + walking tension). The range sensor gives a per-frame scale so widths in mm can be estimated (CLAUDE.md rule 7). The IMU helps with blur and frame-quality filtering. | Rolling-shutter camera with continuous light (cheaper, more blur); stereo or depth camera instead of a point range sensor (more weight and power); two cameras for both walls |
-| **Compute + storage** | Hip or back pack | Edge AI module with GPU or NPU acceleration, local storage (NVMe/SD) for raw video | Needs to run a detector every frame plus a small VLM on each tracked crack (Option B) | See candidate list below |
-| **Power** | Same pack | Swappable battery pack sized to shift length (`UNVERIFIED`, Q-08c) | Heat stays away from the chest; battery can be swapped | Integrated battery in a handheld unit |
-| **Feedback** | Wrist or ear | Phone or small display over a local link, or audio/haptic cue | Covers BR-09 alerts. The workflow itself is KIV-05. | No live feedback (offline-only mode) |
+| ID | Concept | Compute | Main risks |
+|---|---|---|---|
+| HC-1 | Existing smartphone with an inspection app | Phone SoC | Camera detail at ceiling distance; built-in light output; sustained performance under heat |
+| HC-2 | Smartphone with a clip-on module (light, and optionally a range sensor) | Phone SoC | Added mass and size against BR-15; module power and attachment |
+| HC-3 | Custom handheld unit: camera, light, compute and battery in one body | Embedded NPU or GPU module | Heat and battery capacity in a small enclosure; development effort |
+| HC-4 | Handheld capture unit with processing on a server over the tunnel connection | Off-device server; minimal on-device detection for alerts | Dependence on BR-07 link quality; BR-09 prefers on-device detection; BR-14 alert delay |
 
-**Candidate edge compute families to compare in `research/hardware/`** (no specs quoted here; every figure must come from a cited datasheet and then a measurement):
-- NVIDIA Jetson Orin family (GPU, CUDA/TensorRT): **v1 baseline candidate** because its toolchain supports both a CNN detector and quantized small VLMs on one device.
-- Raspberry Pi 5–class SBC + Hailo-class NPU accelerator: lighter and cheaper. VLM support on the NPU is `UNVERIFIED`. Likely pushes the design towards Option C.
-- Qualcomm/Rockchip-class SoC modules with an NPU: operator support for VLMs is `UNVERIFIED`.
-- Smartphone as compute + camera (handheld fallback): sustained thermal performance is `UNVERIFIED`.
+Carry options (in the hand, on a lanyard, or on a clip) apply to each concept and are compared with it for hands-free use, aim at walls and ceiling, and image steadiness. Compute classes to compare: phone SoC, embedded NPU with a small host, embedded GPU module, off-device server. Specifications come from cited datasheets and are then measured.
 
-#### 7.1.1 Optics sizing method (to be filled with real values)
-Crack width, distance, walking speed and lighting must be solved **together**. All symbols are config parameters. Their values are `UNVERIFIED` until answered or measured.
+#### 7.1.1 Optics sizing method (values `UNVERIFIED`)
+Crack width, distance, walking speed and lighting are solved **together**, separately for the nearest wall and the highest ceiling (WA-11).
 
-- Ground sample distance on the surface: `GSD = d × p / f` (d = distance to surface, p = pixel pitch, f = focal length).
-- Detectability: `GSD ≤ min_crack_width_mm × k_detect`. k_detect is how many pixels a crack needs in our imagery. It is **measured**, not assumed. Sub-pixel cracks can be visible from contrast, but this must be shown on footage.
-- Motion blur: `blur_px = v_walk × t_exp / GSD ≤ max_blur_px`. This sets the maximum exposure time. That in turn sets the light power needed at distance d.
-- Coverage: field of view at distance d must cover the lining band in scope (WA-01), with overlap between frames at frame rate `fps` and speed `v_walk`.
-- Outcome: a feasible region, or a **documented conflict** (CLAUDE.md rule 6), e.g. "the smallest width cannot be resolved at walking speed with an acceptable light". Conflicts go to the customer. Requirements are never loosened quietly.
+- Ground sample distance: `GSD = d × p / f` (d = distance to surface, p = pixel pitch, f = focal length).
+- Detectability: `GSD ≤ min_crack_width_mm × k_detect`; k_detect is **measured**, not assumed.
+- Motion blur: `blur_px = v_walk × t_exp / GSD ≤ max_blur_px`, which sets the maximum exposure and so the light needed at distance d.
+- Coverage: field of view at distance d with overlap between frames at `fps` and `v_walk`.
+- Outcome: a feasible region, or a **documented conflict** sent to the customer. Requirements are never loosened quietly.
 
-### 7.2 Software baseline (v1)
+Calculator: `uv run python .claude/skills/hardware-study/scripts/optics_budget.py --help`.
 
-**Architecture choice for v1: Option B** (from the Known Tensions in `CLAUDE.md`):
+### 7.2 Software options
 
-| Option | Description | v1 status |
+| Option | Description | Status |
 |---|---|---|
-| A | VLM alone on device, every frame | **Rejected for v1**: per-frame VLM cost on a worn device is very unlikely to be sustainable. Revisit only if KIV-04 demands it. |
-| **B** | Small detector/segmenter on every frame (or every Nth) → tracker → VLM only on each tracked crack's best evidence crop, **all on device** | **Baseline v1** |
-| C | Detector on device; VLM off device over the tunnel connection | **Fallback** if the device cannot host a VLM. Depends on BR-07 details (Q-07) and weakens BR-09. |
+| A | VLM alone on device, every frame | Unlikely to sustain frame rate on a device of BR-15 size; kept for comparison |
+| B | Small detector/segmenter on every frame → tracker → VLM only on each tracked crack's best crop, all on device | Candidate; feasibility depends on the device chosen |
+| C | Detector on device; VLM off device over the tunnel connection | Depends on BR-07 details (Q-07) |
 
-**Pipeline (modules as defined in CLAUDE.md, built from G4):**
+In every option the **live alert comes from the detector** and never waits for the VLM (BR-14).
 
-```
-capture ─▶ frame QC ─▶ detect (seg) ─▶ track ─▶ evidence select ─▶ severity ─▶ export
-  │           │             │             │             │                 │           │
- video +    drop blurred / per-frame     merge frames  sharpest, best-   rule on      CSV +
- range +    under-exposed  crack masks   into physical  lit crop per      width/length evidence
- IMU log    frames (IMU,   + confidence  crack IDs      crack             + VLM grade  images
-            sharpness)                                                    + description
-```
+**Pipeline blocks** (modules from G4): capture → frame QC → detect (crack vs spalling) → track → evidence select → severity (rule and/or VLM) → position → export / sync to platform. The same capture interface reads live sensors or recorded video.
 
-- **capture:** reads either the live sensor or recorded video plus metadata through the same interface, so the pipeline also runs on recorded video (CLAUDE.md code standard).
-- **frame QC:** rejects frames whose blur or exposure would make detection unreliable. Rejections are logged, because a gap in coverage is a finding too.
-- **detect:** a lightweight segmentation model (crack masks, not just boxes), so length and width can be measured. Candidates to compare in `/cv-study`: YOLO-family segmentation models, lightweight U-Net/DeepLab-style crack segmenters. Pre-trained on public crack datasets **for training only** (CLAUDE.md rule 8), then adapted on tunnel footage (KIV-06).
-- **track:** associates masks across frames (IoU/motion-based, ByteTrack-style, aided by the IMU) so that one physical crack = one record.
-- **evidence select:** chooses the best frame or crop per crack track for the reviewer and the VLM.
-- **severity:**
-  - *Rule path:* width and length from mask skeleton × per-frame scale from the range sensor → proposed severity class (`severity_source = rule`). Empty `width_mm` when there is no valid range reading.
-  - *VLM path (WA-06):* a small, quantized VLM grades the evidence crop against the proposed scale and writes a short description (`severity_source = vlm`). It runs **asynchronously** on the device, so it never blocks per-frame detection. Candidates in `/cv-study`: small open VLMs that can run on the selected device (e.g. ~1–4B parameter class). Fit and speed are `UNVERIFIED` until measured.
-  - If the rule and VLM paths disagree, the record is flagged for human review. Neither silently overrides the other.
-- **export:** writes the crack record CSV, validated against its schema at write time, plus evidence images.
+**Positioning options (BR-12)** to compare, each mapped onto the surveyed tunnel line: entrance satellite fix + visual-inertial distance; distance markers read by the camera; radio beacons. Drift over 1 km is measured, not assumed.
 
-#### 7.3 Proposed severity scale (v1, `proposed`, rule 7)
+#### 7.3 Proposed severity scale (`proposed`, CLAUDE.md rule 7)
 | Class | Proposed meaning | Basis |
 |---|---|---|
 | S1 Minor | Fine crack, no visible displacement or seepage | Width below `sev_t1_mm` (`initial`) |
 | S2 Moderate | Wider or longer crack, or branching | Width between `sev_t1_mm` and `sev_t2_mm` (`initial`) |
-| S3 Severe | Wide crack, visible displacement, spalling or seepage at the crack | Width above `sev_t2_mm` (`initial`), or VLM/visual sign of damage |
+| S3 Severe | Wide crack, visible displacement or seepage | Width above `sev_t2_mm` (`initial`), or a visible sign of damage |
 | Unknown | Not enough evidence or no scale | Empty `severity` |
 
-Thresholds are placeholders. The customer's scale or a standard they nominate replaces this table entirely (Q-03).
+The customer's scale or a standard they nominate replaces this table entirely (Q-03).
 
 ### 7.4 Integration plan (hardware × software)
 
-Each step needs the author's approval where CLAUDE.md requires it (evaluation units, feasibility tests, compute > 5 Colab units).
-
 | Step | What is integrated | Gate | Exit evidence |
 |---|---|---|---|
-| I0 | Requirements frozen as far as possible: register, open questions, WAs accepted | G1 → G2 | Register check passes; every blocking question answered or a WA accepted in writing |
-| I1 | Desk feasibility: optics sizing (7.1.1) with datasheet values; public-dataset detector speed on laptop/Colab (**not** evidence of edge speed) | G2 → G3 | `research/` comparison files; feasible region or documented conflict |
-| I2 | Evaluation unit (approved): detector + VLM candidates run on the device on recorded video; sustained FPS, memory, power and surface temperature **measured** over a run as long as a 1 km walk | G3 | `experiments/` logs; hardware and software decisions in `decisions/` |
-| I3 | Sensor head prototype: camera + strobe + range + IMU synchronised, recording to the compute pack while walking a test corridor | G4 (P0) | Synchronised recordings; measured blur and exposure |
-| I4 | P0 end to end on device: recorded tunnel video in → crack CSV + evidence out | G4 (P0) | Evaluation on the frozen test section (Section 10) |
-| I5 | Live mode: detection + tracking live while walking; VLM asynchronous; alert signal | P1 | Measured alert delay against KIV-05 once confirmed |
-| I6 | P1 improvements: distillation from offline teachers/ensembles, tracking improvements, VLM tuning | P1 | Before/after on the same frozen test section |
+| I0 | Register, open questions, WAs accepted | G1 → G2 | Register check passes; blocking questions answered or WAs accepted |
+| I1 | Desk feasibility per concept: optics sizing (7.1.1), BR-15 mass/volume budget, positioning error budget; detector speed on laptop/Colab (**not** edge evidence) | G2 → G3 | `research/` comparison files; feasible region or documented conflict |
+| I2 | Evaluation unit (approved): detector + VLM candidates on recorded video; sustained FPS, memory, power, surface temperature **measured** over a run as long as a 1 km walk | G3 | `experiments/` logs; hardware then software decision in `decisions/` |
+| I3 | Capture prototype in the chosen concept, recording while walking a test corridor | G4 (P0) | Measured blur, exposure and coverage |
+| I4 | P0 end to end on device: recorded video in → crack records out, positioned, synced to the platform | G4 (P0) | Evaluation on the frozen test section (§10) |
+| I5 | Live alert while walking, measured delay | G4 | Measured alert delay against Q-14a |
+| I6 | P1: distillation, tracking, VLM tuning | P1 | Before/after on the same frozen section |
 
 ---
 
-## 8. Technical Requirements (proposed, v1)
+## 8. Technical Requirements (proposed)
 
-All are `proposed`. Thresholds are config parameters with `initial` provenance until answered. TRs marked **WA** depend on a working assumption and are re-checked when it is replaced. No TR is derived from a KIV item.
+All `proposed`, solution-neutral where possible. Thresholds are config parameters with `initial` provenance until answered. No TR is derived from a KIV item. All are in the register as `proposed`, where each acceptance test is written with its threshold (`UNVERIFIED` until answered or measured).
 
 | ID | Requirement | Traces to | Acceptance test (method; target `UNVERIFIED`) |
 |---|---|---|---|
-| TR-01 | Image detail on the lining at working distance resolves cracks of `min_crack_width_mm` | BR-01, BR-05 (WA-01, WA-04) | Measured GSD and detection recall on reference cracks of known width at the working distance |
+| TR-01 | Image detail resolves cracks of `min_crack_width_mm` at both the nearest wall and the highest ceiling distance | BR-01, BR-05 (WA-04, WA-11) | Measured GSD and recall on reference cracks of known width at both distances |
 | TR-02 | Motion blur at walking speed ≤ `max_blur_px` | BR-01, BR-02 | Measured blur on test-chart recordings while walking |
-| TR-03 | Adequate exposure in ambient light ≈ 0 using on-board light | BR-02 (WA-02) | Histogram and SNR on recordings in a dark corridor; check at the lux level once Q-02a is answered |
-| TR-04 | Crack recall and precision per physical crack on the frozen tunnel test section ≥ targets | BR-01, BR-06, BR-10 | Single evaluation on the frozen section (Section 10) |
-| TR-05 | Each crack record carries severity, confidence and `severity_source` from the proposed scale | BR-03 (WA-05) | Schema validation + agreement with human grading on the test section |
-| TR-06 | `width_mm` is reported only with a valid range reading; otherwise empty | BR-03 | Unit test of the rule + accuracy on reference cracks of known width |
-| TR-07 | A VLM grades and describes each tracked crack | BR-04 (WA-06) | Every exported crack has VLM output or a logged reason why not; agreement with human grading reported |
-| TR-08 | The full pipeline runs on the edge device within its **sustained** memory, power and thermal budget for a whole 1 km run | BR-08, BR-09 | Measured on the evaluation unit over a full-length recorded run |
-| TR-09 | Worn system mass ≤ `max_worn_mass_kg`; skin-contact surface temperature within a safe limit | BR-08 (WA-08) | Weighed; surface temperature measured during a full run |
-| TR-10 | Battery lasts ≥ one inspection run plus margin (`shift_length` once known) | BR-05, BR-08 | Measured runtime on a full-length run |
-| TR-11 | Live mode: crack signal within `max_alert_delay_s` of the crack entering view | BR-09 (preferred) | Measured end-to-end delay. Target set only when KIV-05 is confirmed |
-| TR-12 | Inspection completes with no network; sync uses the tunnel connection when available | BR-07 (WA-07) | Run with network disabled; then a sync test once the connection type is known |
-| TR-13 | One record per physical crack: duplicate rate across frames ≤ target | BR-01, BR-03 | Measured duplicates on the test section |
+| TR-03 | Adequate exposure in ambient light ≈ 0 using on-board light | BR-02 (WA-02) | Histogram and SNR in a dark corridor |
+| TR-04 | Crack recall and precision per physical crack on the frozen test section ≥ targets | BR-01, BR-06, BR-10 | Single evaluation on the frozen section |
+| TR-05 | Each crack record carries severity, confidence and `severity_source` | BR-03 (WA-05) | Schema validation + agreement with human grading |
+| TR-06 | `width_mm` only with a known scale; otherwise empty | BR-03 | Unit test + accuracy on reference cracks |
+| TR-07 | A VLM grades and describes each tracked crack | BR-04 (WA-06) | VLM output or a logged reason on every crack; agreement with human grading |
+| TR-08 | The pipeline runs within the device's **sustained** memory, power and thermal budget for a full 1 km run | BR-08, BR-09 | Measured on the evaluation unit over a full-length run |
+| TR-09 | Device size and mass compared with the BR-15 reference, margin reported; skin-contact temperature within a safe limit | BR-08, BR-15 | Measured dimensions and mass of the whole system; surface temperature over a full run |
+| TR-10 | Battery lasts ≥ one inspection run plus margin | BR-05, BR-08 | Measured runtime on a full-length run |
+| TR-11 | Live alert within `max_alert_delay_s` of a crack entering view, from the detector | BR-14, BR-09 | Measured end-to-end delay; target set when Q-14a is answered |
+| TR-12 | Inspection completes with no network; sync uses the tunnel connection when available | BR-07, BR-13 (WA-07) | Run with network off; then a sync test |
+| TR-13 | One record per physical crack: duplicate rate ≤ target | BR-01, BR-03 | Measured duplicates on the test section |
+| TR-14 | Cracks are distinguished from spalling and other look-alikes | BR-11 | Confusion matrix crack vs spalling vs background on the test section |
+| TR-15 | Every crack has a position with `position_source` and `position_error_m`, or an empty position | BR-12 | Position error against surveyed reference points along the tunnel |
+| TR-16 | Crack records and evidence reach the monitoring platform and can be reviewed there | BR-13 | End-to-end test from a recorded run to the platform |
+| TR-17 | Surfaces not covered in a run are reported as not inspected | BR-01, BR-05 (WA-11) | Coverage map from a test run compared with ground truth |
 
 ---
 
-## 9. Technology Stack (baseline v1)
+## 9. Technology Stack
 
-**Development:** Windows 11, `uv` with Python 3.11, `ffmpeg`, git. Local GPU (RTX 2050 4 GB) for small-batch inference only. Google Colab T4 for training (remaining units `UNVERIFIED`; stop and ask before any job > 5 units).
+**Development:** see `CLAUDE.md` (Environment & Compute).
 
-**Pipeline (from G4):** Python 3.11, full type hints, `mypy --strict`; OpenCV for video I/O and frame QC; PyTorch for training; ONNX export → device runtime (TensorRT if a Jetson-class device is chosen; the vendor's NPU compiler otherwise); a quantized VLM runtime supported by the chosen device; schema validation of crack records at write time (e.g. pydantic); configuration in `configs/default.yaml` with provenance tags; `ruff`, `mypy`, `pytest`.
+**Pipeline (from G4, indicative):** Python 3.11; OpenCV for video I/O and frame QC; PyTorch for training; ONNX export → the chosen device's runtime; a quantized VLM runtime supported by that device; schema validation of crack records at write time; configuration in `configs/default.yaml` with provenance tags.
 
-**Device side:** the vendor's OS image for the chosen module; camera driver and hardware trigger for strobe sync; local storage for raw video.
-
-**Not chosen yet:** detector architecture, VLM, tracker, edge device, camera and lens. These are decided at G3 through `/cv-study`, `/hardware-study` and `/decide`.
+**Not chosen yet:** form factor, device, camera and light, detector, VLM, tracker, positioning method, platform hosting. Decided at G3 through `/hardware-study`, `/cv-study` and `/decide`.
 
 ---
 
 ## 10. Data & Evaluation
 
-- **Tunnel footage: none yet (KIV-06).** Until it exists: (1) use public crack datasets **for training only**; (2) record walking tests in an accessible dark corridor or similar structure to measure blur, exposure and range (with approval); (3) report no performance claim for "this tunnel".
-- **Splits:** by contiguous tunnel section, never by random frame. Every pass over a section stays in one split. The test section is frozen **before** tuning and evaluated **once** (CLAUDE.md rule 8).
-- **Ground truth:** physical cracks annotated per section, with width measured on site where possible (reference cracks). Severity labels come from the customer's scale once given.
-- **Metrics:** recall and precision per physical crack; duplicate rate; width error where a reference exists; agreement between severity and human grading (per `severity_source`); sustained FPS, memory, power, surface temperature and runtime on the device; alert delay (live mode).
-- **Logging:** every run logged in `experiments/<slug>.md` with git SHA, config hash, seed, device, compute units and metrics.
+- **Tunnel footage: none yet (KIV-06).** Until it exists: public crack datasets **for training only**; walking tests in an accessible dark corridor (with approval) to measure blur, exposure and range; no performance claim for "this tunnel".
+- **Splits:** by contiguous tunnel section; the test section is frozen before tuning and evaluated once (CLAUDE.md rule 8).
+- **Ground truth:** physical cracks and spalling annotated per section; width measured on site where possible; position against surveyed points; severity from the customer's scale once given.
+- **Metrics:** recall and precision per physical crack; crack vs spalling confusion; duplicate rate; width error; severity agreement per `severity_source`; position error along the tunnel; coverage; alert delay; sustained FPS, memory, power, surface temperature and runtime on device.
 
 ---
 
 ## 11. Safety, Security & Configuration
 
-- **Worker safety:** skin-contact temperature limit; no sharp edges or snag points; cable routing that does not catch; light that does not dazzle other people in the tunnel (aim and shielding). Site safety rules for the tunnel are `UNVERIFIED` (Q-05e).
-- **Data:** raw video stays on the device or in `data/raw/` (gitignored, read-only). Who may access the footage and whether it may leave the site is `UNVERIFIED` (Q-K6b).
-- **Connection:** the device must not need the network to inspect (WA-07). Any sync is authenticated and encrypted. The method depends on the connection type (Q-07a).
-- **Configuration:** every parameter in `configs/default.yaml` with provenance (`customer`, `datasheet`, `measured`, `tuned`, `initial`). Never quote an `initial` value as a result.
+- **Worker safety:** skin-contact temperature limit; nothing that snags; light that does not dazzle others. Site safety rules are `UNVERIFIED` (Q-05e).
+- **Data:** raw video stays on the device or in `data/raw/`. Who may access footage and whether it may leave the site is `UNVERIFIED` (Q-K6b, Q-07c).
+- **Connection and platform:** inspection never needs the network (WA-07). Sync is authenticated and encrypted. Platform hosting is open (Q-13a).
+- **Configuration:** every parameter in `configs/default.yaml` with provenance. Never quote an `initial` value as a result.
 
 ---
 
@@ -291,50 +284,47 @@ All are `proposed`. Thresholds are config parameters with `initial` provenance u
 **Crack Record Contract** (`proposed`, frozen at G3), one row per **physical crack**:
 
 ```
-crack_id,run_id,first_frame,last_frame,timestamp_ms,det_confidence,severity,severity_confidence,severity_source,width_mm,length_mm,evidence_path,flags
+crack_id,run_id,first_frame,last_frame,timestamp_ms,det_confidence,severity,severity_confidence,severity_source,width_mm,length_mm,chainage_m,latitude,longitude,position_source,position_error_m,evidence_path,flags
 ```
 
 - `severity_source` ∈ {`rule`, `classifier`, `vlm`, `human`}. Confidences ∈ [0, 1].
-- Unknown `severity`, `width_mm` or `length_mm` is the empty string, never `0` or a guess.
-- `flags` carries e.g. `rule_vlm_disagree`, `no_range`, `low_quality_evidence`.
-- **No location, GPS or platform fields** while KIV-01 and KIV-02 are unconfirmed. Position along the tunnel can only be inferred from `timestamp_ms` and is not a requirement.
-- Output format for people (report, review screen) is KIV-03. Only CSV + evidence images are produced in P0.
+- `position_source` ∈ {`gnss`, `odometry`, `marker`, `beacon`, `manual`}. `chainage_m` is distance along the tunnel from the agreed entrance.
+- Unknown `severity`, size or position is the empty string, never `0` or a guess.
+- `flags` carries e.g. `rule_vlm_disagree`, `no_scale`, `low_quality_evidence`.
+- `crack_id` is unique per run only. Matching the same crack across visits is open (Q-13b). Whether spalling gets its own records is open (Q-11a).
 
 ---
 
 ## 13. Success Criteria
 
-**P0 success definition:** on recorded tunnel video, running end to end on the chosen edge device, the system outputs one record per physical crack with an evidence image and a proposed severity whose source is recorded, and it is evaluated once on a frozen test section.
+**P0 success definition:** on recorded tunnel video, end to end on the chosen device, the system outputs one record per physical crack with an evidence image, a proposed severity with its source, and a position with its source and error (or empty), visible on the platform, and is evaluated once on a frozen test section.
 
 **Functional:**
-- ✅ Pipeline runs on recorded video and (after I5) live from the sensor, through the same code path
+- ✅ Same code path on recorded video and live
 - ✅ Every crack record passes schema validation at write time
-- ✅ Every confirmed BR is covered by at least one TR with an acceptance test (G3)
-- ✅ Sustained (not peak) device performance measured over a full-length run
+- ✅ Live alert comes from the detector, not the VLM
+- ✅ Every confirmed BR covered by at least one TR with an acceptance test (G3)
+- ✅ Sustained device performance measured over a full-length run
 
-**Quantitative targets:** **not set.** They need customer answers (Q-01a, Q-03, Q-08a, KIV-05) and tunnel footage (KIV-06). Until then this PRD defines **how** each is measured (Section 10), not the target.
+**Quantitative targets: not set.** They need customer answers (Q-01a, Q-03, Q-12a, Q-14a, Q-15a) and tunnel footage (KIV-06).
 
 ---
 
-## 14. Implementation Phases (mapped to gates)
+## 14. Implementation Phases
 
 | Phase | Goal | Key outputs | Gate |
 |---|---|---|---|
-| 1. Business requirements | Customer wording + source for every BR | `requirements/register.csv` | **G1** |
-| 2. Requirement gaps | Questions sent; answers or accepted WAs | `requirements/open_questions.md` (Section 17) | **G2** |
-| 3. Technical requirements | Hardware decision (form factor + device), then software that fits it; TRs traced | `research/`, `decisions/`, `TR-*` rows; I1–I2 | **G3** |
-| 4. Prototype P0 | Recorded video in → crack records out, on device | `src/crack_inspect/`; I3–I4 | **G4 (P0)** |
-| 5. P1 | Live mode, distillation, tracking, VLM tuning | I5–I6 | after P0 |
-
-Claude reports whether a gate's conditions are met. The author passes it.
+| Discover | Customer wording + source for every BR; gaps found | `register.csv`, `open_questions.md`, discovery report | **G1** |
+| Define | Questions answered or WAs accepted; solution-neutral TRs | design brief, this PRD | **G2** |
+| Develop | ≥3 hardware and ≥3 software concepts compared; hardware then software chosen | `research/`, concept report, `decisions/`; I1–I2 | **G3** |
+| Deliver | P0 on the chosen device | `design/`, `src/crack_inspect/`; I3–I5 | **G4** |
+| P1 | Distillation, tracking, VLM tuning | I6 | after P0 |
 
 ---
 
 ## 15. Future Considerations (KIV only, not planned work)
 
-- KIV-01: locating cracks along the tunnel (not GPS: satellite positioning generally does not work in a tunnel).
-- KIV-02: tracking cracks across repeat visits. *v1 risk note: the baseline's per-run `crack_id` would not give identities that match across visits, so KIV-02 would need extra work later.*
-- KIV-03: review screen or inspection report.
+- KIV-03: report formats and user roles beyond the platform.
 - KIV-04: a customer-specified VLM or a Q&A role.
 - KIV-05: a richer live-alert workflow.
 
@@ -342,65 +332,74 @@ Claude reports whether a gate's conditions are met. The author passes it.
 
 ## 16. Risks & Known Tensions
 
-1. **VLM + live + wearable.** VLMs are heavy on memory and power. *Mitigation:* Option B (VLM only on tracked cracks, asynchronous). Option C as fallback. Measure sustained performance on an evaluation unit before G3.
-2. **"Any crack" + walking speed + low light.** Thin cracks need fine detail; low light needs longer exposure, which blurs. *Mitigation:* strobed light + global shutter + the sizing method in 7.1.1. Raise a conflict if there is no feasible region.
-3. **Performance vs heat and weight.** A fanless worn device may throttle; surfaces near the skin must stay safe. *Mitigation:* compute in a hip/back pack away from the chest; compare sustained, not peak.
-4. **No tunnel footage (KIV-06).** Public datasets may not represent this lining, lighting or blur. *Mitigation:* collect a pilot recording early; never claim performance on this tunnel without it.
-5. **Generic tunnel assumption (WA-01) may be wrong.** Distance to the lining or the walkway layout could break the optics sizing. *Mitigation:* the sizing is parameterised and re-run when Q-05 is answered.
-6. **BR-06 / BR-10 statements** (no occlusion, no look-alike objects) may not hold. Cables, joints, stains and markings often look like cracks. *Mitigation:* check on the first footage; keep a false-positive category in evaluation.
-7. **Severity disagreement.** A rule-based and a VLM-based grade can differ. *Mitigation:* flag, never override silently; human review sets the final value.
-8. **Ensembling vs edge.** Ensembles multiply compute. *Mitigation:* use them offline only, as teachers or label helpers (P1).
+Surface these where they apply; only the author settles them, in `decisions/`.
+
+1. **VLM + live + wearable.** VLMs are heavy on memory and power. Compare options A, B and C (§7.2). The live alert must come from the detector and never wait for the VLM.
+2. **iPhone 13 size and weight (BR-15) vs the other requirements.** Light, battery, cooling and compute share the volume and mass of one holdable unit. The concepts in §7.1 are compared on how they allocate that budget.
+3. **GPS tag vs tunnel (BR-12).** Satellite positioning generally does not work inside a tunnel. Compare entrance fix + visual-inertial distance, distance markers read by the camera, and radio beacons, each mapped onto the surveyed tunnel line. Drift over 1 km is measured.
+4. **Ceiling vs thin cracks.** A wide lens loses detail as distance grows. Run the optics method for the nearest wall and the highest ceiling separately.
+5. **"Any crack" + walking speed + low light.** Thin cracks need fine detail; low light needs longer exposure, which blurs. Width, distance, speed and lighting are solved together.
+6. **Performance vs heat and weight.** A fanless small device can throttle, and surfaces near the skin must stay safe. Compare sustained speed, not peak.
+7. **BR-10 vs BR-11.** BR-10 says there are no look-alike objects; BR-11 says spalling must be told apart. Ask the customer to restate BR-10.
+8. **User-dependent coverage (WA-11).** The user points the camera, so coverage varies. Unseen areas must be reported as not inspected.
+9. **No tunnel footage (KIV-06).** Public datasets may not represent this lining, lighting or blur. Never claim performance on this tunnel without footage.
+10. **Severity disagreement.** Rule-based and VLM grades can differ. Disagreements are flagged for human review.
+11. **Ensembling vs edge.** Ensembles multiply compute: use them offline as teachers or label helpers (P1).
 
 ---
 
 ## 17. Open Questions for the Customer
 
-Mirrored in `requirements/open_questions.md` (to be created in Phase 2). **Blocking** means needed for G3. Others can be closed with an accepted WA.
+Mirrored in `requirements/open_questions.md` (to be created). **Blocking** = needed for G3; others can be closed with an accepted WA.
 
 | ID | Question | About | Blocking | Replaces |
 |---|---|---|---|---|
-| Q-01a | What is the smallest crack width that must be found (in mm)? | BR-01 | **Yes** | WA-04 |
-| Q-01b | Which crack types/patterns matter (longitudinal, transverse, diagonal, map cracking, at joints)? | BR-01 | No | WA-04 |
-| Q-01c | What is the lining surface (cast concrete, shotcrete, segments, masonry, bare rock)? | BR-01 | **Yes** | WA-03 |
-| Q-02a | How dark is the tunnel (lux, or a description: fully dark / some fixed lights)? | BR-02 | No | WA-02 |
-| Q-02b | May the device carry its own light? Any limits (brightness, colour, flashing)? | BR-02 | **Yes** | WA-02 |
-| Q-03a | Is there a severity scale you use, or a standard you follow? Who owns it? | BR-03 | **Yes** | WA-05 |
+| Q-01a | What is the smallest crack width that must be found (mm)? | BR-01 | **Yes** | WA-04 |
+| Q-01b | Which crack types or patterns matter? | BR-01 | No | WA-04 |
+| Q-01c | What is the surface material (cast concrete, shotcrete, segments, masonry, rock)? | BR-01 | **Yes** | WA-03 |
+| Q-02a | How dark is the tunnel (lux, or fully dark / some fixed lights)? | BR-02 | No | WA-02 |
+| Q-02b | May the device carry its own light? Any limits? | BR-02 | **Yes** | WA-02 |
+| Q-03a | Is there a severity scale or standard you use? Who owns it? | BR-03 | **Yes** | WA-05 |
 | Q-03b | Does severity need crack width in mm, or is a visual grade enough? | BR-03 | **Yes** | WA-05 |
-| Q-03c | Can you share examples of cracks you have already graded? | BR-03 | No | KIV-06 |
+| Q-03c | Can you share cracks you have already graded? | BR-03 | No | KIV-06 |
 | Q-04a | What should the VLM do: detect, grade, describe, or answer questions? | BR-04 | **Yes** | WA-06 |
-| Q-04b | Must the VLM run on the worn device, or may it run on a server over the tunnel connection? | BR-04, BR-07 | **Yes** | WA-06 |
+| Q-04b | Must the VLM run on the device, or may it run on a server over the tunnel connection? | BR-04, BR-07 | **Yes** | WA-06 |
 | Q-05a | Tunnel shape and size (width, height or diameter)? | BR-05 | **Yes** | WA-01 |
-| Q-05b | Where is the walkway and how far is it from the walls and the crown? | BR-05 | **Yes** | WA-01 |
-| Q-05c | Which surfaces must be inspected (one wall, both walls, crown, floor)? | BR-05 | **Yes** | WA-01 |
-| Q-05d | How long may one inspection of the 1 km take? Normal walking pace? | BR-05 | No | — |
-| Q-05e | Site safety rules affecting the device (lights, batteries, PPE, hazardous-area rating)? | BR-05 | No | — |
-| Q-06 | Confirm "no occlusion": no cables, pipes, signs or equipment in front of the lining? | BR-06 | No | WA-10 |
-| Q-07a | What connection is there (Wi-Fi, cellular, wired) and is there power along the tunnel? | BR-07 | No | WA-07 |
+| Q-05b | Where do people walk, and how far is that from the walls and the ceiling? | BR-05 | **Yes** | WA-01 |
+| Q-05c | Confirm that walls, floor and ceiling are all in scope | BR-05 | No | WA-11 |
+| Q-05d | How long may one 1 km inspection take? Normal walking pace? | BR-05 | No | — |
+| Q-05e | Site safety rules affecting the device (lights, batteries, PPE, hazardous area)? | BR-05 | No | — |
+| Q-06 | Confirm no cables, pipes, signs or equipment in front of the surfaces | BR-06 | No | WA-10 |
+| Q-07a | What connection is there (Wi-Fi, cellular, wired), and is there power along the tunnel? | BR-07 | No | WA-07 |
 | Q-07b | Bandwidth, and coverage along the full 1 km? | BR-07 | No | WA-07 |
-| Q-07c | May data (video) be sent off-site, or must it stay local? | BR-07 | No | — |
-| Q-08a | Maximum weight the person can carry or wear? | BR-08 | **Yes** | WA-08 |
-| Q-08b | Where should it be worn (chest, head, belt, backpack), or is handheld acceptable? | BR-08 | **Yes** | WA-08 |
+| Q-07c | May data (video) leave the site? | BR-07 | No | — |
+| Q-08b | Should the unit be hand-held only, or may it also be worn on a lanyard or clip? | BR-08 | No | — |
 | Q-08c | How long is a shift, and how many runs per shift? | BR-08 | No | — |
-| Q-09 | If live detection is used, how quickly must an alert arrive? | BR-09 | No | KIV-05 |
-| Q-10 | Confirm "no similar-looking objects": no painted lines, joints, cables or stains that look like cracks? | BR-10 | No | WA-10 |
-| Q-K3 | Who will use the device and who will use the results? What should they receive (CSV, PDF report, review screen)? | KIV-03 | No | WA-09 |
-| Q-K4 | Do you have a specific VLM in mind, or any rule about which one we use? | KIV-04 | No | — |
-| Q-K5 | When the walker gets an alert, what should they do (stop, mark, re-scan, continue)? | KIV-05 | No | — |
-| Q-K6a | Is there existing footage of this tunnel? If not, when could we record a pilot? | KIV-06 | **Yes (for targets)** | — |
+| Q-09 | Is off-device detection acceptable if the live alert still arrives in time? | BR-09 | No | — |
+| Q-10 | Please restate "no similar-looking objects", given spalling is present (BR-11) | BR-10 | **Yes** | WA-10 |
+| Q-11a | Should spalling be ignored, or reported as its own class? | BR-11 | **Yes** | — |
+| Q-11b | Are there other look-alikes to separate (joints, stains, cables, markings)? | BR-11 | No | — |
+| Q-12a | How accurate must a crack's position be? | BR-12 | **Yes** | — |
+| Q-12b | Coordinates (latitude/longitude) or distance along the tunnel from an entrance? Is there a surveyed tunnel line or chainage markers? | BR-12 | **Yes** | — |
+| Q-13a | Who uses the platform, and where is it hosted (your servers, cloud)? | BR-13 | No | — |
+| Q-13b | Should the platform follow the same crack across repeat inspections? | BR-13 | **Yes** | — |
+| Q-14a | What is the maximum delay for a live alert? | BR-14 | **Yes** | — |
+| Q-14b | Sound, vibration, screen, or a mix? | BR-14 | No | — |
+| Q-15a | How close to an iPhone 13 must the size and weight be: a hard limit or a target, and with what tolerance? | BR-15 | **Yes** | — |
+| Q-15c | Is an off-the-shelf phone acceptable, or must it be a dedicated device? | BR-15 | No | — |
+| Q-K3 | Who uses the device and the results, and what should they receive besides the platform? | KIV-03 | No | WA-09 |
+| Q-K4 | Do you have a specific VLM in mind? | KIV-04 | No | — |
+| Q-K5 | When the user gets an alert, what should they do? | KIV-05 | No | — |
+| Q-K6a | Is there footage of this tunnel? If not, when could we record a pilot? | KIV-06 | **Yes (for targets)** | — |
 | Q-K6b | Can we access the tunnel, and who may see or keep the footage? | KIV-06 | **Yes (for targets)** | — |
-| Q-K1 | Do you need each crack's position in the tunnel? If so, how precise? | KIV-01 | No | — |
-| Q-K2 | Do you need to track the same cracks across repeat inspections? | KIV-02 | No | — |
 
 ---
 
 ## 18. Appendix
 
-**Related documents (this repo):**
-- `CLAUDE.md`: project context, non-negotiable rules, phase gates, crack record contract
-- `requirements/register.csv`: BR / TR / KIV register (source of truth; to be created)
-- `requirements/open_questions.md`: customer questions (to be created from Section 17)
-- `research/hardware/`, `research/software/`: option comparisons (to be created)
-- `decisions/`: G3 decisions (to be created)
-
-**Change log:**
-- 2026-12-16: v1 draft. Replaced an unrelated template PRD. Added KIV-03 to KIV-06 and WA-01 to WA-10 as directed by the author. Working baseline v1 set to body-worn split hardware + Option B software.
+**Related documents:**
+- `CLAUDE.md`: how Claude works in this repo (rules, gates, commands)
+- `requirements/register.csv`: BR / TR / KIV register (source of truth)
+- `requirements/open_questions.md`: customer questions (to be created from §17)
+- `docs/ai_logs.md`: AI interaction log
+- `research/`, `decisions/`: option comparisons and choices (to be created)

@@ -35,7 +35,7 @@ Output: `requirements/open_questions.md`. Read `requirements/register.csv` and a
 | Crack position (BR-12) | Accuracy needed; is distance along the tunnel acceptable, since satellite signals generally do not reach inside; survey drawing of the tunnel line; may markers or beacons be fixed | Positioning method, sensors, record contract |
 | Platform (BR-13) | Who uses it; hosted where; follow the same crack across visits; reports or exports needed; number of users and tunnels | Data model, hosting, crack matching |
 | Look-alikes (BR-11) | Is spalling ignored or reported as its own class; cracks inside or beside spalling; other damage seen on site | Label classes, record contract, metrics |
-| Size limit (BR-15) | Tolerance on size and weight; whole system or only the held part; may it be an actual phone | Hardware concept |
+| Size limit (BR-15) | Tolerance on size and weight; hard limit or target; may it be an off-the-shelf phone | Hardware concept |
 | Data | Existing photos or footage; permission to record; site visit date; confidentiality | Training and test plan, off-device processing |
 | Project | Budget, units needed, deadline, demo conditions, success criteria | Build vs buy, scope |
 
