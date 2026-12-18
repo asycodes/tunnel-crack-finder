@@ -1,6 +1,6 @@
 # Tunnel Crack Finder
 
-**Problem statement.** Cracks of any form in a 1 km tunnel must be found in low light, told apart from similar damage such as spalling, graded by severity and tagged with a position, by one person carrying a device similar in size and weight to an iPhone 13 that alerts them live, uses a vision-language model and reports to a monitoring platform.
+**Problem statement.** Cracks of any form in a 1 km tunnel must be found in low light, told apart from similar damage such as spalling, graded by severity and tagged with a position, by one person carrying a device similar in size and weight to an iPhone 13 that alerts them live, uses a vision-language model and reports to a monitoring platform. (BASED ON AMBIGIOUS REQUIREMETNS GIVEN)
 
 Each part of this statement is a requirement confirmed by the customer (`requirements/register.csv`).
 
@@ -10,7 +10,9 @@ Author: Muhammad Asyraf Bin Omar.
 
 ## Video
 
-*(video placeholder: drag `media/product_video_v1/out/product_video_v1.mp4` here on github.com)*
+
+https://github.com/user-attachments/assets/7a3a30be-aaa2-4044-b0e5-cb8056eb2e40
+
 
 Voice generated with ElevenLabs (elevenlabs.io). Music: "Wallpaper" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0. Sources: `media/product_video_v1/SOURCE.md`.
 
