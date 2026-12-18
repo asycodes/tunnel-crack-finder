@@ -1,0 +1,305 @@
+// Quick-release base and insert
+// Chest-panel base with a T-slot rail (stand-in for the dovetail), strap slots,
+// latch button, and a sliding insert with a 1/4-20 stud for the tilt head.
+// Serves TR-09 (carried, safe to hold) and BR-08 (phone can be released into the hand).
+// Frame: back face on y = 0 (against the chest panel), +Y forward, Z up, centred on X and Z.
+// All dimensions are placeholders (provenance `initial`), not design values.
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
+
+baseWidth = 50mm
+baseHeight = 50mm
+baseThickness = 6mm
+slotLength = 40mm
+slotHeight = 4mm
+slotCentreZ = 21mm
+railLength = 34mm
+railOuterX = 19mm
+channelHalfWidth = 15mm
+lipHalfGap = 12mm
+railHeight = 4mm
+lipThickness = 2mm
+stopHeight = 4mm
+overlap = 0.1mm
+clearance = 0.2mm
+insertWidth = 38mm
+insertHeight = 38mm
+insertThickness = 8mm
+studDiameter = 6.35mm
+studThreadCallout = "1/4-20 UNC"
+studLength = 4.5mm
+latchDiameter = 8mm
+latchLength = 4mm
+
+// Base plate
+plateSketch = sketch(on = XZ) {
+  bottom = line(start = [var -25mm, var -25mm], end = [var 25mm, var -25mm])
+  right = line(start = [var 25mm, var -25mm], end = [var 25mm, var 25mm])
+  top = line(start = [var 25mm, var 25mm], end = [var -25mm, var 25mm])
+  left = line(start = [var -25mm, var 25mm], end = [var -25mm, var -25mm])
+  coincident([bottom.end, right.start])
+  coincident([right.end, top.start])
+  coincident([top.end, left.start])
+  coincident([left.end, bottom.start])
+  horizontal(bottom)
+  vertical(right)
+  horizontal(top)
+  vertical(left)
+  horizontalDistance([ORIGIN, bottom.start]) == -(baseWidth / 2): mm
+  verticalDistance([ORIGIN, bottom.start]) == -(baseHeight / 2): mm
+  horizontalDistance([bottom.start, bottom.end]) == baseWidth
+  verticalDistance([right.start, right.end]) == baseHeight
+}
+plate = extrude(region(segments = [plateSketch.bottom, plateSketch.right], intersectionIndex = -1, direction = CCW), length = baseThickness, symmetric = true)
+  |> translate(xyz = [0mm, (baseThickness / 2): mm, 0mm], global = true)
+
+// Strap slots near the top and bottom edges
+upperSlotSketch = sketch(on = XZ) {
+  bottom = line(start = [var -20mm, var 19mm], end = [var 20mm, var 19mm])
+  right = line(start = [var 20mm, var 19mm], end = [var 20mm, var 23mm])
+  top = line(start = [var 20mm, var 23mm], end = [var -20mm, var 23mm])
+  left = line(start = [var -20mm, var 23mm], end = [var -20mm, var 19mm])
+  coincident([bottom.end, right.start])
+  coincident([right.end, top.start])
+  coincident([top.end, left.start])
+  coincident([left.end, bottom.start])
+  horizontal(bottom)
+  vertical(right)
+  horizontal(top)
+  vertical(left)
+  horizontalDistance([ORIGIN, bottom.start]) == -(slotLength / 2): mm
+  verticalDistance([ORIGIN, bottom.start]) == slotCentreZ - (slotHeight / 2): mm
+  horizontalDistance([bottom.start, bottom.end]) == slotLength
+  verticalDistance([right.start, right.end]) == slotHeight
+}
+lowerSlotSketch = sketch(on = XZ) {
+  bottom = line(start = [var -20mm, var -23mm], end = [var 20mm, var -23mm])
+  right = line(start = [var 20mm, var -23mm], end = [var 20mm, var -19mm])
+  top = line(start = [var 20mm, var -19mm], end = [var -20mm, var -19mm])
+  left = line(start = [var -20mm, var -19mm], end = [var -20mm, var -23mm])
+  coincident([bottom.end, right.start])
+  coincident([right.end, top.start])
+  coincident([top.end, left.start])
+  coincident([left.end, bottom.start])
+  horizontal(bottom)
+  vertical(right)
+  horizontal(top)
+  vertical(left)
+  horizontalDistance([ORIGIN, bottom.start]) == -(slotLength / 2): mm
+  verticalDistance([ORIGIN, bottom.start]) == -slotCentreZ - (slotHeight / 2): mm
+  horizontalDistance([bottom.start, bottom.end]) == slotLength
+  verticalDistance([right.start, right.end]) == slotHeight
+}
+upperSlotTool = extrude(region(segments = [upperSlotSketch.bottom, upperSlotSketch.right], intersectionIndex = -1, direction = CCW), length = baseThickness + 0.2mm, symmetric = true)
+  |> translate(xyz = [0mm, (baseThickness / 2): mm, 0mm], global = true)
+lowerSlotTool = extrude(region(segments = [lowerSlotSketch.bottom, lowerSlotSketch.right], intersectionIndex = -1, direction = CCW), length = baseThickness + 0.2mm, symmetric = true)
+  |> translate(xyz = [0mm, (baseThickness / 2): mm, 0mm], global = true)
+slottedPlate = subtract(plate, tools = [upperSlotTool, lowerSlotTool])
+
+// T-slot rails along Z (rail block plus overhanging lip, each side)
+leftBlockSketch = sketch(on = XY) {
+  bottom = line(start = [var -19mm, var 5.9mm], end = [var -15mm, var 5.9mm])
+  right = line(start = [var -15mm, var 5.9mm], end = [var -15mm, var 10mm])
+  top = line(start = [var -15mm, var 10mm], end = [var -19mm, var 10mm])
+  left = line(start = [var -19mm, var 10mm], end = [var -19mm, var 5.9mm])
+  coincident([bottom.end, right.start])
+  coincident([right.end, top.start])
+  coincident([top.end, left.start])
+  coincident([left.end, bottom.start])
+  horizontal(bottom)
+  vertical(right)
+  horizontal(top)
+  vertical(left)
+  horizontalDistance([ORIGIN, bottom.start]) == -railOuterX
+  verticalDistance([ORIGIN, bottom.start]) == baseThickness - overlap
+  horizontalDistance([bottom.start, bottom.end]) == railOuterX - channelHalfWidth
+  verticalDistance([right.start, right.end]) == railHeight + overlap
+}
+rightBlockSketch = sketch(on = XY) {
+  bottom = line(start = [var 15mm, var 5.9mm], end = [var 19mm, var 5.9mm])
+  right = line(start = [var 19mm, var 5.9mm], end = [var 19mm, var 10mm])
+  top = line(start = [var 19mm, var 10mm], end = [var 15mm, var 10mm])
+  left = line(start = [var 15mm, var 10mm], end = [var 15mm, var 5.9mm])
+  coincident([bottom.end, right.start])
+  coincident([right.end, top.start])
+  coincident([top.end, left.start])
+  coincident([left.end, bottom.start])
+  horizontal(bottom)
+  vertical(right)
+  horizontal(top)
+  vertical(left)
+  horizontalDistance([ORIGIN, bottom.start]) == channelHalfWidth
+  verticalDistance([ORIGIN, bottom.start]) == baseThickness - overlap
+  horizontalDistance([bottom.start, bottom.end]) == railOuterX - channelHalfWidth
+  verticalDistance([right.start, right.end]) == railHeight + overlap
+}
+leftLipSketch = sketch(on = XY) {
+  bottom = line(start = [var -19mm, var 9.9mm], end = [var -12mm, var 9.9mm])
+  right = line(start = [var -12mm, var 9.9mm], end = [var -12mm, var 12mm])
+  top = line(start = [var -12mm, var 12mm], end = [var -19mm, var 12mm])
+  left = line(start = [var -19mm, var 12mm], end = [var -19mm, var 9.9mm])
+  coincident([bottom.end, right.start])
+  coincident([right.end, top.start])
+  coincident([top.end, left.start])
+  coincident([left.end, bottom.start])
+  horizontal(bottom)
+  vertical(right)
+  horizontal(top)
+  vertical(left)
+  horizontalDistance([ORIGIN, bottom.start]) == -railOuterX
+  verticalDistance([ORIGIN, bottom.start]) == baseThickness + railHeight - overlap
+  horizontalDistance([bottom.start, bottom.end]) == railOuterX - lipHalfGap
+  verticalDistance([right.start, right.end]) == lipThickness + overlap
+}
+rightLipSketch = sketch(on = XY) {
+  bottom = line(start = [var 12mm, var 9.9mm], end = [var 19mm, var 9.9mm])
+  right = line(start = [var 19mm, var 9.9mm], end = [var 19mm, var 12mm])
+  top = line(start = [var 19mm, var 12mm], end = [var 12mm, var 12mm])
+  left = line(start = [var 12mm, var 12mm], end = [var 12mm, var 9.9mm])
+  coincident([bottom.end, right.start])
+  coincident([right.end, top.start])
+  coincident([top.end, left.start])
+  coincident([left.end, bottom.start])
+  horizontal(bottom)
+  vertical(right)
+  horizontal(top)
+  vertical(left)
+  horizontalDistance([ORIGIN, bottom.start]) == lipHalfGap
+  verticalDistance([ORIGIN, bottom.start]) == baseThickness + railHeight - overlap
+  horizontalDistance([bottom.start, bottom.end]) == railOuterX - lipHalfGap
+  verticalDistance([right.start, right.end]) == lipThickness + overlap
+}
+stopSketch = sketch(on = XY) {
+  bottom = line(start = [var -19mm, var 5.9mm], end = [var 19mm, var 5.9mm])
+  right = line(start = [var 19mm, var 5.9mm], end = [var 19mm, var 12mm])
+  top = line(start = [var 19mm, var 12mm], end = [var -19mm, var 12mm])
+  left = line(start = [var -19mm, var 12mm], end = [var -19mm, var 5.9mm])
+  coincident([bottom.end, right.start])
+  coincident([right.end, top.start])
+  coincident([top.end, left.start])
+  coincident([left.end, bottom.start])
+  horizontal(bottom)
+  vertical(right)
+  horizontal(top)
+  vertical(left)
+  horizontalDistance([ORIGIN, bottom.start]) == -railOuterX
+  verticalDistance([ORIGIN, bottom.start]) == baseThickness - overlap
+  horizontalDistance([bottom.start, bottom.end]) == 2 * railOuterX
+  verticalDistance([right.start, right.end]) == railHeight + lipThickness + overlap
+}
+leftBlock = extrude(region(segments = [leftBlockSketch.bottom, leftBlockSketch.right], intersectionIndex = -1, direction = CCW), length = railLength, symmetric = true)
+rightBlock = extrude(region(segments = [rightBlockSketch.bottom, rightBlockSketch.right], intersectionIndex = -1, direction = CCW), length = railLength, symmetric = true)
+leftLip = extrude(region(segments = [leftLipSketch.bottom, leftLipSketch.right], intersectionIndex = -1, direction = CCW), length = railLength, symmetric = true)
+rightLip = extrude(region(segments = [rightLipSketch.bottom, rightLipSketch.right], intersectionIndex = -1, direction = CCW), length = railLength, symmetric = true)
+stop = extrude(region(segments = [stopSketch.bottom, stopSketch.right], intersectionIndex = -1, direction = CCW), length = stopHeight, symmetric = true)
+  |> translate(xyz = [0mm, 0mm, -(railLength / 2): mm - (stopHeight / 2): mm], global = true)
+base = union([
+  slottedPlate,
+  leftBlock,
+  rightBlock,
+  leftLip,
+  rightLip,
+  stop
+])
+  |> appearance(color = "#3b4148", metalness = 30, roughness = 60)
+
+// Spring latch button on the right rail
+latchSketch = sketch(on = XY) {
+  outline = circle(center = [var 0mm, var 0mm], start = [var 4mm, var 0mm])
+  coincident([outline.center, ORIGIN])
+  horizontal([outline.center, outline.start])
+  diameter(outline) == latchDiameter
+}
+latch = extrude(region(segments = [latchSketch.outline]), length = latchLength, symmetric = true)
+  |> rotate(axis = Y, angle = 90deg, global = true)
+  |> translate(xyz = [railOuterX + (latchLength / 2): mm, baseThickness + (railHeight / 2): mm + (lipThickness / 2): mm, 0mm], global = true)
+  |> appearance(color = "#b5452f", metalness = 10, roughness = 60)
+
+// Sliding insert, shown fully engaged on the stop
+flangeSketch = sketch(on = XY) {
+  bottom = line(start = [var -14.6mm, var 6.2mm], end = [var 14.6mm, var 6.2mm])
+  right = line(start = [var 14.6mm, var 6.2mm], end = [var 14.6mm, var 9.8mm])
+  top = line(start = [var 14.6mm, var 9.8mm], end = [var -14.6mm, var 9.8mm])
+  left = line(start = [var -14.6mm, var 9.8mm], end = [var -14.6mm, var 6.2mm])
+  coincident([bottom.end, right.start])
+  coincident([right.end, top.start])
+  coincident([top.end, left.start])
+  coincident([left.end, bottom.start])
+  horizontal(bottom)
+  vertical(right)
+  horizontal(top)
+  vertical(left)
+  horizontalDistance([ORIGIN, bottom.start]) == -channelHalfWidth + clearance * 2
+  verticalDistance([ORIGIN, bottom.start]) == baseThickness + clearance
+  horizontalDistance([bottom.start, bottom.end]) == 2 * channelHalfWidth - clearance * 4
+  verticalDistance([right.start, right.end]) == railHeight - clearance * 2
+}
+stemSketch = sketch(on = XY) {
+  bottom = line(start = [var -11.6mm, var 9.7mm], end = [var 11.6mm, var 9.7mm])
+  right = line(start = [var 11.6mm, var 9.7mm], end = [var 11.6mm, var 12.3mm])
+  top = line(start = [var 11.6mm, var 12.3mm], end = [var -11.6mm, var 12.3mm])
+  left = line(start = [var -11.6mm, var 12.3mm], end = [var -11.6mm, var 9.7mm])
+  coincident([bottom.end, right.start])
+  coincident([right.end, top.start])
+  coincident([top.end, left.start])
+  coincident([left.end, bottom.start])
+  horizontal(bottom)
+  vertical(right)
+  horizontal(top)
+  vertical(left)
+  horizontalDistance([ORIGIN, bottom.start]) == -lipHalfGap + clearance * 2
+  verticalDistance([ORIGIN, bottom.start]) == baseThickness + railHeight - clearance - overlap
+  horizontalDistance([bottom.start, bottom.end]) == 2 * lipHalfGap - clearance * 4
+  verticalDistance([right.start, right.end]) == lipThickness + clearance * 2 + overlap * 2
+}
+bodySketch = sketch(on = XZ) {
+  bottom = line(start = [var -19mm, var -19mm], end = [var 19mm, var -19mm])
+  right = line(start = [var 19mm, var -19mm], end = [var 19mm, var 19mm])
+  top = line(start = [var 19mm, var 19mm], end = [var -19mm, var 19mm])
+  left = line(start = [var -19mm, var 19mm], end = [var -19mm, var -19mm])
+  coincident([bottom.end, right.start])
+  coincident([right.end, top.start])
+  coincident([top.end, left.start])
+  coincident([left.end, bottom.start])
+  horizontal(bottom)
+  vertical(right)
+  horizontal(top)
+  vertical(left)
+  horizontalDistance([ORIGIN, bottom.start]) == -(insertWidth / 2): mm
+  verticalDistance([ORIGIN, bottom.start]) == -(insertHeight / 2): mm
+  horizontalDistance([bottom.start, bottom.end]) == insertWidth
+  verticalDistance([right.start, right.end]) == insertHeight
+}
+studSketch = sketch(on = XY) {
+  outline = circle(center = [var 0mm, var 0mm], start = [var 3.175mm, var 0mm])
+  coincident([outline.center, ORIGIN])
+  horizontal([outline.center, outline.start])
+  diameter(outline) == studDiameter
+}
+insertBack = baseThickness + railHeight + lipThickness + clearance
+insertFront = insertBack + insertThickness
+flange = extrude(region(segments = [flangeSketch.bottom, flangeSketch.right], intersectionIndex = -1, direction = CCW), length = railLength, symmetric = true)
+stem = extrude(region(segments = [stemSketch.bottom, stemSketch.right], intersectionIndex = -1, direction = CCW), length = railLength, symmetric = true)
+insertBody = extrude(region(segments = [bodySketch.bottom, bodySketch.right], intersectionIndex = -1, direction = CCW), length = insertThickness, symmetric = true)
+  |> translate(xyz = [0mm, insertBack + (insertThickness / 2): mm, 0mm], global = true)
+insertStud = extrude(region(segments = [studSketch.outline]), length = studLength + overlap, symmetric = true)
+  |> rotate(axis = X, angle = -90deg, global = true)
+  |> translate(xyz = [0mm, insertFront + (studLength / 2): mm - (overlap / 2): mm, 0mm], global = true)
+insert = union([flange, stem, insertBody, insertStud])
+  |> appearance(color = "#8a939b", metalness = 55, roughness = 45)
+
+export qrParts = [base, latch, insert]
+hide([
+  plateSketch,
+  upperSlotSketch,
+  lowerSlotSketch,
+  leftBlockSketch,
+  rightBlockSketch,
+  leftLipSketch,
+  rightLipSketch,
+  stopSketch,
+  latchSketch,
+  flangeSketch,
+  stemSketch,
+  bodySketch,
+  studSketch
+])

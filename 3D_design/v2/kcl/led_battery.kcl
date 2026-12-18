@@ -1,0 +1,55 @@
+// LED battery pack (v2, change C2)
+// Separate battery for the LED, on the back of the chest strap, behind the spine; cable to the light
+// not modelled. Capacity and mass `UNVERIFIED`. Serves TR-03 and TR-10 (phone battery not
+// used for the light).
+// Frame: body frame of torso_ref.kcl (X lateral, +Y forward, +Z up, z = 0 at the hip line).
+// All dimensions are placeholders (provenance `initial`), not design values.
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
+
+batteryCaseSketch = sketch(on = offsetPlane(XY, offset = 335mm)) {
+  bottom = line(start = [var -35mm, var -146mm], end = [var 35mm, var -146mm])
+  right = line(start = [var 35mm, var -146mm], end = [var 35mm, var -126mm])
+  top = line(start = [var 35mm, var -126mm], end = [var -35mm, var -126mm])
+  left = line(start = [var -35mm, var -126mm], end = [var -35mm, var -146mm])
+  coincident([bottom.end, right.start])
+  coincident([right.end, top.start])
+  coincident([top.end, left.start])
+  coincident([left.end, bottom.start])
+  horizontal(bottom)
+  vertical(right)
+  horizontal(top)
+  vertical(left)
+  horizontalDistance([ORIGIN, bottom.start]) == -35mm
+  verticalDistance([ORIGIN, bottom.start]) == -146mm
+  horizontalDistance([bottom.start, bottom.end]) == 70mm
+  verticalDistance([right.start, right.end]) == 20mm
+}
+batteryCase = extrude(region(segments = [batteryCaseSketch.bottom, batteryCaseSketch.right], intersectionIndex = -1, direction = CCW), length = 50mm)
+batteryButtonSketch = sketch(on = offsetPlane(XY, offset = 370mm)) {
+  bottom = line(start = [var -5mm, var -148mm], end = [var 5mm, var -148mm])
+  right = line(start = [var 5mm, var -148mm], end = [var 5mm, var -146mm])
+  top = line(start = [var 5mm, var -146mm], end = [var -5mm, var -146mm])
+  left = line(start = [var -5mm, var -146mm], end = [var -5mm, var -148mm])
+  coincident([bottom.end, right.start])
+  coincident([right.end, top.start])
+  coincident([top.end, left.start])
+  coincident([left.end, bottom.start])
+  horizontal(bottom)
+  vertical(right)
+  horizontal(top)
+  vertical(left)
+  horizontalDistance([ORIGIN, bottom.start]) == -5mm
+  verticalDistance([ORIGIN, bottom.start]) == -148mm
+  horizontalDistance([bottom.start, bottom.end]) == 10mm
+  verticalDistance([right.start, right.end]) == 2mm
+}
+batteryButton = extrude(region(segments = [batteryButtonSketch.bottom, batteryButtonSketch.right], intersectionIndex = -1, direction = CCW), length = 8mm)
+
+export ledBattery = [
+  appearance(batteryCase, color = "#24282c", metalness = 10, roughness = 70),
+  appearance(batteryButton, color = "#4a8f5a", metalness = 10, roughness = 50)
+]
+hide([
+  batteryCaseSketch,
+  batteryButtonSketch
+])

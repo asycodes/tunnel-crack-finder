@@ -1,0 +1,120 @@
+// H-HW-1 v1 assembly: iPhone 16 Pro on a chest strap harness
+// Chain from the body outward: torso reference -> harness panel -> quick-release base
+// and insert -> tilt head -> spring clamp -> phone (screen toward the body, camera
+// and LiDAR facing forward). Serves TR-01 and TR-17 (aim, via tiltAngle), TR-06
+// (LiDAR unobstructed), TR-09 and BR-08 (worn, hands-free).
+// World frame (body frame of torso_ref.kcl): X lateral, +Y forward, +Z up, z = 0 at the hip line.
+// Positive tiltAngle raises the camera toward the ceiling; negative lowers it toward the floor.
+// Placement values marked `initial` are placeholders, not design values.
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
+
+import bodyParts from "torso_ref.kcl"
+import harnessParts from "harness.kcl"
+import qrParts from "qr_base.kcl"
+import yoke from "tilt_yoke.kcl"
+import barrel from "tilt_barrel.kcl"
+import stud from "tilt_stud.kcl"
+import washer from "tilt_friction_washer.kcl"
+import knob from "tilt_lock_knob.kcl"
+import cap from "tilt_pivot_cap.kcl"
+import clampParts from "clamp.kcl"
+import phone from "phone.kcl"
+
+tiltAngle = 0deg
+assert(
+  tiltAngle,
+  isGreaterThanOrEqual = -30deg,
+  isLessThanOrEqual = 60deg,
+  error = "Tilt angle must be between -30 and 60 degrees",
+)
+
+// Placement (initial): harness plate centre above the hip line, and the chest surface there.
+// Both must match harness.kcl and torso_ref.kcl.
+mountHeight = 400mm
+chestFrontY = 120.5mm
+
+// Interface values taken from the part files
+panelThickness = 10mm // harness.kcl: 6 mm pad + 4 mm shell
+insertFront = 20.2mm // qr_base.kcl: front face of the insert body
+yokeHalfHeight = 12.5mm // tilt_yoke.kcl: yoke base sits 12.5 mm below its origin
+pivotHeight = 3.1mm // tilt_head.kcl
+studCentre = 10.5mm // tilt_head.kcl: stud centre above the pivot
+barrelRadius = 10mm // tilt_barrel.kcl
+clampBossFace = 24mm // clamp_sleeve.kcl: boss face 16 + 8 mm behind the clamp origin
+phoneWidth = 71.5mm // phone.kcl
+phoneHeight = 149.6mm // phone.kcl
+phoneGap = 0.2mm // gap between screen and clamp sleeve
+
+headY = chestFrontY + panelThickness + insertFront + yokeHalfHeight
+clampLift = barrelRadius + clampBossFace
+
+// Body side: mannequin and harness are already in the body frame; the quick-release sits on the plate
+mannequin = bodyParts
+harness = harnessParts
+quickRelease = qrParts
+  |> translate(xyz = [0mm, chestFrontY + panelThickness, mountHeight], global = true)
+
+// Tilt head, fixed parts (same layout as tilt_head.kcl), turned so the stud points forward
+rightWasher = clone(washer)
+  |> rotate(axis = Y, angle = 90deg, global = true)
+  |> translate(xyz = [10.5mm, 0mm, pivotHeight], global = true)
+leftWasher = washer
+  |> rotate(axis = Y, angle = 90deg, global = true)
+  |> translate(xyz = [-10.5mm, 0mm, pivotHeight], global = true)
+pivotKnob = knob
+  |> rotate(axis = Y, angle = 90deg, global = true)
+  |> translate(xyz = [15mm, 0mm, pivotHeight], global = true)
+pivotCap = cap
+  |> rotate(axis = Y, angle = -90deg, global = true)
+  |> translate(xyz = [-15mm, 0mm, pivotHeight], global = true)
+fixedHead = [
+  yoke,
+  leftWasher,
+  rightWasher,
+  pivotKnob,
+  pivotCap
+]
+  |> rotate(axis = X, angle = -90deg, global = true)
+  |> translate(xyz = [0mm, headY, mountHeight], global = true)
+
+// Tilting parts, built about the pivot axis, then tilted and placed with the same steps
+tiltBarrel = barrel
+  |> rotate(axis = X, angle = tiltAngle, global = true)
+  |> translate(xyz = [0mm, 0mm, pivotHeight], global = true)
+  |> rotate(axis = X, angle = -90deg, global = true)
+  |> translate(xyz = [0mm, headY, mountHeight], global = true)
+tiltStud = stud
+  |> translate(xyz = [0mm, 0mm, studCentre], global = true)
+  |> rotate(axis = X, angle = tiltAngle, global = true)
+  |> translate(xyz = [0mm, 0mm, pivotHeight], global = true)
+  |> rotate(axis = X, angle = -90deg, global = true)
+  |> translate(xyz = [0mm, headY, mountHeight], global = true)
+
+// Clamp: its socket boss faces the body and sits on the barrel top, over the stud
+tiltClamp = clampParts
+  |> rotate(axis = X, angle = 90deg, global = true)
+  |> translate(xyz = [0mm, 0mm, clampLift], global = true)
+  |> rotate(axis = X, angle = tiltAngle, global = true)
+  |> translate(xyz = [0mm, 0mm, pivotHeight], global = true)
+  |> rotate(axis = X, angle = -90deg, global = true)
+  |> translate(xyz = [0mm, headY, mountHeight], global = true)
+
+// Phone: portrait, screen against the clamp sleeve, camera island outward, centred in the jaws
+tiltPhone = phone
+  |> appearance(color = "#2b2d31", metalness = 40, roughness = 35)
+  |> rotate(axis = X, angle = 90deg, global = true)
+  |> rotate(axis = Z, angle = 180deg, global = true)
+  |> translate(
+       xyz = [
+         (phoneWidth / 2): mm,
+         phoneGap,
+         -(phoneHeight / 2): mm
+       ],
+       global = true,
+     )
+  |> rotate(axis = X, angle = 90deg, global = true)
+  |> translate(xyz = [0mm, 0mm, clampLift], global = true)
+  |> rotate(axis = X, angle = tiltAngle, global = true)
+  |> translate(xyz = [0mm, 0mm, pivotHeight], global = true)
+  |> rotate(axis = X, angle = -90deg, global = true)
+  |> translate(xyz = [0mm, headY, mountHeight], global = true)

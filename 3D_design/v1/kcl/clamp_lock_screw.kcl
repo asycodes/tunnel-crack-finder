@@ -1,0 +1,50 @@
+// Jaw locking screw
+// M3 nominal screw with a slotted hand-turn head.
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
+
+screwDiameter = 3mm
+screwLength = 9.5mm
+headDiameter = 7mm
+headHeight = 3mm
+slotWidth = 1.2mm
+slotDepth = 1mm
+
+shaftSketch = sketch(on = XY) {
+  profile = circle(center = [var 0mm, var 0mm], start = [var 1.5mm, var 0mm])
+  coincident([profile.center, ORIGIN])
+  horizontal([profile.center, profile.start])
+  diameter(profile) == screwDiameter
+}
+shaft = extrude(region(segments = [shaftSketch.profile]), length = screwLength, symmetric = true)
+headPlane = offsetPlane(XY, offset = (screwLength / 2): mm - 0.1mm)
+headSketch = sketch(on = headPlane) {
+  profile = circle(center = [var 0mm, var 0mm], start = [var 3.5mm, var 0mm])
+  coincident([profile.center, ORIGIN])
+  horizontal([profile.center, profile.start])
+  diameter(profile) == headDiameter
+}
+head = extrude(region(segments = [headSketch.profile]), length = headHeight + 0.1mm)
+blank = union([shaft, head])
+slotPlane = offsetPlane(XY, offset = (screwLength / 2): mm + headHeight + 0.1mm)
+slotSketch = sketch(on = slotPlane) {
+  bottom = line(start = [var -4mm, var -0.6mm], end = [var 4mm, var -0.6mm])
+  right = line(start = [var 4mm, var -0.6mm], end = [var 4mm, var 0.6mm])
+  top = line(start = [var 4mm, var 0.6mm], end = [var -4mm, var 0.6mm])
+  left = line(start = [var -4mm, var 0.6mm], end = [var -4mm, var -0.6mm])
+  coincident([bottom.end, right.start])
+  coincident([right.end, top.start])
+  coincident([top.end, left.start])
+  coincident([left.end, bottom.start])
+  horizontal(bottom)
+  vertical(right)
+  horizontal(top)
+  vertical(left)
+  horizontalDistance([ORIGIN, bottom.start]) == -4mm
+  verticalDistance([ORIGIN, bottom.start]) == -(slotWidth / 2): mm
+  horizontalDistance([bottom.start, bottom.end]) == 8mm
+  verticalDistance([right.start, right.end]) == slotWidth
+}
+slotTool = extrude(region(segments = [slotSketch.bottom, slotSketch.right], intersectionIndex = -1, direction = CCW), length = -(slotDepth + 0.1mm))
+export lockScrew = subtract(blank, tools = [slotTool])
+  |> appearance(color = "#a7afb3", metalness = 65, roughness = 40)
+hide([shaftSketch, headSketch, slotSketch])

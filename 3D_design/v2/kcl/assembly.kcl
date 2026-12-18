@@ -1,0 +1,197 @@
+// H-HW-2 v2 assembly: iPhone 16 Pro on a chest strap harness
+// Chain from the body outward: torso reference -> harness panel -> quick-release base
+// and insert -> yaw swivel -> tilt head -> spring clamp -> phone (screen toward the body),
+// with the LED light and lens hood riding on the clamp and the LED battery on the chest
+// strap. A fiducial plate is shown on the wall ahead for reference.
+// Serves TR-01 and TR-17 (aim, via yawAngle and tiltAngle; pass protocol), TR-02 and TR-03
+// (light), TR-06 (LiDAR unobstructed), TR-09 and BR-08 (worn, hands-free), TR-15 (plate).
+// World frame (body frame of torso_ref.kcl): X lateral, +Y forward, +Z up, z = 0 at the hip line.
+// Positive tiltAngle raises the camera toward the ceiling; negative lowers it toward the floor.
+// Placement values marked `initial` are placeholders, not design values.
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
+
+import bodyParts from "torso_ref.kcl"
+import harnessParts from "harness.kcl"
+import qrParts from "qr_base.kcl"
+import yoke from "tilt_yoke.kcl"
+import barrel from "tilt_barrel.kcl"
+import stud from "tilt_stud.kcl"
+import washer from "tilt_friction_washer.kcl"
+import knob from "tilt_lock_knob.kcl"
+import cap from "tilt_pivot_cap.kcl"
+import clampParts from "clamp.kcl"
+import phone from "phone.kcl"
+import swivelFixed, swivelMoving, swivelPlunger from "yaw_swivel.kcl"
+import ledParts from "led_light.kcl"
+import ledBattery from "led_battery.kcl"
+import lensHood from "lens_hood.kcl"
+import fiducialPlate from "fiducial_plate.kcl"
+
+// Yaw detents: 0deg (forward), 90deg (camera toward -X), -90deg (camera toward +X).
+// Recommended passes use one side detent for both passes (solution_design_v2.md §3).
+yawAngle = -90deg
+assert(
+  yawAngle,
+  isGreaterThanOrEqual = -90deg,
+  isLessThanOrEqual = 90deg,
+  error = "Yaw angle must be one of the detents: -90, 0 or 90 degrees",
+)
+
+tiltAngle = 15deg // recommended passes tilt the camera upward (initial)
+assert(
+  tiltAngle,
+  isGreaterThanOrEqual = -30deg,
+  isLessThanOrEqual = 45deg, // v1 allowed 60deg; the LED above the phone reaches the collar beyond about 50deg at yaw 0
+  error = "Tilt angle must be between -30 and 45 degrees",
+)
+
+// Placement (initial): harness plate centre above the hip line, and the chest surface there.
+// Both must match harness.kcl and torso_ref.kcl.
+mountHeight = 400mm
+chestFrontY = 120.5mm
+
+// Interface values taken from the part files
+panelThickness = 10mm // harness.kcl: 6 mm pad + 4 mm shell
+insertFront = 20.2mm // qr_base.kcl: front face of the insert body
+yokeHalfHeight = 12.5mm // tilt_yoke.kcl: yoke base sits 12.5 mm below its origin
+swivelBack = 24mm // yaw_swivel.kcl: fixed half back face behind the yaw axis
+swivelFront = 16mm // yaw_swivel.kcl: moving half front face ahead of the yaw axis
+pivotHeight = 3.1mm // tilt_head.kcl
+studCentre = 10.5mm // tilt_head.kcl: stud centre above the pivot
+barrelRadius = 10mm // tilt_barrel.kcl
+clampBossFace = 24mm // clamp_sleeve.kcl: boss face 16 + 8 mm behind the clamp origin
+phoneWidth = 71.5mm // phone.kcl
+phoneHeight = 149.6mm // phone.kcl
+phoneGap = 0.2mm // gap between screen and clamp sleeve
+
+yawAxisY = chestFrontY + panelThickness + insertFront + swivelBack
+headY = yawAxisY + swivelFront + yokeHalfHeight
+clampLift = barrelRadius + clampBossFace
+
+// Body side: mannequin and harness are already in the body frame; the quick-release sits on the plate
+mannequin = bodyParts
+harness = harnessParts
+quickRelease = qrParts
+  |> translate(xyz = [0mm, chestFrontY + panelThickness, mountHeight], global = true)
+
+// Tilt head, fixed parts (same layout as tilt_head.kcl), turned so the stud points forward
+rightWasher = clone(washer)
+  |> rotate(axis = Y, angle = 90deg, global = true)
+  |> translate(xyz = [10.5mm, 0mm, pivotHeight], global = true)
+leftWasher = washer
+  |> rotate(axis = Y, angle = 90deg, global = true)
+  |> translate(xyz = [-10.5mm, 0mm, pivotHeight], global = true)
+pivotKnob = knob
+  |> rotate(axis = Y, angle = 90deg, global = true)
+  |> translate(xyz = [15mm, 0mm, pivotHeight], global = true)
+pivotCap = cap
+  |> rotate(axis = Y, angle = -90deg, global = true)
+  |> translate(xyz = [-15mm, 0mm, pivotHeight], global = true)
+fixedHead = [
+  yoke,
+  leftWasher,
+  rightWasher,
+  pivotKnob,
+  pivotCap
+]
+  |> rotate(axis = X, angle = -90deg, global = true)
+  |> translate(xyz = [0mm, headY, mountHeight], global = true)
+  |> translate(xyz = [0mm, -yawAxisY, 0mm], global = true)
+  |> rotate(axis = Z, angle = yawAngle, global = true)
+  |> translate(xyz = [0mm, yawAxisY, 0mm], global = true)
+
+// Tilting parts, built about the pivot axis, then tilted and placed with the same steps
+tiltBarrel = barrel
+  |> rotate(axis = X, angle = tiltAngle, global = true)
+  |> translate(xyz = [0mm, 0mm, pivotHeight], global = true)
+  |> rotate(axis = X, angle = -90deg, global = true)
+  |> translate(xyz = [0mm, headY, mountHeight], global = true)
+  |> translate(xyz = [0mm, -yawAxisY, 0mm], global = true)
+  |> rotate(axis = Z, angle = yawAngle, global = true)
+  |> translate(xyz = [0mm, yawAxisY, 0mm], global = true)
+tiltStud = stud
+  |> translate(xyz = [0mm, 0mm, studCentre], global = true)
+  |> rotate(axis = X, angle = tiltAngle, global = true)
+  |> translate(xyz = [0mm, 0mm, pivotHeight], global = true)
+  |> rotate(axis = X, angle = -90deg, global = true)
+  |> translate(xyz = [0mm, headY, mountHeight], global = true)
+  |> translate(xyz = [0mm, -yawAxisY, 0mm], global = true)
+  |> rotate(axis = Z, angle = yawAngle, global = true)
+  |> translate(xyz = [0mm, yawAxisY, 0mm], global = true)
+
+// Clamp: its socket boss faces the body and sits on the barrel top, over the stud
+tiltClamp = clampParts
+  |> rotate(axis = X, angle = 90deg, global = true)
+  |> translate(xyz = [0mm, 0mm, clampLift], global = true)
+  |> rotate(axis = X, angle = tiltAngle, global = true)
+  |> translate(xyz = [0mm, 0mm, pivotHeight], global = true)
+  |> rotate(axis = X, angle = -90deg, global = true)
+  |> translate(xyz = [0mm, headY, mountHeight], global = true)
+  |> translate(xyz = [0mm, -yawAxisY, 0mm], global = true)
+  |> rotate(axis = Z, angle = yawAngle, global = true)
+  |> translate(xyz = [0mm, yawAxisY, 0mm], global = true)
+
+// Phone: portrait, screen against the clamp sleeve, camera island outward, centred in the jaws
+tiltPhone = phone
+  |> appearance(color = "#2b2d31", metalness = 40, roughness = 35)
+  |> rotate(axis = X, angle = 90deg, global = true)
+  |> rotate(axis = Z, angle = 180deg, global = true)
+  |> translate(
+       xyz = [
+         (phoneWidth / 2): mm,
+         phoneGap,
+         -(phoneHeight / 2): mm
+       ],
+       global = true,
+     )
+  |> rotate(axis = X, angle = 90deg, global = true)
+  |> translate(xyz = [0mm, 0mm, clampLift], global = true)
+  |> rotate(axis = X, angle = tiltAngle, global = true)
+  |> translate(xyz = [0mm, 0mm, pivotHeight], global = true)
+  |> rotate(axis = X, angle = -90deg, global = true)
+  |> translate(xyz = [0mm, headY, mountHeight], global = true)
+  |> translate(xyz = [0mm, -yawAxisY, 0mm], global = true)
+  |> rotate(axis = Z, angle = yawAngle, global = true)
+  |> translate(xyz = [0mm, yawAxisY, 0mm], global = true)
+
+// Yaw swivel: fixed half on the insert, moving half turns with the head
+swivelBase = swivelFixed
+  |> translate(xyz = [0mm, yawAxisY, mountHeight], global = true)
+swivelDetent = swivelPlunger
+  |> translate(xyz = [0mm, yawAxisY, mountHeight], global = true)
+swivelTurning = swivelMoving
+  |> rotate(axis = Z, angle = yawAngle, global = true)
+  |> translate(xyz = [0mm, yawAxisY, mountHeight], global = true)
+
+// LED light and lens hood: built in the clamp frame, so they follow the clamp's chain
+ledOnClamp = ledParts
+  |> rotate(axis = X, angle = 90deg, global = true)
+  |> translate(xyz = [0mm, 0mm, clampLift], global = true)
+  |> rotate(axis = X, angle = tiltAngle, global = true)
+  |> translate(xyz = [0mm, 0mm, pivotHeight], global = true)
+  |> rotate(axis = X, angle = -90deg, global = true)
+  |> translate(xyz = [0mm, headY, mountHeight], global = true)
+  |> translate(xyz = [0mm, -yawAxisY, 0mm], global = true)
+  |> rotate(axis = Z, angle = yawAngle, global = true)
+  |> translate(xyz = [0mm, yawAxisY, 0mm], global = true)
+hoodOnPhone = lensHood
+  |> rotate(axis = X, angle = 90deg, global = true)
+  |> translate(xyz = [0mm, 0mm, clampLift], global = true)
+  |> rotate(axis = X, angle = tiltAngle, global = true)
+  |> translate(xyz = [0mm, 0mm, pivotHeight], global = true)
+  |> rotate(axis = X, angle = -90deg, global = true)
+  |> translate(xyz = [0mm, headY, mountHeight], global = true)
+  |> translate(xyz = [0mm, -yawAxisY, 0mm], global = true)
+  |> rotate(axis = Z, angle = yawAngle, global = true)
+  |> translate(xyz = [0mm, yawAxisY, 0mm], global = true)
+
+// LED battery on the back of the chest strap (already in the body frame)
+lightBattery = ledBattery
+
+// Reference: a fiducial plate on the wall the camera faces, 1 m from the body axis
+// (tunnel 2 m wide, WA-01) and 1.5 m ahead, at mount height. Not a worn part.
+plateCentreX = 1000mm
+plateAhead = 1500mm
+wallPlate = fiducialPlate
+  |> rotate(axis = Z, angle = 90deg, global = true)
+  |> translate(xyz = [plateCentreX, plateAhead, mountHeight], global = true)

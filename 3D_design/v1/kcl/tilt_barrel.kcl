@@ -1,0 +1,41 @@
+// Tilt-head pivot barrel
+// Transverse barrel with pivot bore and tapped stud seat.
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
+
+barrelDiameter = 20mm
+barrelLength = 20mm
+pivotBoreDiameter = 5.2mm
+studTapDrill = 5.1054mm
+studThreadCallout = "1/4-20 UNC"
+studThreadDepth = 5mm
+
+barrelSketch = sketch(on = XY) {
+  outline = circle(center = [var 0mm, var 0mm], start = [var 10mm, var 0mm])
+  coincident([outline.center, ORIGIN])
+  horizontal([outline.center, outline.start])
+  diameter(outline) == barrelDiameter
+}
+barrelBlank = extrude(region(segments = [barrelSketch.outline]), length = barrelLength, symmetric = true)
+  |> rotate(axis = Y, angle = 90deg, global = true)
+
+pivotSketch = sketch(on = XY) {
+  bore = circle(center = [var 0mm, var 0mm], start = [var 2.6mm, var 0mm])
+  coincident([bore.center, ORIGIN])
+  horizontal([bore.center, bore.start])
+  diameter(bore) == pivotBoreDiameter
+}
+pivotTool = extrude(region(segments = [pivotSketch.bore]), length = barrelLength + 0.2mm, symmetric = true)
+  |> rotate(axis = Y, angle = 90deg, global = true)
+barrelWithPivot = subtract(barrelBlank, tools = [pivotTool])
+
+studPlane = offsetPlane(XY, offset = (barrelDiameter / 2): mm + 0.1mm)
+studSketch = sketch(on = studPlane) {
+  bore = circle(center = [var 0mm, var 0mm], start = [var 2.5527mm, var 0mm])
+  coincident([bore.center, ORIGIN])
+  horizontal([bore.center, bore.start])
+  diameter(bore) == studTapDrill
+}
+studTool = extrude(region(segments = [studSketch.bore]), length = -(studThreadDepth + 0.1mm))
+export barrel = subtract(barrelWithPivot, tools = [studTool])
+  |> appearance(color = "#a3abb0", metalness = 70, roughness = 35)
+hide([barrelSketch, pivotSketch, studSketch])

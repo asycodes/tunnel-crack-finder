@@ -1,0 +1,159 @@
+// Phone body
+// Parametric enclosure and rear camera island.
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
+
+bodyWidth = 71.5mm
+bodyHeight = 149.6mm
+bodyThickness = 8.25mm
+cornerRadius = 9mm
+rimRadius = 1mm
+islandSize = 36mm
+islandRise = 1.5mm
+islandLeftInset = 6mm
+islandTopInset = 6mm
+
+bodySketch = sketch(on = XY) {
+  bottom = line(start = [var 0mm, var 0mm], end = [var 71.5mm, var 0mm])
+  right = line(start = [var 71.5mm, var 0mm], end = [var 71.5mm, var 149.6mm])
+  top = line(start = [var 71.5mm, var 149.6mm], end = [var 0mm, var 149.6mm])
+  left = line(start = [var 0mm, var 149.6mm], end = [var 0mm, var 0mm])
+  coincident([bottom.end, right.start])
+  coincident([right.end, top.start])
+  coincident([top.end, left.start])
+  coincident([left.end, bottom.start])
+  coincident([bottom.start, ORIGIN])
+  horizontal(bottom)
+  vertical(right)
+  horizontal(top)
+  vertical(left)
+  horizontalDistance([bottom.start, bottom.end]) == bodyWidth
+  verticalDistance([right.start, right.end]) == bodyHeight
+}
+bodyProfile = region(segments = [bodySketch.bottom, bodySketch.right], intersectionIndex = -1, direction = CCW)
+blank = extrude(
+  bodyProfile,
+  length = bodyThickness,
+  tagStart = $frontFace,
+  tagEnd = $backFace,
+)
+rounded = fillet(
+  blank,
+  radius = cornerRadius,
+  edges = [
+    {
+      sideFaces = [
+        bodyProfile.tags.bottom,
+        bodyProfile.tags.right
+      ]
+    },
+    {
+      sideFaces = [
+        bodyProfile.tags.right,
+        bodyProfile.tags.top
+      ]
+    },
+    {
+      sideFaces = [
+        bodyProfile.tags.top,
+        bodyProfile.tags.left
+      ]
+    },
+    {
+      sideFaces = [
+        bodyProfile.tags.left,
+        bodyProfile.tags.bottom
+      ]
+    }
+  ],
+)
+body = fillet(
+  rounded,
+  radius = rimRadius,
+  edges = [
+    {
+      sideFaces = [bodyProfile.tags.bottom, frontFace]
+    },
+    {
+      sideFaces = [bodyProfile.tags.bottom, backFace]
+    }
+  ],
+)
+islandTop = bodyHeight - islandTopInset
+islandBottom = islandTop - islandSize
+islandPlane = offsetPlane(XY, offset = bodyThickness - 0.1mm)
+islandSketch = sketch(on = islandPlane) {
+  south = line(start = [var 6mm, var 107.6mm], end = [var 42mm, var 107.6mm])
+  east = line(start = [var 42mm, var 107.6mm], end = [var 42mm, var 143.6mm])
+  north = line(start = [var 42mm, var 143.6mm], end = [var 6mm, var 143.6mm])
+  west = line(start = [var 6mm, var 143.6mm], end = [var 6mm, var 107.6mm])
+  coincident([south.end, east.start])
+  coincident([east.end, north.start])
+  coincident([north.end, west.start])
+  coincident([west.end, south.start])
+  horizontal(south)
+  vertical(east)
+  horizontal(north)
+  vertical(west)
+  horizontalDistance([ORIGIN, south.start]) == islandLeftInset
+  verticalDistance([ORIGIN, south.start]) == islandBottom
+  horizontalDistance([south.start, south.end]) == islandSize
+  verticalDistance([east.start, east.end]) == islandSize
+}
+islandProfile = region(segments = [islandSketch.south, islandSketch.east], intersectionIndex = -1, direction = CCW)
+island = extrude(islandProfile, length = islandRise + 0.1mm)
+bodyWithIsland = union([body, island])
+
+lensDiameter = 12mm
+sensorDiameter = 5mm
+lensDepth = 0.8mm
+sensorDepth = 0.8mm
+cutterOverlap = 0.1mm
+cutPlane = offsetPlane(XY, offset = bodyThickness + islandRise + cutterOverlap)
+leftColumn = islandLeftInset + (islandSize / 4): mm
+rightColumn = islandLeftInset + (islandSize * 0.75): mm
+upperRow = islandTop - (islandSize / 4): mm
+lowerRow = islandBottom + (islandSize / 4): mm
+middleRow = islandBottom + (islandSize / 2): mm
+recessSketch = sketch(on = cutPlane) {
+  upperLens = circle(center = [var 15mm, var 134.6mm], start = [var 21mm, var 134.6mm])
+  lowerLens = circle(center = [var 15mm, var 116.6mm], start = [var 21mm, var 116.6mm])
+  rightLens = circle(center = [var 33mm, var 125.6mm], start = [var 39mm, var 125.6mm])
+  torch = circle(center = [var 33mm, var 134.6mm], start = [var 35.5mm, var 134.6mm])
+  lidar = circle(center = [var 33mm, var 116.6mm], start = [var 35.5mm, var 116.6mm])
+  horizontalDistance([ORIGIN, upperLens.center]) == leftColumn
+  verticalDistance([ORIGIN, upperLens.center]) == upperRow
+  diameter(upperLens) == lensDiameter
+  horizontalDistance([ORIGIN, lowerLens.center]) == leftColumn
+  verticalDistance([ORIGIN, lowerLens.center]) == lowerRow
+  diameter(lowerLens) == lensDiameter
+  horizontalDistance([ORIGIN, rightLens.center]) == rightColumn
+  verticalDistance([ORIGIN, rightLens.center]) == middleRow
+  diameter(rightLens) == lensDiameter
+  horizontalDistance([ORIGIN, torch.center]) == rightColumn
+  verticalDistance([ORIGIN, torch.center]) == upperRow
+  diameter(torch) == sensorDiameter
+  horizontalDistance([ORIGIN, lidar.center]) == rightColumn
+  verticalDistance([ORIGIN, lidar.center]) == lowerRow
+  diameter(lidar) == sensorDiameter
+  horizontal([upperLens.center, upperLens.start])
+  horizontal([lowerLens.center, lowerLens.start])
+  horizontal([rightLens.center, rightLens.start])
+  horizontal([torch.center, torch.start])
+  horizontal([lidar.center, lidar.start])
+}
+upperLensTool = extrude(region(segments = [recessSketch.upperLens]), length = -(lensDepth + cutterOverlap))
+lowerLensTool = extrude(region(segments = [recessSketch.lowerLens]), length = -(lensDepth + cutterOverlap))
+rightLensTool = extrude(region(segments = [recessSketch.rightLens]), length = -(lensDepth + cutterOverlap))
+torchTool = extrude(region(segments = [recessSketch.torch]), length = -(sensorDepth + cutterOverlap))
+lidarTool = extrude(region(segments = [recessSketch.lidar]), length = -(sensorDepth + cutterOverlap))
+export phone = subtract(
+  bodyWithIsland,
+  tools = [
+    upperLensTool,
+    lowerLensTool,
+    rightLensTool,
+    torchTool,
+    lidarTool
+  ],
+)
+hide([bodySketch, islandSketch, recessSketch])

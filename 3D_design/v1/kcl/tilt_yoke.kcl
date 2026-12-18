@@ -1,0 +1,83 @@
+// Tilt-head yoke
+// U-shaped support with pivot and underside mounting socket.
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
+
+yokeWidth = 30mm
+yokeHeight = 25mm
+yokeDepth = 22mm
+armThickness = 4mm
+baseThickness = 5mm
+pivotHeight = 3.1mm
+pivotBoreDiameter = 5.2mm
+mountThreadCallout = "1/4-20 UNC"
+mountTapDrill = 5.1054mm
+
+yokeSketch = sketch(on = XZ) {
+  bottom = line(start = [var -15mm, var -12.5mm], end = [var 15mm, var -12.5mm])
+  rightOuter = line(start = [var 15mm, var -12.5mm], end = [var 15mm, var 12.5mm])
+  rightTop = line(start = [var 15mm, var 12.5mm], end = [var 11mm, var 12.5mm])
+  rightInner = line(start = [var 11mm, var 12.5mm], end = [var 11mm, var -7.5mm])
+  baseTop = line(start = [var 11mm, var -7.5mm], end = [var -11mm, var -7.5mm])
+  leftInner = line(start = [var -11mm, var -7.5mm], end = [var -11mm, var 12.5mm])
+  leftTop = line(start = [var -11mm, var 12.5mm], end = [var -15mm, var 12.5mm])
+  leftOuter = line(start = [var -15mm, var 12.5mm], end = [var -15mm, var -12.5mm])
+  coincident([bottom.end, rightOuter.start])
+  coincident([rightOuter.end, rightTop.start])
+  coincident([rightTop.end, rightInner.start])
+  coincident([rightInner.end, baseTop.start])
+  coincident([baseTop.end, leftInner.start])
+  coincident([leftInner.end, leftTop.start])
+  coincident([leftTop.end, leftOuter.start])
+  coincident([leftOuter.end, bottom.start])
+  horizontal(bottom)
+  vertical(rightOuter)
+  horizontal(rightTop)
+  vertical(rightInner)
+  horizontal(baseTop)
+  vertical(leftInner)
+  horizontal(leftTop)
+  vertical(leftOuter)
+  horizontal([leftTop.start, rightTop.end])
+  horizontalDistance([ORIGIN, bottom.start]) == -(yokeWidth / 2): mm
+  verticalDistance([ORIGIN, bottom.start]) == -(yokeHeight / 2): mm
+  horizontalDistance([bottom.start, bottom.end]) == yokeWidth
+  verticalDistance([rightOuter.start, rightOuter.end]) == yokeHeight
+  horizontalDistance([rightTop.end, rightTop.start]) == armThickness
+  horizontalDistance([leftTop.end, leftTop.start]) == armThickness
+  verticalDistance([bottom.start, leftInner.start]) == baseThickness
+}
+yokeBlank = extrude(
+  region(
+    segments = [
+      yokeSketch.bottom,
+      yokeSketch.rightOuter
+    ],
+    intersectionIndex = -1,
+    direction = CCW,
+  ),
+  length = yokeDepth,
+  symmetric = true,
+)
+
+pivotSketch = sketch(on = XY) {
+  bore = circle(center = [var 0mm, var 0mm], start = [var 2.6mm, var 0mm])
+  coincident([bore.center, ORIGIN])
+  horizontal([bore.center, bore.start])
+  diameter(bore) == pivotBoreDiameter
+}
+pivotTool = extrude(region(segments = [pivotSketch.bore]), length = yokeWidth + 0.2mm, symmetric = true)
+  |> rotate(axis = Y, angle = 90deg, global = true)
+  |> translate(xyz = [0mm, 0mm, pivotHeight], global = true)
+yokeWithPivot = subtract(yokeBlank, tools = [pivotTool])
+
+mountPlane = offsetPlane(XY, offset = -(yokeHeight / 2): mm - 0.1mm)
+mountSketch = sketch(on = mountPlane) {
+  bore = circle(center = [var 0mm, var 0mm], start = [var 2.5527mm, var 0mm])
+  coincident([bore.center, ORIGIN])
+  horizontal([bore.center, bore.start])
+  diameter(bore) == mountTapDrill
+}
+mountTool = extrude(region(segments = [mountSketch.bore]), length = baseThickness + 0.2mm)
+export yoke = subtract(yokeWithPivot, tools = [mountTool])
+  |> appearance(color = "#68727c", metalness = 55, roughness = 48)
+hide([yokeSketch, pivotSketch, mountSketch])

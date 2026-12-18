@@ -1,0 +1,28 @@
+// Rubber jaw pad
+// One-millimeter protective pad for the phone edge.
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
+
+padThickness = 1mm
+padDepth = 12mm
+padHeight = 30mm
+padSketch = sketch(on = XY) {
+  bottom = line(start = [var -0.5mm, var -6mm], end = [var 0.5mm, var -6mm])
+  right = line(start = [var 0.5mm, var -6mm], end = [var 0.5mm, var 6mm])
+  top = line(start = [var 0.5mm, var 6mm], end = [var -0.5mm, var 6mm])
+  left = line(start = [var -0.5mm, var 6mm], end = [var -0.5mm, var -6mm])
+  coincident([bottom.end, right.start])
+  coincident([right.end, top.start])
+  coincident([top.end, left.start])
+  coincident([left.end, bottom.start])
+  horizontal(bottom)
+  vertical(right)
+  horizontal(top)
+  vertical(left)
+  horizontalDistance([ORIGIN, bottom.start]) == -(padThickness / 2): mm
+  verticalDistance([ORIGIN, bottom.start]) == -(padDepth / 2): mm
+  horizontalDistance([bottom.start, bottom.end]) == padThickness
+  verticalDistance([right.start, right.end]) == padDepth
+}
+export pad = extrude(region(segments = [padSketch.bottom, padSketch.right], intersectionIndex = -1, direction = CCW), length = padHeight, symmetric = true)
+  |> appearance(color = "#252629", metalness = 0, roughness = 90)
+hide(padSketch)

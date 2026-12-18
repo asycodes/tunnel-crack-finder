@@ -1,0 +1,6 @@
+// H-HW-1 v1 hardware
+// Opens the full assembly. Change tiltAngle and mountHeight in assembly.kcl.
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
+
+import "assembly.kcl" as assembly
+assembly

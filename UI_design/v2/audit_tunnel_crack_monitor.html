@@ -1,0 +1,241 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Miss Audit · Tunnel Crack Monitor</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0037B0',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1D4ED8',
+        'on-primary-container': '#FFFFFF',
+        'primary-tint': '#EFF4FF',
+        'on-primary-tint': '#002682',
+        'secondary': '#4D5B94',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#DCE1FF',
+        'on-secondary-container': '#1D2C63',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#690005',
+        'warning': '#9B4500',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDBCA',
+        'on-warning-container': '#532200',
+        'success': '#006D30',
+        'on-success': '#FFFFFF',
+        'success-container': '#C5FFCA',
+        'on-success-container': '#003916',
+        'surface': '#F8F9FC',
+        'surface-dim': '#E2E8F0',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F5F9',
+        'surface-container': '#E8EEF5',
+        'surface-container-high': '#DCE4EF',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'outline': '#64748B',
+        'outline-variant': '#CBD5E1',
+        'inverse-surface': '#1E293B',
+        'inverse-on-surface': '#F8FAFC',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body data-demo-page="audit" class="bg-surface text-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top Navigation Bar (App Shell) -->
+  <header class="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-20">
+    <div class="max-w-[1440px] mx-auto px-gutter-xl flex items-center justify-between gap-gutter-xl">
+      <div class="flex items-center gap-gutter-xl">
+        <!-- Product Name -->
+        <div class="flex items-center gap-gutter-sm py-gutter-md">
+          <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true" data-original-icon="tunnel">circle</span>
+          <span class="font-headline text-title-lg text-on-surface whitespace-nowrap" data-design-text-token="title-lg">Tunnel Crack Monitor</span>
+        </div>
+
+        <!-- Primary Navigation Tabs -->
+        <nav aria-label="Primary navigation">
+          <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+            <div role="tablist" aria-label="Workspace views" class="flex items-center gap-gutter-xs">
+              <button role="tab" id="tab-runs" aria-selected="false" aria-controls="panel-runs" tabindex="-1" type="button" class="px-gutter-lg py-gutter-lg border-b-2 border-transparent text-on-surface-variant hover:text-on-surface hover:border-outline-variant font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Runs</span>
+              </button>
+              <button role="tab" id="tab-map" aria-selected="false" aria-controls="panel-map" tabindex="-1" type="button" class="px-gutter-lg py-gutter-lg border-b-2 border-transparent text-on-surface-variant hover:text-on-surface hover:border-outline-variant font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Map</span>
+              </button>
+              <button role="tab" id="tab-queue" aria-selected="true" aria-controls="panel-queue" tabindex="0" type="button" class="px-gutter-lg py-gutter-lg border-b-2 border-primary text-primary font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Queue</span>
+              </button>
+              <button role="tab" id="tab-health" aria-selected="false" aria-controls="panel-health" tabindex="-1" type="button" class="px-gutter-lg py-gutter-lg border-b-2 border-transparent text-on-surface-variant hover:text-on-surface hover:border-outline-variant font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Health</span>
+              </button>
+            </div>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Sample Data Indicator -->
+      <div class="flex items-center gap-gutter-md">
+        <!-- COMPONENT: badge-status -->
+        <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-surface-container-low text-on-surface-variant border border-outline-variant">
+          <span class="font-mono text-mono-sm uppercase tracking-wider" data-design-text-token="mono-sm">SAMPLE DATA</span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main id="panel-audit" role="tabpanel" aria-labelledby="tab-audit" class="flex-1 w-full max-w-[1440px] mx-auto px-gutter-xl py-gutter-xl flex flex-col gap-gutter-lg">
+
+    <div class="flex flex-wrap items-end justify-between gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 class="font-headline text-headline-lg text-on-surface">Miss Audit</h1>
+        <p class="font-body text-body-md text-on-surface-variant text-pretty max-w-prose">Full-resolution frames saved at random times fixed before each run, independent of what the models found. Mark every crack you can see; cracks without a record are misses. The result estimates how many cracks the segmenter misses, and in P1 the marked frames become training labels.</p>
+      </div>
+      <div class="flex items-center gap-gutter-md">
+        <label for="audit-run" class="font-label text-label-md text-on-surface-variant">Run</label>
+        <select id="audit-run" class="rounded border border-outline-variant bg-surface-container-lowest font-mono text-mono-sm px-gutter-md py-gutter-xs"></select>
+      </div>
+    </div>
+
+    <section aria-label="Audit summary" class="grid grid-cols-4 gap-gutter-lg">
+      <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-on-surface-variant">Frames reviewed</span>
+        <span id="a-reviewed" class="font-mono text-mono-md text-on-surface"></span>
+      </div>
+      <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-on-surface-variant">Cracks seen in reviewed frames</span>
+        <span id="a-visible" class="font-mono text-mono-md text-on-surface"></span>
+      </div>
+      <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-on-surface-variant">Missed (no record)</span>
+        <span id="a-missed" class="font-mono text-mono-md text-on-surface"></span>
+      </div>
+      <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-on-surface-variant">Recall estimate (this run)</span>
+        <span id="a-recall" class="font-mono text-mono-md text-on-surface"></span>
+      </div>
+    </section>
+
+    <div class="grid grid-cols-[1fr_440px] gap-gutter-lg items-start">
+      <section aria-label="Audit frames" class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden">
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-surface-container-low border-b border-outline-variant">
+            <tr>
+              <th class="px-gutter-lg py-gutter-md font-label text-label-md text-on-surface-variant">Audit frame</th>
+              <th class="px-gutter-lg py-gutter-md font-label text-label-md text-on-surface-variant">Pass</th>
+              <th class="px-gutter-lg py-gutter-md font-label text-label-md text-on-surface-variant">Chainage</th>
+              <th class="px-gutter-lg py-gutter-md font-label text-label-md text-on-surface-variant">Surface</th>
+              <th class="px-gutter-lg py-gutter-md font-label text-label-md text-on-surface-variant">Cracks seen / with record</th>
+              <th class="px-gutter-lg py-gutter-md font-label text-label-md text-on-surface-variant">Status</th>
+            </tr>
+          </thead>
+          <tbody id="audit-tbody" class="divide-y divide-outline-variant font-mono text-mono-md"></tbody>
+        </table>
+      </section>
+
+      <aside aria-label="Selected audit frame" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-title-lg text-on-surface">Frame</h2>
+          <span id="a-sel-label" class="font-mono text-mono-sm text-on-surface-variant"></span>
+        </div>
+        <img src="evidence_frame.svg" alt="Audit frame (illustrative placeholder)" class="w-full rounded border border-outline-variant">
+        <p id="a-sel-meta" class="font-mono text-mono-sm text-on-surface-variant"></p>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button type="button" data-audit-action="No crack visible" class="audit-action px-gutter-md py-gutter-sm rounded border border-outline-variant hover:bg-primary-tint hover:border-primary font-label text-label-md">No crack visible</button>
+          <button type="button" data-audit-action="Mark crack" class="audit-action px-gutter-md py-gutter-sm rounded border border-outline-variant hover:bg-primary-tint hover:border-primary font-label text-label-md">Mark crack (draw outline)</button>
+          <button type="button" data-audit-action="Link to existing record" class="audit-action px-gutter-md py-gutter-sm rounded border border-outline-variant hover:bg-primary-tint hover:border-primary font-label text-label-md">Link mark to a record</button>
+          <button type="button" data-audit-action="Cannot judge" class="audit-action px-gutter-md py-gutter-sm rounded border border-outline-variant hover:bg-primary-tint hover:border-primary font-label text-label-md">Cannot judge</button>
+        </div>
+        <span id="a-status" role="status" aria-live="polite" class="font-mono text-mono-sm text-success hidden"></span>
+        <p class="font-body text-body-sm text-on-surface-variant">Records whose chainage lies near the frame are offered for linking. Marks are stored as labels with <span class="font-mono">label_source = human</span>; model outputs are never stored as labels.</p>
+      </aside>
+    </div>
+
+    <p id="a-note" class="font-body text-body-sm text-on-surface-variant"></p>
+  </main>
+
+
+<script src="demo_data.js"></script>
+<script src="demo.js"></script>
+</body></html>

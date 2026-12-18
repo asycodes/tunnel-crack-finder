@@ -1,0 +1,162 @@
+// Dedicated LED light (v2, change C2)
+// Panel above the phone, offset from the lens so the light shows surface relief, aimed
+// with the camera because it rides on the clamp. Product, output, mass and run time are
+// not chosen (`UNVERIFIED`). Serves TR-02 and TR-03; aimed at the target surface (FM-68).
+// Frame: clamp frame (phone face in XZ, camera toward +Y, clamp sleeve top at z = +15 mm).
+// All dimensions are placeholders (provenance `initial`), not design values.
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
+
+ledArmSketch = sketch(on = offsetPlane(XY, offset = 15mm)) {
+  bottom = line(start = [var -8mm, var -14mm], end = [var 8mm, var -14mm])
+  right = line(start = [var 8mm, var -14mm], end = [var 8mm, var -8mm])
+  top = line(start = [var 8mm, var -8mm], end = [var -8mm, var -8mm])
+  left = line(start = [var -8mm, var -8mm], end = [var -8mm, var -14mm])
+  coincident([bottom.end, right.start])
+  coincident([right.end, top.start])
+  coincident([top.end, left.start])
+  coincident([left.end, bottom.start])
+  horizontal(bottom)
+  vertical(right)
+  horizontal(top)
+  vertical(left)
+  horizontalDistance([ORIGIN, bottom.start]) == -8mm
+  verticalDistance([ORIGIN, bottom.start]) == -14mm
+  horizontalDistance([bottom.start, bottom.end]) == 16mm
+  verticalDistance([right.start, right.end]) == 6mm
+}
+ledArm = extrude(region(segments = [ledArmSketch.bottom, ledArmSketch.right], intersectionIndex = -1, direction = CCW), length = 71mm)
+ledHousingSketch = sketch(on = offsetPlane(XY, offset = 84mm)) {
+  bottom = line(start = [var -30mm, var -14mm], end = [var 30mm, var -14mm])
+  right = line(start = [var 30mm, var -14mm], end = [var 30mm, var 12mm])
+  top = line(start = [var 30mm, var 12mm], end = [var -30mm, var 12mm])
+  left = line(start = [var -30mm, var 12mm], end = [var -30mm, var -14mm])
+  coincident([bottom.end, right.start])
+  coincident([right.end, top.start])
+  coincident([top.end, left.start])
+  coincident([left.end, bottom.start])
+  horizontal(bottom)
+  vertical(right)
+  horizontal(top)
+  vertical(left)
+  horizontalDistance([ORIGIN, bottom.start]) == -30mm
+  verticalDistance([ORIGIN, bottom.start]) == -14mm
+  horizontalDistance([bottom.start, bottom.end]) == 60mm
+  verticalDistance([right.start, right.end]) == 26mm
+}
+ledHousing = extrude(region(segments = [ledHousingSketch.bottom, ledHousingSketch.right], intersectionIndex = -1, direction = CCW), length = 24mm)
+ledDiffuserSketch = sketch(on = offsetPlane(XY, offset = 86mm)) {
+  bottom = line(start = [var -27mm, var 12mm], end = [var 27mm, var 12mm])
+  right = line(start = [var 27mm, var 12mm], end = [var 27mm, var 13.5mm])
+  top = line(start = [var 27mm, var 13.5mm], end = [var -27mm, var 13.5mm])
+  left = line(start = [var -27mm, var 13.5mm], end = [var -27mm, var 12mm])
+  coincident([bottom.end, right.start])
+  coincident([right.end, top.start])
+  coincident([top.end, left.start])
+  coincident([left.end, bottom.start])
+  horizontal(bottom)
+  vertical(right)
+  horizontal(top)
+  vertical(left)
+  horizontalDistance([ORIGIN, bottom.start]) == -27mm
+  verticalDistance([ORIGIN, bottom.start]) == 12mm
+  horizontalDistance([bottom.start, bottom.end]) == 54mm
+  verticalDistance([right.start, right.end]) == 1.5mm
+}
+ledDiffuser = extrude(region(segments = [ledDiffuserSketch.bottom, ledDiffuserSketch.right], intersectionIndex = -1, direction = CCW), length = 20mm)
+ledFinASketch = sketch(on = offsetPlane(XY, offset = 86mm)) {
+  bottom = line(start = [var -26mm, var -18mm], end = [var -22mm, var -18mm])
+  right = line(start = [var -22mm, var -18mm], end = [var -22mm, var -14mm])
+  top = line(start = [var -22mm, var -14mm], end = [var -26mm, var -14mm])
+  left = line(start = [var -26mm, var -14mm], end = [var -26mm, var -18mm])
+  coincident([bottom.end, right.start])
+  coincident([right.end, top.start])
+  coincident([top.end, left.start])
+  coincident([left.end, bottom.start])
+  horizontal(bottom)
+  vertical(right)
+  horizontal(top)
+  vertical(left)
+  horizontalDistance([ORIGIN, bottom.start]) == -26mm
+  verticalDistance([ORIGIN, bottom.start]) == -18mm
+  horizontalDistance([bottom.start, bottom.end]) == 4mm
+  verticalDistance([right.start, right.end]) == 4mm
+}
+ledFinA = extrude(region(segments = [ledFinASketch.bottom, ledFinASketch.right], intersectionIndex = -1, direction = CCW), length = 20mm)
+ledFinBSketch = sketch(on = offsetPlane(XY, offset = 86mm)) {
+  bottom = line(start = [var -10mm, var -18mm], end = [var -6mm, var -18mm])
+  right = line(start = [var -6mm, var -18mm], end = [var -6mm, var -14mm])
+  top = line(start = [var -6mm, var -14mm], end = [var -10mm, var -14mm])
+  left = line(start = [var -10mm, var -14mm], end = [var -10mm, var -18mm])
+  coincident([bottom.end, right.start])
+  coincident([right.end, top.start])
+  coincident([top.end, left.start])
+  coincident([left.end, bottom.start])
+  horizontal(bottom)
+  vertical(right)
+  horizontal(top)
+  vertical(left)
+  horizontalDistance([ORIGIN, bottom.start]) == -10mm
+  verticalDistance([ORIGIN, bottom.start]) == -18mm
+  horizontalDistance([bottom.start, bottom.end]) == 4mm
+  verticalDistance([right.start, right.end]) == 4mm
+}
+ledFinB = extrude(region(segments = [ledFinBSketch.bottom, ledFinBSketch.right], intersectionIndex = -1, direction = CCW), length = 20mm)
+ledFinCSketch = sketch(on = offsetPlane(XY, offset = 86mm)) {
+  bottom = line(start = [var 6mm, var -18mm], end = [var 10mm, var -18mm])
+  right = line(start = [var 10mm, var -18mm], end = [var 10mm, var -14mm])
+  top = line(start = [var 10mm, var -14mm], end = [var 6mm, var -14mm])
+  left = line(start = [var 6mm, var -14mm], end = [var 6mm, var -18mm])
+  coincident([bottom.end, right.start])
+  coincident([right.end, top.start])
+  coincident([top.end, left.start])
+  coincident([left.end, bottom.start])
+  horizontal(bottom)
+  vertical(right)
+  horizontal(top)
+  vertical(left)
+  horizontalDistance([ORIGIN, bottom.start]) == 6mm
+  verticalDistance([ORIGIN, bottom.start]) == -18mm
+  horizontalDistance([bottom.start, bottom.end]) == 4mm
+  verticalDistance([right.start, right.end]) == 4mm
+}
+ledFinC = extrude(region(segments = [ledFinCSketch.bottom, ledFinCSketch.right], intersectionIndex = -1, direction = CCW), length = 20mm)
+ledFinDSketch = sketch(on = offsetPlane(XY, offset = 86mm)) {
+  bottom = line(start = [var 22mm, var -18mm], end = [var 26mm, var -18mm])
+  right = line(start = [var 26mm, var -18mm], end = [var 26mm, var -14mm])
+  top = line(start = [var 26mm, var -14mm], end = [var 22mm, var -14mm])
+  left = line(start = [var 22mm, var -14mm], end = [var 22mm, var -18mm])
+  coincident([bottom.end, right.start])
+  coincident([right.end, top.start])
+  coincident([top.end, left.start])
+  coincident([left.end, bottom.start])
+  horizontal(bottom)
+  vertical(right)
+  horizontal(top)
+  vertical(left)
+  horizontalDistance([ORIGIN, bottom.start]) == 22mm
+  verticalDistance([ORIGIN, bottom.start]) == -18mm
+  horizontalDistance([bottom.start, bottom.end]) == 4mm
+  verticalDistance([right.start, right.end]) == 4mm
+}
+ledFinD = extrude(region(segments = [ledFinDSketch.bottom, ledFinDSketch.right], intersectionIndex = -1, direction = CCW), length = 20mm)
+
+// Separate solids rather than union() (see yaw_swivel.kcl).
+ledColor = "#2f3438"
+export ledParts = [
+  ledArm |> appearance(color = ledColor, metalness = 40, roughness = 50),
+  ledHousing |> appearance(color = ledColor, metalness = 40, roughness = 50),
+  ledFinA |> appearance(color = ledColor, metalness = 40, roughness = 50),
+  ledFinB |> appearance(color = ledColor, metalness = 40, roughness = 50),
+  ledFinC |> appearance(color = ledColor, metalness = 40, roughness = 50),
+  ledFinD |> appearance(color = ledColor, metalness = 40, roughness = 50),
+  ledDiffuser |> appearance(color = "#fff4c8", metalness = 0, roughness = 20)
+]
+hide([
+  ledArmSketch,
+  ledHousingSketch,
+  ledDiffuserSketch,
+  ledFinASketch,
+  ledFinBSketch,
+  ledFinCSketch,
+  ledFinDSketch
+])

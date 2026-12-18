@@ -1,0 +1,24 @@
+// Tilt pivot friction washer
+// Replaceable friction disc between barrel and yoke.
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
+
+washerDiameter = 18mm
+washerThickness = 0.9mm
+pivotBoreDiameter = 5.2mm
+washerSketch = sketch(on = XY) {
+  outline = circle(center = [var 0mm, var 0mm], start = [var 9mm, var 0mm])
+  coincident([outline.center, ORIGIN])
+  horizontal([outline.center, outline.start])
+  diameter(outline) == washerDiameter
+}
+blank = extrude(region(segments = [washerSketch.outline]), length = washerThickness, symmetric = true)
+boreSketch = sketch(on = XY) {
+  bore = circle(center = [var 0mm, var 0mm], start = [var 2.6mm, var 0mm])
+  coincident([bore.center, ORIGIN])
+  horizontal([bore.center, bore.start])
+  diameter(bore) == pivotBoreDiameter
+}
+tool = extrude(region(segments = [boreSketch.bore]), length = washerThickness + 0.2mm, symmetric = true)
+export washer = subtract(blank, tools = [tool])
+  |> appearance(color = "#9c7048", metalness = 5, roughness = 75)
+hide([washerSketch, boreSketch])

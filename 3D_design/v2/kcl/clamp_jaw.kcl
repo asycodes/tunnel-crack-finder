@@ -1,0 +1,55 @@
+// Sliding clamp jaw
+// Jaw, rear carrier, and integral sliding tongue.
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
+
+jawThickness = 4mm
+jawDepth = 12mm
+jawHeight = 30mm
+railLength = 27mm
+railDepth = 8mm
+railHeight = 12mm
+jawOuterX = -15.5mm
+jawInnerX = jawOuterX + jawThickness
+
+jawSketch = sketch(on = XY) {
+  bottom = line(start = [var -15.5mm, var -12mm], end = [var -11.5mm, var -12mm])
+  right = line(start = [var -11.5mm, var -12mm], end = [var -11.5mm, var 12mm])
+  top = line(start = [var -11.5mm, var 12mm], end = [var -15.5mm, var 12mm])
+  left = line(start = [var -15.5mm, var 12mm], end = [var -15.5mm, var -12mm])
+  coincident([bottom.end, right.start])
+  coincident([right.end, top.start])
+  coincident([top.end, left.start])
+  coincident([left.end, bottom.start])
+  horizontal(bottom)
+  vertical(right)
+  horizontal(top)
+  vertical(left)
+  horizontalDistance([ORIGIN, bottom.start]) == jawOuterX
+  verticalDistance([ORIGIN, bottom.start]) == -jawDepth
+  horizontalDistance([bottom.start, bottom.end]) == jawThickness
+  verticalDistance([right.start, right.end]) == 2 * jawDepth
+}
+jawBlank = extrude(region(segments = [jawSketch.bottom, jawSketch.right], intersectionIndex = -1, direction = CCW), length = jawHeight, symmetric = true)
+
+railSketch = sketch(on = XY) {
+  bottom = line(start = [var -11.6mm, var -12mm], end = [var 15.5mm, var -12mm])
+  right = line(start = [var 15.5mm, var -12mm], end = [var 15.5mm, var -4mm])
+  top = line(start = [var 15.5mm, var -4mm], end = [var -11.6mm, var -4mm])
+  left = line(start = [var -11.6mm, var -4mm], end = [var -11.6mm, var -12mm])
+  coincident([bottom.end, right.start])
+  coincident([right.end, top.start])
+  coincident([top.end, left.start])
+  coincident([left.end, bottom.start])
+  horizontal(bottom)
+  vertical(right)
+  horizontal(top)
+  vertical(left)
+  horizontalDistance([ORIGIN, bottom.start]) == jawInnerX - 0.1mm
+  verticalDistance([ORIGIN, bottom.start]) == -jawDepth
+  horizontalDistance([bottom.start, bottom.end]) == railLength + 0.1mm
+  verticalDistance([right.start, right.end]) == railDepth
+}
+rail = extrude(region(segments = [railSketch.bottom, railSketch.right], intersectionIndex = -1, direction = CCW), length = railHeight, symmetric = true)
+export jaw = union([jawBlank, rail])
+  |> appearance(color = "#657989", metalness = 20, roughness = 55)
+hide([jawSketch, railSketch])

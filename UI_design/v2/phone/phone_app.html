@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=390, initial-scale=1.0">
+<title>Phone app (v2 concept) · Tunnel Crack Finder</title>
+<!-- Phone app screens for solution_design_v2.md (§3, §5, §9.1, §9.3), in the visual language of the
+     Google Stitch platform screens (same colour, type and spacing tokens). Concept, sample data only.
+     Open with ?screen=precheck|run|alert|docked|update, or use the switcher at the bottom. -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: {
+    primary: '#0037B0', 'primary-tint': '#EFF4FF', 'on-primary-tint': '#002682',
+    error: '#B91C1C', 'error-container': '#FFDAD6', 'on-error-container': '#690005',
+    warning: '#9B4500', 'warning-container': '#FFDBCA', 'on-warning-container': '#532200',
+    success: '#006D30', 'success-container': '#C5FFCA', 'on-success-container': '#003916',
+    surface: '#F8F9FC', 'surface-low': '#F1F5F9', 'surface-high': '#DCE4EF', 'on-surface': '#0F172A',
+    'on-surface-variant': '#475569', outline: '#64748B', 'outline-variant': '#CBD5E1',
+    'inverse-surface': '#1E293B', 'inverse-on-surface': '#F8FAFC', night: '#0B1220', 'night-card': '#162033', 'night-line': '#2A3850'
+  },
+  fontFamily: { headline: ['"Red Hat Display"', 'sans-serif'], body: ['Lato', 'sans-serif'], mono: ['"Red Hat Mono"', 'monospace'] }
+} } };
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&family=Lato:wght@400;700&family=Red+Hat+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@300..600,0..1&display=block" rel="stylesheet">
+<style>
+  body { margin: 0; width: 390px; height: 844px; overflow: hidden; }
+  .ms { font-family: 'Material Symbols Outlined'; font-weight: 400; font-style: normal; line-height: 1; display: inline-block; vertical-align: middle; }
+  .screen { display: none; width: 390px; height: 844px; flex-direction: column; }
+  .screen.on { display: flex; }
+  .bar > div { height: 100%; border-radius: 9999px; }
+</style>
+</head>
+<body class="font-body">
+
+<!-- Pre-run check: TR-12, TR-15, TR-17 (v2 §3, §6, §8) -->
+<section class="screen bg-surface text-on-surface" id="precheck">
+  <div class="flex justify-between px-6 pt-4 pb-2 font-mono text-[12px] text-on-surface-variant"><span>09:41</span><span>SAMPLE DATA</span></div>
+  <header class="px-6 pt-2 pb-4 border-b border-outline-variant bg-white">
+    <div class="flex items-center gap-2 text-primary"><span class="ms text-[20px]">radio_button_unchecked</span><span class="font-headline text-[15px]">Tunnel Crack Finder</span></div>
+    <h1 class="font-headline text-[24px] mt-3">Start run</h1>
+    <p class="text-[13px] text-on-surface-variant">Demo tunnel (sample) · portal P1</p>
+  </header>
+  <main class="flex-1 px-5 py-4 flex flex-col gap-2">
+    <p class="font-bold text-[12px] tracking-wide text-on-surface-variant uppercase">Pre-run checks</p>
+    <div class="bg-white border border-outline-variant rounded-md divide-y divide-outline-variant">
+      <div class="flex gap-3 p-3"><span class="ms text-success text-[20px]">check_circle</span><div><p class="font-bold text-[14px]">Start plate detected</p><p class="font-mono text-[12px] text-on-surface-variant">FP-0000R · portal P1 · 1.1 m away</p></div></div>
+      <div class="flex gap-3 p-3"><span class="ms text-success text-[20px]">check_circle</span><div><p class="font-bold text-[14px]">Mount level</p><p class="font-mono text-[12px] text-on-surface-variant">pitch 15.2° · roll 0.4°</p></div></div>
+      <div class="flex gap-3 p-3"><span class="ms text-success text-[20px]">check_circle</span><div><p class="font-bold text-[14px]">Yaw detent −90° matches pass 1</p><p class="font-mono text-[12px] text-on-surface-variant">camera faces the right wall</p></div></div>
+      <div class="flex gap-3 p-3"><span class="ms text-success text-[20px]">check_circle</span><div><p class="font-bold text-[14px]">Storage for the planned run</p><p class="font-mono text-[12px] text-on-surface-variant">2 × 1000 m planned</p></div></div>
+      <div class="flex gap-3 p-3"><span class="ms text-success text-[20px]">check_circle</span><div><p class="font-bold text-[14px]">LED light battery</p><p class="font-mono text-[12px] text-on-surface-variant">100 %</p></div></div>
+      <div class="flex gap-3 p-3"><span class="ms text-primary text-[20px]">memory</span><div><p class="font-bold text-[14px]">Model set M-0.2</p><p class="font-mono text-[12px] text-on-surface-variant">seg-0.2 · vlm-a-0.1 · prompt-4 · fixed for this run</p></div></div>
+      <div class="flex gap-3 p-3"><span class="ms text-on-surface-variant text-[20px]">wifi_off</span><div><p class="font-bold text-[14px]">No network needed during the run</p><p class="font-mono text-[12px] text-on-surface-variant">upload starts when docked</p></div></div>
+    </div>
+    <div class="mt-1 flex gap-2 items-start bg-primary-tint text-on-primary-tint rounded-md p-3 text-[12px]"><span class="ms text-[18px]">info</span><span>Recommended: two passes. Pass 1 P1 → P2, pass 2 back with the same yaw setting, so the camera faces the other wall.</span></div>
+  </main>
+  <footer class="px-5 pb-8 pt-3 bg-white border-t border-outline-variant">
+    <button class="w-full h-12 rounded-md bg-primary text-white font-bold text-[15px] flex items-center justify-center gap-2"><span class="ms">play_arrow</span>Start pass 1 · P1 → P2</button>
+  </footer>
+</section>
+
+<!-- Run screen: TR-02, TR-11, TR-15 (v2 §4, §5, §6, §7) -->
+<section class="screen bg-night text-inverse-on-surface" id="run">
+  <div class="flex justify-between px-6 pt-4 pb-2 font-mono text-[12px] text-slate-400"><span>09:47</span><span class="flex items-center gap-1"><span class="ms text-[14px]">lock</span>locked to app</span></div>
+  <header class="px-6 pt-2 pb-4 border-b border-night-line flex justify-between items-end">
+    <div><p class="font-mono text-[12px] text-slate-400">R-0004 · PASS 1 · P1 → P2</p><h1 class="font-headline text-[22px]">Recording</h1></div>
+    <span class="flex items-center gap-1 text-[12px] font-bold text-red-300"><span class="w-2 h-2 rounded-full bg-red-400"></span>REC 06:15</span>
+  </header>
+  <main class="flex-1 px-5 py-5 flex flex-col gap-4">
+    <div class="bg-night-card rounded-lg p-4 border border-night-line">
+      <p class="text-[12px] text-slate-400 font-bold uppercase tracking-wide">Chainage</p>
+      <p class="font-mono text-[44px] leading-[52px]">412.6<span class="text-[22px] text-slate-400"> m</span></p>
+      <p class="font-mono text-[12px] text-slate-400">± 0.3 m · VIO · last plate FP-0400R, 12.6 m back</p>
+    </div>
+    <div class="bg-night-card rounded-lg p-4 border border-night-line">
+      <div class="flex justify-between text-[12px] text-slate-400 font-bold uppercase tracking-wide"><span>Walking speed</span><span class="font-mono normal-case">limit 1.4 m/s</span></div>
+      <p class="font-mono text-[22px] mt-1">1.1 m/s</p>
+      <div class="bar h-2 bg-night-line rounded-full mt-2"><div class="bg-emerald-400" style="width:72%"></div></div>
+    </div>
+    <div class="grid grid-cols-3 gap-2 text-center">
+      <div class="bg-night-card rounded-md p-3 border border-night-line"><p class="font-mono text-[20px]">7</p><p class="text-[11px] text-slate-400">records</p></div>
+      <div class="bg-night-card rounded-md p-3 border border-night-line"><p class="font-mono text-[20px]">24</p><p class="text-[11px] text-slate-400">fps</p></div>
+      <div class="bg-night-card rounded-md p-3 border border-night-line"><p class="font-mono text-[20px]">fair</p><p class="text-[11px] text-slate-400">thermal</p></div>
+    </div>
+    <div class="rounded-lg p-4 border-2 border-amber-400 bg-amber-400/10">
+      <p class="text-[12px] font-bold uppercase tracking-wide text-amber-300 flex items-center gap-1"><span class="ms text-[18px]">vibration</span>Crack in view</p>
+      <p class="font-mono text-[14px] mt-1">wall right · 412.3 m</p>
+      <p class="text-[12px] text-slate-300 mt-1">Measuring and grading when it leaves the view</p>
+    </div>
+  </main>
+  <footer class="px-5 pb-8 pt-3 border-t border-night-line"><div class="h-12 rounded-md border border-night-line text-slate-300 text-[14px] font-bold flex items-center justify-center gap-2"><span class="ms">stop_circle</span>Hold to end pass at plate P2</div></footer>
+</section>
+
+<!-- Stage-2 alert: TR-05, TR-07, TR-11, TR-14 (v2 §4, §5) -->
+<section class="screen bg-night text-inverse-on-surface" id="alert">
+  <div class="flex justify-between px-6 pt-4 pb-2 font-mono text-[12px] text-slate-400"><span>09:58</span><span class="flex items-center gap-1"><span class="ms text-[14px]">lock</span>locked to app</span></div>
+  <div class="mx-4 mt-2 rounded-lg overflow-hidden border-2 border-red-400">
+    <div class="bg-red-500/90 px-4 py-3 flex items-center justify-between"><span class="font-bold text-[13px] uppercase tracking-wide flex items-center gap-2"><span class="ms">notifications_active</span>Severity alert</span><span class="font-mono text-[12px]">long · long</span></div>
+    <div class="bg-night-card p-4">
+      <div class="flex items-baseline gap-3"><span class="font-headline text-[40px] leading-none">S3</span><span class="text-[13px] text-slate-300">proposed class</span></div>
+      <img src="../evidence_crop.svg" alt="Evidence crop (illustrative placeholder)" class="w-full h-[150px] object-cover rounded mt-3 border border-night-line">
+      <dl class="mt-3 grid grid-cols-[96px_1fr] gap-y-2 text-[13px]">
+        <dt class="text-slate-400">Width</dt><dd class="font-mono">9.2 ± 0.5 mm <span class="text-slate-400">(max)</span></dd>
+        <dt class="text-slate-400">Size rule</dt><dd class="font-mono">S3</dd>
+        <dt class="text-slate-400">VLM</dt><dd class="font-mono">S3 · conf 0.88</dd>
+        <dt class="text-slate-400">Crack check</dt><dd class="font-mono">crack · 0.90</dd>
+        <dt class="text-slate-400">Evidence</dt><dd>visible gap, staining along edge</dd>
+        <dt class="text-slate-400">Position</dt><dd class="font-mono">806.5 m ± 0.1 · wall right</dd>
+      </dl>
+    </div>
+  </div>
+  <p class="px-6 mt-4 text-[12px] text-slate-400">Shown until the next alert. What the inspector does next is not yet defined (KIV-05).</p>
+  <div class="flex-1"></div>
+  <p class="px-6 pb-8 text-center font-mono text-[11px] text-slate-500">SAMPLE DATA · R3-C03</p>
+</section>
+
+<!-- Docked after the run: TR-07, TR-12, TR-16 (v2 §8, §9.1) -->
+<section class="screen bg-surface text-on-surface" id="docked">
+  <div class="flex justify-between px-6 pt-4 pb-2 font-mono text-[12px] text-on-surface-variant"><span>10:32</span><span class="flex items-center gap-1"><span class="ms text-[14px]">battery_charging_full</span>docked</span></div>
+  <header class="px-6 pt-2 pb-4 border-b border-outline-variant bg-white">
+    <p class="font-mono text-[12px] text-on-surface-variant">R-0004 · 2 passes · 2000 m walked</p>
+    <h1 class="font-headline text-[24px] mt-1">Run finished</h1>
+  </header>
+  <main class="flex-1 px-5 py-4 flex flex-col gap-3">
+    <div class="bg-white border border-outline-variant rounded-md p-4">
+      <div class="flex justify-between"><p class="font-bold text-[14px] flex items-center gap-2"><span class="ms text-success">check_circle</span>Postponed VLM work</p><span class="font-mono text-[12px]">3 / 3</span></div>
+      <p class="text-[12px] text-on-surface-variant mt-1">Records deferred during the walk (thermal state serious) were graded on the phone after docking.</p>
+    </div>
+    <div class="bg-white border border-outline-variant rounded-md p-4">
+      <div class="flex justify-between"><p class="font-bold text-[14px] flex items-center gap-2"><span class="ms text-primary">cloud_upload</span>Uploading</p><span class="font-mono text-[12px]">38 %</span></div>
+      <div class="bar h-2 bg-surface-high rounded-full mt-3"><div class="bg-primary" style="width:38%"></div></div>
+      <ul class="mt-3 font-mono text-[12px] text-on-surface-variant space-y-1">
+        <li class="flex justify-between"><span>Records + evidence (SHA-256)</span><span class="text-success">done</span></li>
+        <li class="flex justify-between"><span>Audit frames</span><span class="text-success">done</span></li>
+        <li class="flex justify-between"><span>Telemetry</span><span class="text-success">done</span></li>
+        <li class="flex justify-between"><span>Archive video (low resolution)</span><span>in progress</span></li>
+      </ul>
+    </div>
+    <div class="bg-white border border-outline-variant rounded-md p-4">
+      <p class="font-bold text-[14px] flex items-center gap-2"><span class="ms text-on-surface-variant">memory</span>Model set</p>
+      <p class="font-mono text-[12px] text-on-surface-variant mt-1">M-0.2 current · no approved update</p>
+    </div>
+  </main>
+  <p class="px-6 pb-8 text-center font-mono text-[11px] text-on-surface-variant">SAMPLE DATA · keep the phone docked until upload completes</p>
+</section>
+
+<!-- Docked with an approved model update (P1): TR-16 (v2 §9.3) -->
+<section class="screen bg-surface text-on-surface" id="update">
+  <div class="flex justify-between px-6 pt-4 pb-2 font-mono text-[12px] text-on-surface-variant"><span>18:05</span><span class="flex items-center gap-1"><span class="ms text-[14px]">battery_charging_full</span>docked</span></div>
+  <header class="px-6 pt-2 pb-4 border-b border-outline-variant bg-white">
+    <p class="font-mono text-[12px] text-on-surface-variant">No run in progress · all runs uploaded</p>
+    <h1 class="font-headline text-[24px] mt-1">Model update</h1>
+  </header>
+  <main class="flex-1 px-5 py-4 flex flex-col gap-3">
+    <div class="bg-white border border-outline-variant rounded-md p-4">
+      <div class="flex justify-between items-center"><p class="font-bold text-[14px]">M-0.2 → M-0.3</p><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-success-container text-on-success-container text-[12px] font-bold"><span class="ms text-[14px]">verified</span>passed release gate</span></div>
+      <ul class="mt-3 font-mono text-[12px] text-on-surface-variant space-y-1">
+        <li>seg-0.3 · vlm-a-0.2 · prompt-4</li>
+        <li>trained on dataset DS-0001</li>
+        <li>shadow-tested on validation-section runs</li>
+      </ul>
+      <div class="bar h-2 bg-surface-high rounded-full mt-4"><div class="bg-primary" style="width:64%"></div></div>
+      <p class="font-mono text-[12px] text-on-surface-variant mt-2">downloading 64 % · used from the next run</p>
+    </div>
+    <div class="bg-white border border-outline-variant rounded-md p-4 text-[12px] text-on-surface-variant">
+      <p class="font-bold text-[14px] text-on-surface flex items-center gap-2"><span class="ms">history</span>Rollback</p>
+      <p class="mt-1">M-0.2 is kept on the phone. A run always uses one model set from start to end, and every record stores its versions.</p>
+    </div>
+  </main>
+  <p class="px-6 pb-8 text-center font-mono text-[11px] text-on-surface-variant">PLANNED (P1) · SAMPLE DATA</p>
+</section>
+
+<nav id="switcher" class="fixed bottom-1 left-1/2 -translate-x-1/2 flex gap-1 text-[10px] font-mono opacity-60">
+  <a href="?screen=precheck">precheck</a><a href="?screen=run">run</a><a href="?screen=alert">alert</a><a href="?screen=docked">docked</a><a href="?screen=update">update</a>
+</nav>
+<script>
+  var q = new URLSearchParams(location.search);
+  var id = q.get('screen') || 'precheck';
+  document.getElementById(id).classList.add('on');
+  if (q.get('capture')) document.getElementById('switcher').remove();
+</script>
+</body>
+</html>

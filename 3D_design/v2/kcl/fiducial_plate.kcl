@@ -1,0 +1,667 @@
+// Fiducial plate (v2, change C5 / D-6)
+// One of the plates fixed to the lining at surveyed chainages; the phone detects it and
+// computes its pose from the known plate size, which resets the VIO drift. The pattern
+// here is illustrative, not an entry of a real fiducial dictionary. Size and spacing are
+// placeholders; spacing is set by the drift test (`UNVERIFIED`). Serves TR-15.
+// Frame: face toward +Y, centred on the origin, back face at y = 0.
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
+
+plateBodySketch = sketch(on = XY) {
+  bottom = line(start = [var -100mm, var -100mm], end = [var 100mm, var -100mm])
+  right = line(start = [var 100mm, var -100mm], end = [var 100mm, var 100mm])
+  top = line(start = [var 100mm, var 100mm], end = [var -100mm, var 100mm])
+  left = line(start = [var -100mm, var 100mm], end = [var -100mm, var -100mm])
+  coincident([bottom.end, right.start])
+  coincident([right.end, top.start])
+  coincident([top.end, left.start])
+  coincident([left.end, bottom.start])
+  horizontal(bottom)
+  vertical(right)
+  horizontal(top)
+  vertical(left)
+  horizontalDistance([ORIGIN, bottom.start]) == -100mm
+  verticalDistance([ORIGIN, bottom.start]) == -100mm
+  horizontalDistance([bottom.start, bottom.end]) == 200mm
+  verticalDistance([right.start, right.end]) == 200mm
+}
+plateBody = extrude(region(segments = [plateBodySketch.bottom, plateBodySketch.right], intersectionIndex = -1, direction = CCW), length = 3mm)
+cell00Sketch = sketch(on = offsetPlane(XY, offset = 3mm)) {
+  bottom = line(start = [var -75mm, var 50mm], end = [var -50mm, var 50mm])
+  right = line(start = [var -50mm, var 50mm], end = [var -50mm, var 75mm])
+  top = line(start = [var -50mm, var 75mm], end = [var -75mm, var 75mm])
+  left = line(start = [var -75mm, var 75mm], end = [var -75mm, var 50mm])
+  coincident([bottom.end, right.start])
+  coincident([right.end, top.start])
+  coincident([top.end, left.start])
+  coincident([left.end, bottom.start])
+  horizontal(bottom)
+  vertical(right)
+  horizontal(top)
+  vertical(left)
+  horizontalDistance([ORIGIN, bottom.start]) == -75mm
+  verticalDistance([ORIGIN, bottom.start]) == 50mm
+  horizontalDistance([bottom.start, bottom.end]) == 25mm
+  verticalDistance([right.start, right.end]) == 25mm
+}
+cell00 = extrude(region(segments = [cell00Sketch.bottom, cell00Sketch.right], intersectionIndex = -1, direction = CCW), length = 0.6mm)
+cell01Sketch = sketch(on = offsetPlane(XY, offset = 3mm)) {
+  bottom = line(start = [var -50mm, var 50mm], end = [var -25mm, var 50mm])
+  right = line(start = [var -25mm, var 50mm], end = [var -25mm, var 75mm])
+  top = line(start = [var -25mm, var 75mm], end = [var -50mm, var 75mm])
+  left = line(start = [var -50mm, var 75mm], end = [var -50mm, var 50mm])
+  coincident([bottom.end, right.start])
+  coincident([right.end, top.start])
+  coincident([top.end, left.start])
+  coincident([left.end, bottom.start])
+  horizontal(bottom)
+  vertical(right)
+  horizontal(top)
+  vertical(left)
+  horizontalDistance([ORIGIN, bottom.start]) == -50mm
+  verticalDistance([ORIGIN, bottom.start]) == 50mm
+  horizontalDistance([bottom.start, bottom.end]) == 25mm
+  verticalDistance([right.start, right.end]) == 25mm
+}
+cell01 = extrude(region(segments = [cell01Sketch.bottom, cell01Sketch.right], intersectionIndex = -1, direction = CCW), length = 0.6mm)
+cell02Sketch = sketch(on = offsetPlane(XY, offset = 3mm)) {
+  bottom = line(start = [var -25mm, var 50mm], end = [var 0mm, var 50mm])
+  right = line(start = [var 0mm, var 50mm], end = [var 0mm, var 75mm])
+  top = line(start = [var 0mm, var 75mm], end = [var -25mm, var 75mm])
+  left = line(start = [var -25mm, var 75mm], end = [var -25mm, var 50mm])
+  coincident([bottom.end, right.start])
+  coincident([right.end, top.start])
+  coincident([top.end, left.start])
+  coincident([left.end, bottom.start])
+  horizontal(bottom)
+  vertical(right)
+  horizontal(top)
+  vertical(left)
+  horizontalDistance([ORIGIN, bottom.start]) == -25mm
+  verticalDistance([ORIGIN, bottom.start]) == 50mm
+  horizontalDistance([bottom.start, bottom.end]) == 25mm
+  verticalDistance([right.start, right.end]) == 25mm
+}
+cell02 = extrude(region(segments = [cell02Sketch.bottom, cell02Sketch.right], intersectionIndex = -1, direction = CCW), length = 0.6mm)
+cell03Sketch = sketch(on = offsetPlane(XY, offset = 3mm)) {
+  bottom = line(start = [var 0mm, var 50mm], end = [var 25mm, var 50mm])
+  right = line(start = [var 25mm, var 50mm], end = [var 25mm, var 75mm])
+  top = line(start = [var 25mm, var 75mm], end = [var 0mm, var 75mm])
+  left = line(start = [var 0mm, var 75mm], end = [var 0mm, var 50mm])
+  coincident([bottom.end, right.start])
+  coincident([right.end, top.start])
+  coincident([top.end, left.start])
+  coincident([left.end, bottom.start])
+  horizontal(bottom)
+  vertical(right)
+  horizontal(top)
+  vertical(left)
+  horizontalDistance([ORIGIN, bottom.start]) == 0mm
+  verticalDistance([ORIGIN, bottom.start]) == 50mm
+  horizontalDistance([bottom.start, bottom.end]) == 25mm
+  verticalDistance([right.start, right.end]) == 25mm
+}
+cell03 = extrude(region(segments = [cell03Sketch.bottom, cell03Sketch.right], intersectionIndex = -1, direction = CCW), length = 0.6mm)
+cell04Sketch = sketch(on = offsetPlane(XY, offset = 3mm)) {
+  bottom = line(start = [var 25mm, var 50mm], end = [var 50mm, var 50mm])
+  right = line(start = [var 50mm, var 50mm], end = [var 50mm, var 75mm])
+  top = line(start = [var 50mm, var 75mm], end = [var 25mm, var 75mm])
+  left = line(start = [var 25mm, var 75mm], end = [var 25mm, var 50mm])
+  coincident([bottom.end, right.start])
+  coincident([right.end, top.start])
+  coincident([top.end, left.start])
+  coincident([left.end, bottom.start])
+  horizontal(bottom)
+  vertical(right)
+  horizontal(top)
+  vertical(left)
+  horizontalDistance([ORIGIN, bottom.start]) == 25mm
+  verticalDistance([ORIGIN, bottom.start]) == 50mm
+  horizontalDistance([bottom.start, bottom.end]) == 25mm
+  verticalDistance([right.start, right.end]) == 25mm
+}
+cell04 = extrude(region(segments = [cell04Sketch.bottom, cell04Sketch.right], intersectionIndex = -1, direction = CCW), length = 0.6mm)
+cell05Sketch = sketch(on = offsetPlane(XY, offset = 3mm)) {
+  bottom = line(start = [var 50mm, var 50mm], end = [var 75mm, var 50mm])
+  right = line(start = [var 75mm, var 50mm], end = [var 75mm, var 75mm])
+  top = line(start = [var 75mm, var 75mm], end = [var 50mm, var 75mm])
+  left = line(start = [var 50mm, var 75mm], end = [var 50mm, var 50mm])
+  coincident([bottom.end, right.start])
+  coincident([right.end, top.start])
+  coincident([top.end, left.start])
+  coincident([left.end, bottom.start])
+  horizontal(bottom)
+  vertical(right)
+  horizontal(top)
+  vertical(left)
+  horizontalDistance([ORIGIN, bottom.start]) == 50mm
+  verticalDistance([ORIGIN, bottom.start]) == 50mm
+  horizontalDistance([bottom.start, bottom.end]) == 25mm
+  verticalDistance([right.start, right.end]) == 25mm
+}
+cell05 = extrude(region(segments = [cell05Sketch.bottom, cell05Sketch.right], intersectionIndex = -1, direction = CCW), length = 0.6mm)
+cell10Sketch = sketch(on = offsetPlane(XY, offset = 3mm)) {
+  bottom = line(start = [var -75mm, var 25mm], end = [var -50mm, var 25mm])
+  right = line(start = [var -50mm, var 25mm], end = [var -50mm, var 50mm])
+  top = line(start = [var -50mm, var 50mm], end = [var -75mm, var 50mm])
+  left = line(start = [var -75mm, var 50mm], end = [var -75mm, var 25mm])
+  coincident([bottom.end, right.start])
+  coincident([right.end, top.start])
+  coincident([top.end, left.start])
+  coincident([left.end, bottom.start])
+  horizontal(bottom)
+  vertical(right)
+  horizontal(top)
+  vertical(left)
+  horizontalDistance([ORIGIN, bottom.start]) == -75mm
+  verticalDistance([ORIGIN, bottom.start]) == 25mm
+  horizontalDistance([bottom.start, bottom.end]) == 25mm
+  verticalDistance([right.start, right.end]) == 25mm
+}
+cell10 = extrude(region(segments = [cell10Sketch.bottom, cell10Sketch.right], intersectionIndex = -1, direction = CCW), length = 0.6mm)
+cell11Sketch = sketch(on = offsetPlane(XY, offset = 3mm)) {
+  bottom = line(start = [var -50mm, var 25mm], end = [var -25mm, var 25mm])
+  right = line(start = [var -25mm, var 25mm], end = [var -25mm, var 50mm])
+  top = line(start = [var -25mm, var 50mm], end = [var -50mm, var 50mm])
+  left = line(start = [var -50mm, var 50mm], end = [var -50mm, var 25mm])
+  coincident([bottom.end, right.start])
+  coincident([right.end, top.start])
+  coincident([top.end, left.start])
+  coincident([left.end, bottom.start])
+  horizontal(bottom)
+  vertical(right)
+  horizontal(top)
+  vertical(left)
+  horizontalDistance([ORIGIN, bottom.start]) == -50mm
+  verticalDistance([ORIGIN, bottom.start]) == 25mm
+  horizontalDistance([bottom.start, bottom.end]) == 25mm
+  verticalDistance([right.start, right.end]) == 25mm
+}
+cell11 = extrude(region(segments = [cell11Sketch.bottom, cell11Sketch.right], intersectionIndex = -1, direction = CCW), length = 0.6mm)
+cell13Sketch = sketch(on = offsetPlane(XY, offset = 3mm)) {
+  bottom = line(start = [var 0mm, var 25mm], end = [var 25mm, var 25mm])
+  right = line(start = [var 25mm, var 25mm], end = [var 25mm, var 50mm])
+  top = line(start = [var 25mm, var 50mm], end = [var 0mm, var 50mm])
+  left = line(start = [var 0mm, var 50mm], end = [var 0mm, var 25mm])
+  coincident([bottom.end, right.start])
+  coincident([right.end, top.start])
+  coincident([top.end, left.start])
+  coincident([left.end, bottom.start])
+  horizontal(bottom)
+  vertical(right)
+  horizontal(top)
+  vertical(left)
+  horizontalDistance([ORIGIN, bottom.start]) == 0mm
+  verticalDistance([ORIGIN, bottom.start]) == 25mm
+  horizontalDistance([bottom.start, bottom.end]) == 25mm
+  verticalDistance([right.start, right.end]) == 25mm
+}
+cell13 = extrude(region(segments = [cell13Sketch.bottom, cell13Sketch.right], intersectionIndex = -1, direction = CCW), length = 0.6mm)
+cell14Sketch = sketch(on = offsetPlane(XY, offset = 3mm)) {
+  bottom = line(start = [var 25mm, var 25mm], end = [var 50mm, var 25mm])
+  right = line(start = [var 50mm, var 25mm], end = [var 50mm, var 50mm])
+  top = line(start = [var 50mm, var 50mm], end = [var 25mm, var 50mm])
+  left = line(start = [var 25mm, var 50mm], end = [var 25mm, var 25mm])
+  coincident([bottom.end, right.start])
+  coincident([right.end, top.start])
+  coincident([top.end, left.start])
+  coincident([left.end, bottom.start])
+  horizontal(bottom)
+  vertical(right)
+  horizontal(top)
+  vertical(left)
+  horizontalDistance([ORIGIN, bottom.start]) == 25mm
+  verticalDistance([ORIGIN, bottom.start]) == 25mm
+  horizontalDistance([bottom.start, bottom.end]) == 25mm
+  verticalDistance([right.start, right.end]) == 25mm
+}
+cell14 = extrude(region(segments = [cell14Sketch.bottom, cell14Sketch.right], intersectionIndex = -1, direction = CCW), length = 0.6mm)
+cell15Sketch = sketch(on = offsetPlane(XY, offset = 3mm)) {
+  bottom = line(start = [var 50mm, var 25mm], end = [var 75mm, var 25mm])
+  right = line(start = [var 75mm, var 25mm], end = [var 75mm, var 50mm])
+  top = line(start = [var 75mm, var 50mm], end = [var 50mm, var 50mm])
+  left = line(start = [var 50mm, var 50mm], end = [var 50mm, var 25mm])
+  coincident([bottom.end, right.start])
+  coincident([right.end, top.start])
+  coincident([top.end, left.start])
+  coincident([left.end, bottom.start])
+  horizontal(bottom)
+  vertical(right)
+  horizontal(top)
+  vertical(left)
+  horizontalDistance([ORIGIN, bottom.start]) == 50mm
+  verticalDistance([ORIGIN, bottom.start]) == 25mm
+  horizontalDistance([bottom.start, bottom.end]) == 25mm
+  verticalDistance([right.start, right.end]) == 25mm
+}
+cell15 = extrude(region(segments = [cell15Sketch.bottom, cell15Sketch.right], intersectionIndex = -1, direction = CCW), length = 0.6mm)
+cell20Sketch = sketch(on = offsetPlane(XY, offset = 3mm)) {
+  bottom = line(start = [var -75mm, var 0mm], end = [var -50mm, var 0mm])
+  right = line(start = [var -50mm, var 0mm], end = [var -50mm, var 25mm])
+  top = line(start = [var -50mm, var 25mm], end = [var -75mm, var 25mm])
+  left = line(start = [var -75mm, var 25mm], end = [var -75mm, var 0mm])
+  coincident([bottom.end, right.start])
+  coincident([right.end, top.start])
+  coincident([top.end, left.start])
+  coincident([left.end, bottom.start])
+  horizontal(bottom)
+  vertical(right)
+  horizontal(top)
+  vertical(left)
+  horizontalDistance([ORIGIN, bottom.start]) == -75mm
+  verticalDistance([ORIGIN, bottom.start]) == 0mm
+  horizontalDistance([bottom.start, bottom.end]) == 25mm
+  verticalDistance([right.start, right.end]) == 25mm
+}
+cell20 = extrude(region(segments = [cell20Sketch.bottom, cell20Sketch.right], intersectionIndex = -1, direction = CCW), length = 0.6mm)
+cell22Sketch = sketch(on = offsetPlane(XY, offset = 3mm)) {
+  bottom = line(start = [var -25mm, var 0mm], end = [var 0mm, var 0mm])
+  right = line(start = [var 0mm, var 0mm], end = [var 0mm, var 25mm])
+  top = line(start = [var 0mm, var 25mm], end = [var -25mm, var 25mm])
+  left = line(start = [var -25mm, var 25mm], end = [var -25mm, var 0mm])
+  coincident([bottom.end, right.start])
+  coincident([right.end, top.start])
+  coincident([top.end, left.start])
+  coincident([left.end, bottom.start])
+  horizontal(bottom)
+  vertical(right)
+  horizontal(top)
+  vertical(left)
+  horizontalDistance([ORIGIN, bottom.start]) == -25mm
+  verticalDistance([ORIGIN, bottom.start]) == 0mm
+  horizontalDistance([bottom.start, bottom.end]) == 25mm
+  verticalDistance([right.start, right.end]) == 25mm
+}
+cell22 = extrude(region(segments = [cell22Sketch.bottom, cell22Sketch.right], intersectionIndex = -1, direction = CCW), length = 0.6mm)
+cell23Sketch = sketch(on = offsetPlane(XY, offset = 3mm)) {
+  bottom = line(start = [var 0mm, var 0mm], end = [var 25mm, var 0mm])
+  right = line(start = [var 25mm, var 0mm], end = [var 25mm, var 25mm])
+  top = line(start = [var 25mm, var 25mm], end = [var 0mm, var 25mm])
+  left = line(start = [var 0mm, var 25mm], end = [var 0mm, var 0mm])
+  coincident([bottom.end, right.start])
+  coincident([right.end, top.start])
+  coincident([top.end, left.start])
+  coincident([left.end, bottom.start])
+  horizontal(bottom)
+  vertical(right)
+  horizontal(top)
+  vertical(left)
+  horizontalDistance([ORIGIN, bottom.start]) == 0mm
+  verticalDistance([ORIGIN, bottom.start]) == 0mm
+  horizontalDistance([bottom.start, bottom.end]) == 25mm
+  verticalDistance([right.start, right.end]) == 25mm
+}
+cell23 = extrude(region(segments = [cell23Sketch.bottom, cell23Sketch.right], intersectionIndex = -1, direction = CCW), length = 0.6mm)
+cell25Sketch = sketch(on = offsetPlane(XY, offset = 3mm)) {
+  bottom = line(start = [var 50mm, var 0mm], end = [var 75mm, var 0mm])
+  right = line(start = [var 75mm, var 0mm], end = [var 75mm, var 25mm])
+  top = line(start = [var 75mm, var 25mm], end = [var 50mm, var 25mm])
+  left = line(start = [var 50mm, var 25mm], end = [var 50mm, var 0mm])
+  coincident([bottom.end, right.start])
+  coincident([right.end, top.start])
+  coincident([top.end, left.start])
+  coincident([left.end, bottom.start])
+  horizontal(bottom)
+  vertical(right)
+  horizontal(top)
+  vertical(left)
+  horizontalDistance([ORIGIN, bottom.start]) == 50mm
+  verticalDistance([ORIGIN, bottom.start]) == 0mm
+  horizontalDistance([bottom.start, bottom.end]) == 25mm
+  verticalDistance([right.start, right.end]) == 25mm
+}
+cell25 = extrude(region(segments = [cell25Sketch.bottom, cell25Sketch.right], intersectionIndex = -1, direction = CCW), length = 0.6mm)
+cell30Sketch = sketch(on = offsetPlane(XY, offset = 3mm)) {
+  bottom = line(start = [var -75mm, var -25mm], end = [var -50mm, var -25mm])
+  right = line(start = [var -50mm, var -25mm], end = [var -50mm, var 0mm])
+  top = line(start = [var -50mm, var 0mm], end = [var -75mm, var 0mm])
+  left = line(start = [var -75mm, var 0mm], end = [var -75mm, var -25mm])
+  coincident([bottom.end, right.start])
+  coincident([right.end, top.start])
+  coincident([top.end, left.start])
+  coincident([left.end, bottom.start])
+  horizontal(bottom)
+  vertical(right)
+  horizontal(top)
+  vertical(left)
+  horizontalDistance([ORIGIN, bottom.start]) == -75mm
+  verticalDistance([ORIGIN, bottom.start]) == -25mm
+  horizontalDistance([bottom.start, bottom.end]) == 25mm
+  verticalDistance([right.start, right.end]) == 25mm
+}
+cell30 = extrude(region(segments = [cell30Sketch.bottom, cell30Sketch.right], intersectionIndex = -1, direction = CCW), length = 0.6mm)
+cell31Sketch = sketch(on = offsetPlane(XY, offset = 3mm)) {
+  bottom = line(start = [var -50mm, var -25mm], end = [var -25mm, var -25mm])
+  right = line(start = [var -25mm, var -25mm], end = [var -25mm, var 0mm])
+  top = line(start = [var -25mm, var 0mm], end = [var -50mm, var 0mm])
+  left = line(start = [var -50mm, var 0mm], end = [var -50mm, var -25mm])
+  coincident([bottom.end, right.start])
+  coincident([right.end, top.start])
+  coincident([top.end, left.start])
+  coincident([left.end, bottom.start])
+  horizontal(bottom)
+  vertical(right)
+  horizontal(top)
+  vertical(left)
+  horizontalDistance([ORIGIN, bottom.start]) == -50mm
+  verticalDistance([ORIGIN, bottom.start]) == -25mm
+  horizontalDistance([bottom.start, bottom.end]) == 25mm
+  verticalDistance([right.start, right.end]) == 25mm
+}
+cell31 = extrude(region(segments = [cell31Sketch.bottom, cell31Sketch.right], intersectionIndex = -1, direction = CCW), length = 0.6mm)
+cell34Sketch = sketch(on = offsetPlane(XY, offset = 3mm)) {
+  bottom = line(start = [var 25mm, var -25mm], end = [var 50mm, var -25mm])
+  right = line(start = [var 50mm, var -25mm], end = [var 50mm, var 0mm])
+  top = line(start = [var 50mm, var 0mm], end = [var 25mm, var 0mm])
+  left = line(start = [var 25mm, var 0mm], end = [var 25mm, var -25mm])
+  coincident([bottom.end, right.start])
+  coincident([right.end, top.start])
+  coincident([top.end, left.start])
+  coincident([left.end, bottom.start])
+  horizontal(bottom)
+  vertical(right)
+  horizontal(top)
+  vertical(left)
+  horizontalDistance([ORIGIN, bottom.start]) == 25mm
+  verticalDistance([ORIGIN, bottom.start]) == -25mm
+  horizontalDistance([bottom.start, bottom.end]) == 25mm
+  verticalDistance([right.start, right.end]) == 25mm
+}
+cell34 = extrude(region(segments = [cell34Sketch.bottom, cell34Sketch.right], intersectionIndex = -1, direction = CCW), length = 0.6mm)
+cell35Sketch = sketch(on = offsetPlane(XY, offset = 3mm)) {
+  bottom = line(start = [var 50mm, var -25mm], end = [var 75mm, var -25mm])
+  right = line(start = [var 75mm, var -25mm], end = [var 75mm, var 0mm])
+  top = line(start = [var 75mm, var 0mm], end = [var 50mm, var 0mm])
+  left = line(start = [var 50mm, var 0mm], end = [var 50mm, var -25mm])
+  coincident([bottom.end, right.start])
+  coincident([right.end, top.start])
+  coincident([top.end, left.start])
+  coincident([left.end, bottom.start])
+  horizontal(bottom)
+  vertical(right)
+  horizontal(top)
+  vertical(left)
+  horizontalDistance([ORIGIN, bottom.start]) == 50mm
+  verticalDistance([ORIGIN, bottom.start]) == -25mm
+  horizontalDistance([bottom.start, bottom.end]) == 25mm
+  verticalDistance([right.start, right.end]) == 25mm
+}
+cell35 = extrude(region(segments = [cell35Sketch.bottom, cell35Sketch.right], intersectionIndex = -1, direction = CCW), length = 0.6mm)
+cell40Sketch = sketch(on = offsetPlane(XY, offset = 3mm)) {
+  bottom = line(start = [var -75mm, var -50mm], end = [var -50mm, var -50mm])
+  right = line(start = [var -50mm, var -50mm], end = [var -50mm, var -25mm])
+  top = line(start = [var -50mm, var -25mm], end = [var -75mm, var -25mm])
+  left = line(start = [var -75mm, var -25mm], end = [var -75mm, var -50mm])
+  coincident([bottom.end, right.start])
+  coincident([right.end, top.start])
+  coincident([top.end, left.start])
+  coincident([left.end, bottom.start])
+  horizontal(bottom)
+  vertical(right)
+  horizontal(top)
+  vertical(left)
+  horizontalDistance([ORIGIN, bottom.start]) == -75mm
+  verticalDistance([ORIGIN, bottom.start]) == -50mm
+  horizontalDistance([bottom.start, bottom.end]) == 25mm
+  verticalDistance([right.start, right.end]) == 25mm
+}
+cell40 = extrude(region(segments = [cell40Sketch.bottom, cell40Sketch.right], intersectionIndex = -1, direction = CCW), length = 0.6mm)
+cell41Sketch = sketch(on = offsetPlane(XY, offset = 3mm)) {
+  bottom = line(start = [var -50mm, var -50mm], end = [var -25mm, var -50mm])
+  right = line(start = [var -25mm, var -50mm], end = [var -25mm, var -25mm])
+  top = line(start = [var -25mm, var -25mm], end = [var -50mm, var -25mm])
+  left = line(start = [var -50mm, var -25mm], end = [var -50mm, var -50mm])
+  coincident([bottom.end, right.start])
+  coincident([right.end, top.start])
+  coincident([top.end, left.start])
+  coincident([left.end, bottom.start])
+  horizontal(bottom)
+  vertical(right)
+  horizontal(top)
+  vertical(left)
+  horizontalDistance([ORIGIN, bottom.start]) == -50mm
+  verticalDistance([ORIGIN, bottom.start]) == -50mm
+  horizontalDistance([bottom.start, bottom.end]) == 25mm
+  verticalDistance([right.start, right.end]) == 25mm
+}
+cell41 = extrude(region(segments = [cell41Sketch.bottom, cell41Sketch.right], intersectionIndex = -1, direction = CCW), length = 0.6mm)
+cell42Sketch = sketch(on = offsetPlane(XY, offset = 3mm)) {
+  bottom = line(start = [var -25mm, var -50mm], end = [var 0mm, var -50mm])
+  right = line(start = [var 0mm, var -50mm], end = [var 0mm, var -25mm])
+  top = line(start = [var 0mm, var -25mm], end = [var -25mm, var -25mm])
+  left = line(start = [var -25mm, var -25mm], end = [var -25mm, var -50mm])
+  coincident([bottom.end, right.start])
+  coincident([right.end, top.start])
+  coincident([top.end, left.start])
+  coincident([left.end, bottom.start])
+  horizontal(bottom)
+  vertical(right)
+  horizontal(top)
+  vertical(left)
+  horizontalDistance([ORIGIN, bottom.start]) == -25mm
+  verticalDistance([ORIGIN, bottom.start]) == -50mm
+  horizontalDistance([bottom.start, bottom.end]) == 25mm
+  verticalDistance([right.start, right.end]) == 25mm
+}
+cell42 = extrude(region(segments = [cell42Sketch.bottom, cell42Sketch.right], intersectionIndex = -1, direction = CCW), length = 0.6mm)
+cell44Sketch = sketch(on = offsetPlane(XY, offset = 3mm)) {
+  bottom = line(start = [var 25mm, var -50mm], end = [var 50mm, var -50mm])
+  right = line(start = [var 50mm, var -50mm], end = [var 50mm, var -25mm])
+  top = line(start = [var 50mm, var -25mm], end = [var 25mm, var -25mm])
+  left = line(start = [var 25mm, var -25mm], end = [var 25mm, var -50mm])
+  coincident([bottom.end, right.start])
+  coincident([right.end, top.start])
+  coincident([top.end, left.start])
+  coincident([left.end, bottom.start])
+  horizontal(bottom)
+  vertical(right)
+  horizontal(top)
+  vertical(left)
+  horizontalDistance([ORIGIN, bottom.start]) == 25mm
+  verticalDistance([ORIGIN, bottom.start]) == -50mm
+  horizontalDistance([bottom.start, bottom.end]) == 25mm
+  verticalDistance([right.start, right.end]) == 25mm
+}
+cell44 = extrude(region(segments = [cell44Sketch.bottom, cell44Sketch.right], intersectionIndex = -1, direction = CCW), length = 0.6mm)
+cell45Sketch = sketch(on = offsetPlane(XY, offset = 3mm)) {
+  bottom = line(start = [var 50mm, var -50mm], end = [var 75mm, var -50mm])
+  right = line(start = [var 75mm, var -50mm], end = [var 75mm, var -25mm])
+  top = line(start = [var 75mm, var -25mm], end = [var 50mm, var -25mm])
+  left = line(start = [var 50mm, var -25mm], end = [var 50mm, var -50mm])
+  coincident([bottom.end, right.start])
+  coincident([right.end, top.start])
+  coincident([top.end, left.start])
+  coincident([left.end, bottom.start])
+  horizontal(bottom)
+  vertical(right)
+  horizontal(top)
+  vertical(left)
+  horizontalDistance([ORIGIN, bottom.start]) == 50mm
+  verticalDistance([ORIGIN, bottom.start]) == -50mm
+  horizontalDistance([bottom.start, bottom.end]) == 25mm
+  verticalDistance([right.start, right.end]) == 25mm
+}
+cell45 = extrude(region(segments = [cell45Sketch.bottom, cell45Sketch.right], intersectionIndex = -1, direction = CCW), length = 0.6mm)
+cell50Sketch = sketch(on = offsetPlane(XY, offset = 3mm)) {
+  bottom = line(start = [var -75mm, var -75mm], end = [var -50mm, var -75mm])
+  right = line(start = [var -50mm, var -75mm], end = [var -50mm, var -50mm])
+  top = line(start = [var -50mm, var -50mm], end = [var -75mm, var -50mm])
+  left = line(start = [var -75mm, var -50mm], end = [var -75mm, var -75mm])
+  coincident([bottom.end, right.start])
+  coincident([right.end, top.start])
+  coincident([top.end, left.start])
+  coincident([left.end, bottom.start])
+  horizontal(bottom)
+  vertical(right)
+  horizontal(top)
+  vertical(left)
+  horizontalDistance([ORIGIN, bottom.start]) == -75mm
+  verticalDistance([ORIGIN, bottom.start]) == -75mm
+  horizontalDistance([bottom.start, bottom.end]) == 25mm
+  verticalDistance([right.start, right.end]) == 25mm
+}
+cell50 = extrude(region(segments = [cell50Sketch.bottom, cell50Sketch.right], intersectionIndex = -1, direction = CCW), length = 0.6mm)
+cell51Sketch = sketch(on = offsetPlane(XY, offset = 3mm)) {
+  bottom = line(start = [var -50mm, var -75mm], end = [var -25mm, var -75mm])
+  right = line(start = [var -25mm, var -75mm], end = [var -25mm, var -50mm])
+  top = line(start = [var -25mm, var -50mm], end = [var -50mm, var -50mm])
+  left = line(start = [var -50mm, var -50mm], end = [var -50mm, var -75mm])
+  coincident([bottom.end, right.start])
+  coincident([right.end, top.start])
+  coincident([top.end, left.start])
+  coincident([left.end, bottom.start])
+  horizontal(bottom)
+  vertical(right)
+  horizontal(top)
+  vertical(left)
+  horizontalDistance([ORIGIN, bottom.start]) == -50mm
+  verticalDistance([ORIGIN, bottom.start]) == -75mm
+  horizontalDistance([bottom.start, bottom.end]) == 25mm
+  verticalDistance([right.start, right.end]) == 25mm
+}
+cell51 = extrude(region(segments = [cell51Sketch.bottom, cell51Sketch.right], intersectionIndex = -1, direction = CCW), length = 0.6mm)
+cell52Sketch = sketch(on = offsetPlane(XY, offset = 3mm)) {
+  bottom = line(start = [var -25mm, var -75mm], end = [var 0mm, var -75mm])
+  right = line(start = [var 0mm, var -75mm], end = [var 0mm, var -50mm])
+  top = line(start = [var 0mm, var -50mm], end = [var -25mm, var -50mm])
+  left = line(start = [var -25mm, var -50mm], end = [var -25mm, var -75mm])
+  coincident([bottom.end, right.start])
+  coincident([right.end, top.start])
+  coincident([top.end, left.start])
+  coincident([left.end, bottom.start])
+  horizontal(bottom)
+  vertical(right)
+  horizontal(top)
+  vertical(left)
+  horizontalDistance([ORIGIN, bottom.start]) == -25mm
+  verticalDistance([ORIGIN, bottom.start]) == -75mm
+  horizontalDistance([bottom.start, bottom.end]) == 25mm
+  verticalDistance([right.start, right.end]) == 25mm
+}
+cell52 = extrude(region(segments = [cell52Sketch.bottom, cell52Sketch.right], intersectionIndex = -1, direction = CCW), length = 0.6mm)
+cell53Sketch = sketch(on = offsetPlane(XY, offset = 3mm)) {
+  bottom = line(start = [var 0mm, var -75mm], end = [var 25mm, var -75mm])
+  right = line(start = [var 25mm, var -75mm], end = [var 25mm, var -50mm])
+  top = line(start = [var 25mm, var -50mm], end = [var 0mm, var -50mm])
+  left = line(start = [var 0mm, var -50mm], end = [var 0mm, var -75mm])
+  coincident([bottom.end, right.start])
+  coincident([right.end, top.start])
+  coincident([top.end, left.start])
+  coincident([left.end, bottom.start])
+  horizontal(bottom)
+  vertical(right)
+  horizontal(top)
+  vertical(left)
+  horizontalDistance([ORIGIN, bottom.start]) == 0mm
+  verticalDistance([ORIGIN, bottom.start]) == -75mm
+  horizontalDistance([bottom.start, bottom.end]) == 25mm
+  verticalDistance([right.start, right.end]) == 25mm
+}
+cell53 = extrude(region(segments = [cell53Sketch.bottom, cell53Sketch.right], intersectionIndex = -1, direction = CCW), length = 0.6mm)
+cell54Sketch = sketch(on = offsetPlane(XY, offset = 3mm)) {
+  bottom = line(start = [var 25mm, var -75mm], end = [var 50mm, var -75mm])
+  right = line(start = [var 50mm, var -75mm], end = [var 50mm, var -50mm])
+  top = line(start = [var 50mm, var -50mm], end = [var 25mm, var -50mm])
+  left = line(start = [var 25mm, var -50mm], end = [var 25mm, var -75mm])
+  coincident([bottom.end, right.start])
+  coincident([right.end, top.start])
+  coincident([top.end, left.start])
+  coincident([left.end, bottom.start])
+  horizontal(bottom)
+  vertical(right)
+  horizontal(top)
+  vertical(left)
+  horizontalDistance([ORIGIN, bottom.start]) == 25mm
+  verticalDistance([ORIGIN, bottom.start]) == -75mm
+  horizontalDistance([bottom.start, bottom.end]) == 25mm
+  verticalDistance([right.start, right.end]) == 25mm
+}
+cell54 = extrude(region(segments = [cell54Sketch.bottom, cell54Sketch.right], intersectionIndex = -1, direction = CCW), length = 0.6mm)
+cell55Sketch = sketch(on = offsetPlane(XY, offset = 3mm)) {
+  bottom = line(start = [var 50mm, var -75mm], end = [var 75mm, var -75mm])
+  right = line(start = [var 75mm, var -75mm], end = [var 75mm, var -50mm])
+  top = line(start = [var 75mm, var -50mm], end = [var 50mm, var -50mm])
+  left = line(start = [var 50mm, var -50mm], end = [var 50mm, var -75mm])
+  coincident([bottom.end, right.start])
+  coincident([right.end, top.start])
+  coincident([top.end, left.start])
+  coincident([left.end, bottom.start])
+  horizontal(bottom)
+  vertical(right)
+  horizontal(top)
+  vertical(left)
+  horizontalDistance([ORIGIN, bottom.start]) == 50mm
+  verticalDistance([ORIGIN, bottom.start]) == -75mm
+  horizontalDistance([bottom.start, bottom.end]) == 25mm
+  verticalDistance([right.start, right.end]) == 25mm
+}
+cell55 = extrude(region(segments = [cell55Sketch.bottom, cell55Sketch.right], intersectionIndex = -1, direction = CCW), length = 0.6mm)
+
+plateBlank = plateBody
+  |> appearance(color = "#f2f2f0", metalness = 0, roughness = 85)
+export fiducialPlate = [
+  plateBlank,
+  appearance(cell00, color = "#111111", metalness = 0, roughness = 90),
+  appearance(cell01, color = "#111111", metalness = 0, roughness = 90),
+  appearance(cell02, color = "#111111", metalness = 0, roughness = 90),
+  appearance(cell03, color = "#111111", metalness = 0, roughness = 90),
+  appearance(cell04, color = "#111111", metalness = 0, roughness = 90),
+  appearance(cell05, color = "#111111", metalness = 0, roughness = 90),
+  appearance(cell10, color = "#111111", metalness = 0, roughness = 90),
+  appearance(cell11, color = "#111111", metalness = 0, roughness = 90),
+  appearance(cell13, color = "#111111", metalness = 0, roughness = 90),
+  appearance(cell14, color = "#111111", metalness = 0, roughness = 90),
+  appearance(cell15, color = "#111111", metalness = 0, roughness = 90),
+  appearance(cell20, color = "#111111", metalness = 0, roughness = 90),
+  appearance(cell22, color = "#111111", metalness = 0, roughness = 90),
+  appearance(cell23, color = "#111111", metalness = 0, roughness = 90),
+  appearance(cell25, color = "#111111", metalness = 0, roughness = 90),
+  appearance(cell30, color = "#111111", metalness = 0, roughness = 90),
+  appearance(cell31, color = "#111111", metalness = 0, roughness = 90),
+  appearance(cell34, color = "#111111", metalness = 0, roughness = 90),
+  appearance(cell35, color = "#111111", metalness = 0, roughness = 90),
+  appearance(cell40, color = "#111111", metalness = 0, roughness = 90),
+  appearance(cell41, color = "#111111", metalness = 0, roughness = 90),
+  appearance(cell42, color = "#111111", metalness = 0, roughness = 90),
+  appearance(cell44, color = "#111111", metalness = 0, roughness = 90),
+  appearance(cell45, color = "#111111", metalness = 0, roughness = 90),
+  appearance(cell50, color = "#111111", metalness = 0, roughness = 90),
+  appearance(cell51, color = "#111111", metalness = 0, roughness = 90),
+  appearance(cell52, color = "#111111", metalness = 0, roughness = 90),
+  appearance(cell53, color = "#111111", metalness = 0, roughness = 90),
+  appearance(cell54, color = "#111111", metalness = 0, roughness = 90),
+  appearance(cell55, color = "#111111", metalness = 0, roughness = 90)
+]
+  |> rotate(axis = X, angle = -90deg, global = true)
+hide([
+  plateBodySketch,
+  cell00Sketch,
+  cell01Sketch,
+  cell02Sketch,
+  cell03Sketch,
+  cell04Sketch,
+  cell05Sketch,
+  cell10Sketch,
+  cell11Sketch,
+  cell13Sketch,
+  cell14Sketch,
+  cell15Sketch,
+  cell20Sketch,
+  cell22Sketch,
+  cell23Sketch,
+  cell25Sketch,
+  cell30Sketch,
+  cell31Sketch,
+  cell34Sketch,
+  cell35Sketch,
+  cell40Sketch,
+  cell41Sketch,
+  cell42Sketch,
+  cell44Sketch,
+  cell45Sketch,
+  cell50Sketch,
+  cell51Sketch,
+  cell52Sketch,
+  cell53Sketch,
+  cell54Sketch,
+  cell55Sketch
+])

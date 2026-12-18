@@ -1,0 +1,50 @@
+// Adjustable tilt head
+// Pivoted mounting stud with friction lock and bottom socket.
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
+
+import yoke from "tilt_yoke.kcl"
+import barrel from "tilt_barrel.kcl"
+import stud from "tilt_stud.kcl"
+import washer from "tilt_friction_washer.kcl"
+import knob from "tilt_lock_knob.kcl"
+import cap from "tilt_pivot_cap.kcl"
+
+tiltAngle = 0deg
+minimumTilt = -30deg
+maximumTilt = 60deg
+assert(
+  tiltAngle,
+  isGreaterThanOrEqual = minimumTilt,
+  isLessThanOrEqual = maximumTilt,
+  error = "Tilt angle must be between -30 and 60 degrees",
+)
+pivotHeight = 3.1mm
+
+pivotBarrel = barrel
+  |> rotate(axis = X, angle = tiltAngle, global = true)
+  |> translate(xyz = [0mm, 0mm, pivotHeight], global = true)
+mountStud = stud
+  |> translate(xyz = [0mm, 0mm, 10.5mm], global = true)
+  |> rotate(axis = X, angle = tiltAngle, global = true)
+  |> translate(xyz = [0mm, 0mm, pivotHeight], global = true)
+rightWasher = clone(washer)
+  |> rotate(axis = Y, angle = 90deg, global = true)
+  |> translate(xyz = [10.5mm, 0mm, pivotHeight], global = true)
+leftWasher = washer
+  |> rotate(axis = Y, angle = 90deg, global = true)
+  |> translate(xyz = [-10.5mm, 0mm, pivotHeight], global = true)
+pivotKnob = knob
+  |> rotate(axis = Y, angle = 90deg, global = true)
+  |> translate(xyz = [15mm, 0mm, pivotHeight], global = true)
+pivotCap = cap
+  |> rotate(axis = Y, angle = -90deg, global = true)
+  |> translate(xyz = [-15mm, 0mm, pivotHeight], global = true)
+export tiltHeadParts = [
+  yoke,
+  pivotBarrel,
+  mountStud,
+  leftWasher,
+  rightWasher,
+  pivotKnob,
+  pivotCap
+]

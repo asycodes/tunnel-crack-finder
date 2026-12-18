@@ -1,0 +1,158 @@
+// Yaw swivel (v2, change C1 / D-9)
+// Vertical-axis knuckle between the quick-release insert and the tilt-head yoke, so the
+// camera can face a wall square-on while the inspector walks forward. Detents at 0 deg
+// and +-90 deg (spring plunger on top). Serves TR-01 and TR-17 (pass protocol).
+// Frame: yaw axis = Z through the origin, +Y forward. Fixed half: back face at y = -24 mm
+// (against the insert). Moving half: front face at y = +16 mm (yoke base).
+// All dimensions are placeholders (provenance `initial`), not design values.
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
+
+backPlateSketch = sketch(on = offsetPlane(XY, offset = -16mm)) {
+  bottom = line(start = [var -15mm, var -24mm], end = [var 15mm, var -24mm])
+  right = line(start = [var 15mm, var -24mm], end = [var 15mm, var -16mm])
+  top = line(start = [var 15mm, var -16mm], end = [var -15mm, var -16mm])
+  left = line(start = [var -15mm, var -16mm], end = [var -15mm, var -24mm])
+  coincident([bottom.end, right.start])
+  coincident([right.end, top.start])
+  coincident([top.end, left.start])
+  coincident([left.end, bottom.start])
+  horizontal(bottom)
+  vertical(right)
+  horizontal(top)
+  vertical(left)
+  horizontalDistance([ORIGIN, bottom.start]) == -15mm
+  verticalDistance([ORIGIN, bottom.start]) == -24mm
+  horizontalDistance([bottom.start, bottom.end]) == 30mm
+  verticalDistance([right.start, right.end]) == 8mm
+}
+backPlate = extrude(region(segments = [backPlateSketch.bottom, backPlateSketch.right], intersectionIndex = -1, direction = CCW), length = 32mm)
+upperProngSketch = sketch(on = offsetPlane(XY, offset = 10mm)) {
+  bottom = line(start = [var -15mm, var -16mm], end = [var 15mm, var -16mm])
+  right = line(start = [var 15mm, var -16mm], end = [var 15mm, var -2mm])
+  top = line(start = [var 15mm, var -2mm], end = [var -15mm, var -2mm])
+  left = line(start = [var -15mm, var -2mm], end = [var -15mm, var -16mm])
+  coincident([bottom.end, right.start])
+  coincident([right.end, top.start])
+  coincident([top.end, left.start])
+  coincident([left.end, bottom.start])
+  horizontal(bottom)
+  vertical(right)
+  horizontal(top)
+  vertical(left)
+  horizontalDistance([ORIGIN, bottom.start]) == -15mm
+  verticalDistance([ORIGIN, bottom.start]) == -16mm
+  horizontalDistance([bottom.start, bottom.end]) == 30mm
+  verticalDistance([right.start, right.end]) == 14mm
+}
+upperProng = extrude(region(segments = [upperProngSketch.bottom, upperProngSketch.right], intersectionIndex = -1, direction = CCW), length = 6mm)
+lowerProngSketch = sketch(on = offsetPlane(XY, offset = -16mm)) {
+  bottom = line(start = [var -15mm, var -16mm], end = [var 15mm, var -16mm])
+  right = line(start = [var 15mm, var -16mm], end = [var 15mm, var -2mm])
+  top = line(start = [var 15mm, var -2mm], end = [var -15mm, var -2mm])
+  left = line(start = [var -15mm, var -2mm], end = [var -15mm, var -16mm])
+  coincident([bottom.end, right.start])
+  coincident([right.end, top.start])
+  coincident([top.end, left.start])
+  coincident([left.end, bottom.start])
+  horizontal(bottom)
+  vertical(right)
+  horizontal(top)
+  vertical(left)
+  horizontalDistance([ORIGIN, bottom.start]) == -15mm
+  verticalDistance([ORIGIN, bottom.start]) == -16mm
+  horizontalDistance([bottom.start, bottom.end]) == 30mm
+  verticalDistance([right.start, right.end]) == 14mm
+}
+lowerProng = extrude(region(segments = [lowerProngSketch.bottom, lowerProngSketch.right], intersectionIndex = -1, direction = CCW), length = 6mm)
+upperKnuckleSketch = sketch(on = offsetPlane(XY, offset = 10mm)) {
+  outline = circle(center = [var 0mm, var 0mm], start = [var 9mm, var 0mm])
+  coincident([outline.center, ORIGIN])
+  horizontal([outline.center, outline.start])
+  diameter(outline) == 18mm
+}
+upperKnuckle = extrude(region(segments = [upperKnuckleSketch.outline]), length = 6mm)
+lowerKnuckleSketch = sketch(on = offsetPlane(XY, offset = -16mm)) {
+  outline = circle(center = [var 0mm, var 0mm], start = [var 9mm, var 0mm])
+  coincident([outline.center, ORIGIN])
+  horizontal([outline.center, outline.start])
+  diameter(outline) == 18mm
+}
+lowerKnuckle = extrude(region(segments = [lowerKnuckleSketch.outline]), length = 6mm)
+pinSketch = sketch(on = offsetPlane(XY, offset = -16mm)) {
+  outline = circle(center = [var 0mm, var 0mm], start = [var 4mm, var 0mm])
+  coincident([outline.center, ORIGIN])
+  horizontal([outline.center, outline.start])
+  diameter(outline) == 8mm
+}
+pin = extrude(region(segments = [pinSketch.outline]), length = 32mm)
+plungerSketch = sketch(on = offsetPlane(XY, offset = 16mm)) {
+  outline = circle(center = [var 0mm, var 0mm], start = [var 3.5mm, var 0mm])
+  coincident([outline.center, ORIGIN])
+  horizontal([outline.center, outline.start])
+  diameter(outline) == 7mm
+}
+plunger = extrude(region(segments = [plungerSketch.outline]), length = 6mm)
+middleKnuckleSketch = sketch(on = offsetPlane(XY, offset = -9mm)) {
+  outline = circle(center = [var 0mm, var 0mm], start = [var 9mm, var 0mm])
+  coincident([outline.center, ORIGIN])
+  horizontal([outline.center, outline.start])
+  diameter(outline) == 18mm
+}
+middleKnuckle = extrude(region(segments = [middleKnuckleSketch.outline]), length = 18mm)
+pinBoreSketch = sketch(on = offsetPlane(XY, offset = -9.1mm)) {
+  outline = circle(center = [var 0mm, var 0mm], start = [var 4.2mm, var 0mm])
+  coincident([outline.center, ORIGIN])
+  horizontal([outline.center, outline.start])
+  diameter(outline) == 8.4mm
+}
+pinBore = extrude(region(segments = [pinBoreSketch.outline]), length = 18.2mm)
+armSketch = sketch(on = offsetPlane(XY, offset = -9mm)) {
+  bottom = line(start = [var -15mm, var 5mm], end = [var 15mm, var 5mm])
+  right = line(start = [var 15mm, var 5mm], end = [var 15mm, var 16mm])
+  top = line(start = [var 15mm, var 16mm], end = [var -15mm, var 16mm])
+  left = line(start = [var -15mm, var 16mm], end = [var -15mm, var 5mm])
+  coincident([bottom.end, right.start])
+  coincident([right.end, top.start])
+  coincident([top.end, left.start])
+  coincident([left.end, bottom.start])
+  horizontal(bottom)
+  vertical(right)
+  horizontal(top)
+  vertical(left)
+  horizontalDistance([ORIGIN, bottom.start]) == -15mm
+  verticalDistance([ORIGIN, bottom.start]) == 5mm
+  horizontalDistance([bottom.start, bottom.end]) == 30mm
+  verticalDistance([right.start, right.end]) == 11mm
+}
+arm = extrude(region(segments = [armSketch.bottom, armSketch.right], intersectionIndex = -1, direction = CCW), length = 18mm)
+
+// Separate solids rather than union(): the Zoo engine rejects unions of these blocks,
+// which share faces and cap planes. The arm starts at y = 5 mm, clear of the pin bore.
+fixedColor = "#3b4148"
+export swivelFixed = [
+  backPlate |> appearance(color = fixedColor, metalness = 30, roughness = 60),
+  upperProng |> appearance(color = fixedColor, metalness = 30, roughness = 60),
+  lowerProng |> appearance(color = fixedColor, metalness = 30, roughness = 60),
+  upperKnuckle |> appearance(color = fixedColor, metalness = 30, roughness = 60),
+  lowerKnuckle |> appearance(color = fixedColor, metalness = 30, roughness = 60),
+  pin |> appearance(color = fixedColor, metalness = 30, roughness = 60)
+]
+export swivelPlunger = plunger
+  |> appearance(color = "#b5452f", metalness = 10, roughness = 60)
+export swivelMoving = [
+  subtract(middleKnuckle, tools = [pinBore])
+    |> appearance(color = "#8a939b", metalness = 55, roughness = 45),
+  arm |> appearance(color = "#8a939b", metalness = 55, roughness = 45)
+]
+hide([
+  backPlateSketch,
+  upperProngSketch,
+  lowerProngSketch,
+  upperKnuckleSketch,
+  lowerKnuckleSketch,
+  pinSketch,
+  plungerSketch,
+  middleKnuckleSketch,
+  pinBoreSketch,
+  armSketch
+])

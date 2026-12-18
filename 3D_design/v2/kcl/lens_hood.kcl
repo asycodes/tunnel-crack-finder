@@ -1,0 +1,98 @@
+// Lens hood (v2, change C10)
+// Open collar around the camera island; keeps drips and stray light off the lenses and
+// leaves the torch and LiDAR window clear. Serves TR-01 and TR-06 (FM-21, FM-22).
+// Frame: clamp frame (phone face in XZ, camera toward +Y).
+// All dimensions are placeholders (provenance `initial`), not design values.
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
+
+hoodLeftSketch = sketch(on = offsetPlane(XY, offset = 30mm)) {
+  bottom = line(start = [var -9.5mm, var 8.45mm], end = [var -6.75mm, var 8.45mm])
+  right = line(start = [var -6.75mm, var 8.45mm], end = [var -6.75mm, var 20mm])
+  top = line(start = [var -6.75mm, var 20mm], end = [var -9.5mm, var 20mm])
+  left = line(start = [var -9.5mm, var 20mm], end = [var -9.5mm, var 8.45mm])
+  coincident([bottom.end, right.start])
+  coincident([right.end, top.start])
+  coincident([top.end, left.start])
+  coincident([left.end, bottom.start])
+  horizontal(bottom)
+  vertical(right)
+  horizontal(top)
+  vertical(left)
+  horizontalDistance([ORIGIN, bottom.start]) == -9.5mm
+  verticalDistance([ORIGIN, bottom.start]) == 8.45mm
+  horizontalDistance([bottom.start, bottom.end]) == 2.75mm
+  verticalDistance([right.start, right.end]) == 11.55mm
+}
+hoodLeft = extrude(region(segments = [hoodLeftSketch.bottom, hoodLeftSketch.right], intersectionIndex = -1, direction = CCW), length = 41.5mm)
+hoodRightSketch = sketch(on = offsetPlane(XY, offset = 30mm)) {
+  bottom = line(start = [var 30.25mm, var 8.45mm], end = [var 33mm, var 8.45mm])
+  right = line(start = [var 33mm, var 8.45mm], end = [var 33mm, var 20mm])
+  top = line(start = [var 33mm, var 20mm], end = [var 30.25mm, var 20mm])
+  left = line(start = [var 30.25mm, var 20mm], end = [var 30.25mm, var 8.45mm])
+  coincident([bottom.end, right.start])
+  coincident([right.end, top.start])
+  coincident([top.end, left.start])
+  coincident([left.end, bottom.start])
+  horizontal(bottom)
+  vertical(right)
+  horizontal(top)
+  vertical(left)
+  horizontalDistance([ORIGIN, bottom.start]) == 30.25mm
+  verticalDistance([ORIGIN, bottom.start]) == 8.45mm
+  horizontalDistance([bottom.start, bottom.end]) == 2.75mm
+  verticalDistance([right.start, right.end]) == 11.55mm
+}
+hoodRight = extrude(region(segments = [hoodRightSketch.bottom, hoodRightSketch.right], intersectionIndex = -1, direction = CCW), length = 41.5mm)
+hoodBottomSketch = sketch(on = offsetPlane(XY, offset = 30mm)) {
+  bottom = line(start = [var -9.5mm, var 8.45mm], end = [var 33mm, var 8.45mm])
+  right = line(start = [var 33mm, var 8.45mm], end = [var 33mm, var 20mm])
+  top = line(start = [var 33mm, var 20mm], end = [var -9.5mm, var 20mm])
+  left = line(start = [var -9.5mm, var 20mm], end = [var -9.5mm, var 8.45mm])
+  coincident([bottom.end, right.start])
+  coincident([right.end, top.start])
+  coincident([top.end, left.start])
+  coincident([left.end, bottom.start])
+  horizontal(bottom)
+  vertical(right)
+  horizontal(top)
+  vertical(left)
+  horizontalDistance([ORIGIN, bottom.start]) == -9.5mm
+  verticalDistance([ORIGIN, bottom.start]) == 8.45mm
+  horizontalDistance([bottom.start, bottom.end]) == 42.5mm
+  verticalDistance([right.start, right.end]) == 11.55mm
+}
+hoodBottom = extrude(region(segments = [hoodBottomSketch.bottom, hoodBottomSketch.right], intersectionIndex = -1, direction = CCW), length = 2.5mm)
+hoodTopSketch = sketch(on = offsetPlane(XY, offset = 69mm)) {
+  bottom = line(start = [var -9.5mm, var 8.45mm], end = [var 33mm, var 8.45mm])
+  right = line(start = [var 33mm, var 8.45mm], end = [var 33mm, var 20mm])
+  top = line(start = [var 33mm, var 20mm], end = [var -9.5mm, var 20mm])
+  left = line(start = [var -9.5mm, var 20mm], end = [var -9.5mm, var 8.45mm])
+  coincident([bottom.end, right.start])
+  coincident([right.end, top.start])
+  coincident([top.end, left.start])
+  coincident([left.end, bottom.start])
+  horizontal(bottom)
+  vertical(right)
+  horizontal(top)
+  vertical(left)
+  horizontalDistance([ORIGIN, bottom.start]) == -9.5mm
+  verticalDistance([ORIGIN, bottom.start]) == 8.45mm
+  horizontalDistance([bottom.start, bottom.end]) == 42.5mm
+  verticalDistance([right.start, right.end]) == 11.55mm
+}
+hoodTop = extrude(region(segments = [hoodTopSketch.bottom, hoodTopSketch.right], intersectionIndex = -1, direction = CCW), length = 2.5mm)
+
+// Separate solids rather than union() (see yaw_swivel.kcl).
+hoodColor = "#1f2124"
+export lensHood = [
+  hoodLeft |> appearance(color = hoodColor, metalness = 5, roughness = 80),
+  hoodRight |> appearance(color = hoodColor, metalness = 5, roughness = 80),
+  hoodBottom |> appearance(color = hoodColor, metalness = 5, roughness = 80),
+  hoodTop |> appearance(color = hoodColor, metalness = 5, roughness = 80)
+]
+hide([
+  hoodLeftSketch,
+  hoodRightSketch,
+  hoodBottomSketch,
+  hoodTopSketch
+])

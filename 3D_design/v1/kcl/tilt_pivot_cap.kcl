@@ -1,0 +1,47 @@
+// Pivot retaining cap
+// Slotted M5 threaded cap for the tilt lock screw.
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
+
+capDiameter = 10mm
+capLength = 4mm
+tapDrill = 4.2mm
+slotWidth = 1.2mm
+capSketch = sketch(on = XY) {
+  outline = circle(center = [var 0mm, var 0mm], start = [var 5mm, var 0mm])
+  coincident([outline.center, ORIGIN])
+  horizontal([outline.center, outline.start])
+  diameter(outline) == capDiameter
+}
+capBlank = extrude(region(segments = [capSketch.outline]), length = capLength)
+tapPlane = offsetPlane(XY, offset = -0.1mm)
+tapSketch = sketch(on = tapPlane) {
+  bore = circle(center = [var 0mm, var 0mm], start = [var 2.1mm, var 0mm])
+  coincident([bore.center, ORIGIN])
+  horizontal([bore.center, bore.start])
+  diameter(bore) == tapDrill
+}
+tapTool = extrude(region(segments = [tapSketch.bore]), length = 3.1mm)
+capWithBore = subtract(capBlank, tools = [tapTool])
+slotPlane = offsetPlane(XY, offset = capLength + 0.1mm)
+slotSketch = sketch(on = slotPlane) {
+  bottom = line(start = [var -5.1mm, var -0.6mm], end = [var 5.1mm, var -0.6mm])
+  right = line(start = [var 5.1mm, var -0.6mm], end = [var 5.1mm, var 0.6mm])
+  top = line(start = [var 5.1mm, var 0.6mm], end = [var -5.1mm, var 0.6mm])
+  left = line(start = [var -5.1mm, var 0.6mm], end = [var -5.1mm, var -0.6mm])
+  coincident([bottom.end, right.start])
+  coincident([right.end, top.start])
+  coincident([top.end, left.start])
+  coincident([left.end, bottom.start])
+  horizontal(bottom)
+  vertical(right)
+  horizontal(top)
+  vertical(left)
+  horizontalDistance([ORIGIN, bottom.start]) == -5.1mm
+  verticalDistance([ORIGIN, bottom.start]) == -(slotWidth / 2): mm
+  horizontalDistance([bottom.start, bottom.end]) == 10.2mm
+  verticalDistance([right.start, right.end]) == slotWidth
+}
+slotTool = extrude(region(segments = [slotSketch.bottom, slotSketch.right], intersectionIndex = -1, direction = CCW), length = -0.9mm)
+export cap = subtract(capWithBore, tools = [slotTool])
+  |> appearance(color = "#7f8991", metalness = 70, roughness = 40)
+hide([capSketch, tapSketch, slotSketch])

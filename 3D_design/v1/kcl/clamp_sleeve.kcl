@@ -1,0 +1,133 @@
+// Clamp center sleeve
+// Sliding-jaw housing with centered tripod socket.
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
+
+sleeveLength = 60mm
+sleeveDepth = 16mm
+sleeveHeight = 30mm
+channelDepth = 8.4mm
+channelHeight = 12.4mm
+bossDiameter = 14mm
+bossLength = 8mm
+socketThreadCallout = "1/4-20 UNC"
+socketTapDrill = 5.1054mm
+socketDepth = 7.5mm
+
+sleeveSketch = sketch(on = XY) {
+  bottom = line(start = [var -30mm, var -16mm], end = [var 30mm, var -16mm])
+  right = line(start = [var 30mm, var -16mm], end = [var 30mm, var 0mm])
+  top = line(start = [var 30mm, var 0mm], end = [var -30mm, var 0mm])
+  left = line(start = [var -30mm, var 0mm], end = [var -30mm, var -16mm])
+  coincident([bottom.end, right.start])
+  coincident([right.end, top.start])
+  coincident([top.end, left.start])
+  coincident([left.end, bottom.start])
+  horizontal(bottom)
+  vertical(right)
+  horizontal(top)
+  vertical(left)
+  horizontalDistance([ORIGIN, bottom.start]) == -(sleeveLength / 2): mm
+  verticalDistance([ORIGIN, bottom.start]) == -sleeveDepth
+  horizontalDistance([bottom.start, bottom.end]) == sleeveLength
+  verticalDistance([right.start, right.end]) == sleeveDepth
+}
+sleeveBlank = extrude(
+  region(
+    segments = [
+      sleeveSketch.bottom,
+      sleeveSketch.right
+    ],
+    intersectionIndex = -1,
+    direction = CCW,
+  ),
+  length = sleeveHeight,
+  symmetric = true,
+)
+
+channelSketch = sketch(on = XY) {
+  bottom = line(start = [var -30.1mm, var -12.2mm], end = [var 30.1mm, var -12.2mm])
+  right = line(start = [var 30.1mm, var -12.2mm], end = [var 30.1mm, var -3.8mm])
+  top = line(start = [var 30.1mm, var -3.8mm], end = [var -30.1mm, var -3.8mm])
+  left = line(start = [var -30.1mm, var -3.8mm], end = [var -30.1mm, var -12.2mm])
+  coincident([bottom.end, right.start])
+  coincident([right.end, top.start])
+  coincident([top.end, left.start])
+  coincident([left.end, bottom.start])
+  horizontal(bottom)
+  vertical(right)
+  horizontal(top)
+  vertical(left)
+  horizontalDistance([ORIGIN, bottom.start]) == -(sleeveLength / 2): mm - 0.1mm
+  verticalDistance([ORIGIN, bottom.start]) == -(sleeveDepth / 2): mm - (channelDepth / 2): mm
+  horizontalDistance([bottom.start, bottom.end]) == sleeveLength + 0.2mm
+  verticalDistance([right.start, right.end]) == channelDepth
+}
+channelTool = extrude(
+  region(
+    segments = [
+      channelSketch.bottom,
+      channelSketch.right
+    ],
+    intersectionIndex = -1,
+    direction = CCW,
+  ),
+  length = channelHeight,
+  symmetric = true,
+)
+sleeveShell = subtract(sleeveBlank, tools = [channelTool])
+
+bossSketch = sketch(on = XY) {
+  outline = circle(center = [var 0mm, var 0mm], start = [var 7mm, var 0mm])
+  coincident([outline.center, ORIGIN])
+  horizontal([outline.center, outline.start])
+  diameter(outline) == bossDiameter
+}
+boss = extrude(region(segments = [bossSketch.outline]), length = bossLength + 0.1mm)
+  |> rotate(axis = X, angle = 90deg, global = true)
+  |> translate(xyz = [0mm, -sleeveDepth + 0.1mm, 0mm], global = true)
+sleeveWithBoss = union([sleeveShell, boss])
+
+socketSketch = sketch(on = XY) {
+  bore = circle(center = [var 0mm, var 0mm], start = [var 2.5527mm, var 0mm])
+  coincident([bore.center, ORIGIN])
+  horizontal([bore.center, bore.start])
+  diameter(bore) == socketTapDrill
+}
+socketTool = extrude(region(segments = [socketSketch.bore]), length = socketDepth + 0.1mm)
+  |> rotate(axis = X, angle = -90deg, global = true)
+  |> translate(
+       xyz = [
+         0mm,
+         -sleeveDepth - bossLength - 0.1mm,
+         0mm
+       ],
+       global = true,
+     )
+sleeveWithSocket = subtract(sleeveWithBoss, tools = [socketTool])
+
+lockTapDrill = 2.5mm
+lockX = 24mm
+lockPlane = offsetPlane(XY, offset = (sleeveHeight / 2): mm + 0.1mm)
+lockSketch = sketch(on = lockPlane) {
+  leftBore = circle(center = [var -24mm, var -8mm], start = [var -22.75mm, var -8mm])
+  rightBore = circle(center = [var 24mm, var -8mm], start = [var 25.25mm, var -8mm])
+  horizontalDistance([ORIGIN, leftBore.center]) == -lockX
+  verticalDistance([ORIGIN, leftBore.center]) == -(sleeveDepth / 2): mm
+  horizontal([leftBore.center, leftBore.start])
+  diameter(leftBore) == lockTapDrill
+  horizontalDistance([ORIGIN, rightBore.center]) == lockX
+  verticalDistance([ORIGIN, rightBore.center]) == -(sleeveDepth / 2): mm
+  horizontal([rightBore.center, rightBore.start])
+  diameter(rightBore) == lockTapDrill
+}
+leftLockTool = extrude(region(segments = [lockSketch.leftBore]), length = -9.2mm)
+rightLockTool = extrude(region(segments = [lockSketch.rightBore]), length = -9.2mm)
+export sleeve = subtract(sleeveWithSocket, tools = [leftLockTool, rightLockTool])
+  |> appearance(color = "#495460", metalness = 25, roughness = 55)
+hide([
+  sleeveSketch,
+  channelSketch,
+  bossSketch,
+  socketSketch,
+  lockSketch
+])

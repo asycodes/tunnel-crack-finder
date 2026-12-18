@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <!-- Illustrative placeholder for an evidence crop: torch-lit lining texture with a drawn crack. Not a photograph. -->
+  <defs>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="4"/><feColorMatrix values="0 0 0 0 0.45  0 0 0 0 0.45  0 0 0 0 0.43  0 0 0 0.55 0"/></filter>
+    <radialGradient id="torch" cx="45%" cy="45%" r="75%"><stop offset="0" stop-color="#b9b6ae"/><stop offset="0.6" stop-color="#8f8c85"/><stop offset="1" stop-color="#4a4844"/></radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#torch)"/>
+  <rect width="800" height="600" filter="url(#grain)"/>
+  <g fill="none" stroke="#2b2926" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 160 110 C 240 165, 310 215, 390 290 C 445 340, 520 405, 625 495" stroke-width="3.5"/>
+    <path d="M 390 290 C 430 250, 495 220, 565 185" stroke-width="2.5"/>
+    <path d="M 520 405 C 540 390, 560 385, 590 382" stroke-width="1.5"/>
+  </g>
+  <text x="16" y="586" fill="#f1f1ef" font-family="monospace" font-size="14">ILLUSTRATIVE PLACEHOLDER, NOT A PHOTOGRAPH</text>
+</svg>

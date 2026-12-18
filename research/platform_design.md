@@ -1,6 +1,6 @@
 # Monitoring Platform and Human Review: Preliminary Research
 
-Status: **exploratory, `proposed`**. Phase: Discover → Define. Nothing here is a decision; the platform architecture is chosen with `/decide` at G3. Inputs: `PRD.md` v2 (§3, §4, §7.2, §11, §12, §16, §17), `requirements/register.csv`. Sources accessed 2026-12-17.
+Status: **exploratory, `proposed`**. Phase: Discover → Define. Nothing here is a decision; the platform architecture is chosen with `/decide` at G3. Inputs: `PRD.md` v2 (§3, §4, §7.2, §11, §12, §16, §17), `requirements/register.csv`. Sources accessed 2026-12-17 (§4.1: 2026-12-18).
 
 ## 1. Requirement frame
 
@@ -95,6 +95,23 @@ Common to all: upload over HTTPS with authentication and encryption (PRD §11), 
 
 **Observations.** PA-1 and PA-2 can share one codebase and differ only in deployment, which keeps Q-13a open longer at low cost. PA-3 is the strongest fit if Q-07a/Q-07b show the tunnel connection cannot carry evidence images. PA-5 shortens the review UI work but the chainage strip, coverage view and contract validation (F-1, F-3, F-4) remain custom in every option.
 
+### 4.1 Cloud stacks for PA-1
+
+Each stack provides the parts PA-1 needs: a relational database, object storage for evidence, a host for the web application and upload API. Criteria come from H-PL-1 and the requirements: spatial queries for map coordinates (WA-13, TR-15), uploads that resume after a dropped link (TR-12), a route to self-hosting on the same software if Q-07c or Q-13a rule out cloud (PA-2), and low operations effort for a small scope (BR-13). Sources accessed 2026-12-18. Prices and the regions near the customer's site were not compared, because the customer's location and data-residency rules are unknown (Q-07c).
+
+| ID | Stack | Database and spatial (WA-13) | Evidence upload after a dropped link (TR-12) | Route to self-hosting (PA-2) | Operations | Source status |
+|---|---|---|---|---|---|---|
+| CL-1 | Supabase (managed): PostgreSQL, Storage, Auth, APIs | PostgreSQL; PostGIS available as an extension with a `geography` type and spatial index | Storage supports TUS resumable uploads, 6 MB client chunks by default; available on self-hosted installs | Open-source stack, self-hostable with S3-compatible storage; the same software can run on customer servers | Managed; one service covers database, storage and auth | Supabase documentation read |
+| CL-2 | Google Cloud: Cloud Run (containers) + Cloud SQL for PostgreSQL + Cloud Storage | PostGIS supported for all major PostgreSQL versions on Cloud SQL | Cloud Storage resumable uploads; a session stays valid for up to one week | Containers and PostgreSQL move to customer servers; object storage API differs and needs an adapter | Three managed services to configure and connect | Google Cloud documentation read |
+| CL-3 | AWS: container service (App Runner or ECS) + RDS for PostgreSQL + S3 | PostGIS on RDS `UNVERIFIED` (documentation not read in this session) | S3 multipart upload `UNVERIFIED` (documentation not read in this session) | Containers and PostgreSQL portable; S3 API widely implemented by self-hosted stores (`UNVERIFIED`) | Several managed services | Not read |
+| CL-4 | Azure: Container Apps + Azure Database for PostgreSQL + Blob Storage | PostGIS on the flexible server `UNVERIFIED` | Blob block upload `UNVERIFIED` | As CL-3 | Container Apps scale to zero by default with HTTP scaling rules; several managed services | Container Apps documentation read; database and storage not read |
+| CL-5 | Firebase: Firestore + Cloud Storage | Document database; relational schema and spatial queries need workarounds (`UNVERIFIED` extent) | Cloud Storage resumable uploads | No self-hosted equivalent of Firestore | Managed | Not read; listed because H-PL-1 specifies a relational database |
+
+**Observations.**
+- CL-1 is the only stack in which the managed service and a self-hosted install run the same software. This keeps the PA-1 / PA-2 choice open until Q-07c and Q-13a are answered.
+- CL-1 and CL-2 both meet the spatial and resumable-upload criteria from documentation that was read. CL-3 and CL-4 probably do as well, but this was not checked in this session.
+- CL-5 does not provide the relational database that H-PL-1 specifies.
+
 ## 5. What would complete the design
 
 | Missing input | Effect |
@@ -121,3 +138,9 @@ Common to all: upload over HTTPS with authentication and encryption (PRD §11), 
 
 - Label Studio, https://labelstud.io/ (accessed 2026-12-17)
 - CVAT, https://www.cvat.ai/ (accessed 2026-12-17)
+- Supabase, Resumable uploads, https://supabase.com/docs/guides/storage/uploads/resumable-uploads ; feature page, https://supabase.com/features/resumable-uploads (accessed 2026-12-18)
+- Supabase, Configure S3 storage (self-hosting), https://supabase.com/docs/guides/self-hosting/self-hosted-s3 (accessed 2026-12-18)
+- Supabase, PostGIS: geo queries, https://supabase.com/docs/guides/database/extensions/postgis (accessed 2026-12-18)
+- Google Cloud, Resumable uploads, https://docs.cloud.google.com/storage/docs/resumable-uploads (accessed 2026-12-18)
+- Google Cloud, Configure PostgreSQL extensions (Cloud SQL), https://docs.cloud.google.com/sql/docs/postgres/extensions (accessed 2026-12-18)
+- Microsoft, Set scaling rules in Azure Container Apps, https://learn.microsoft.com/azure/container-apps/scale-app (accessed 2026-12-18)

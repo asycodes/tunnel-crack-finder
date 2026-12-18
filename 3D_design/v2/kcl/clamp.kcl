@@ -1,0 +1,46 @@
+// Adjustable phone clamp
+// Symmetric sliding jaws and a centered tripod socket.
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
+
+import sleeve from "clamp_sleeve.kcl"
+import jaw from "clamp_jaw.kcl"
+import pad from "clamp_pad.kcl"
+import lockScrew from "clamp_lock_screw.kcl"
+
+opening = 72mm
+minimumOpening = 58mm
+maximumOpening = 90mm
+assert(
+  opening,
+  isGreaterThanOrEqual = minimumOpening,
+  isLessThanOrEqual = maximumOpening,
+  error = "Opening must be between 58 and 90 mm",
+)
+
+padThickness = 1mm
+jawLocalInnerX = -11.5mm
+leftJawOffset = -(opening / 2): mm - padThickness - jawLocalInnerX
+rightJawOffset = -leftJawOffset
+rightJaw = clone(jaw)
+  |> rotate(axis = Y, angle = 180deg, global = true)
+  |> translate(xyz = [rightJawOffset, 0mm, 0mm], global = true)
+leftJaw = jaw
+  |> translate(xyz = [leftJawOffset, 0mm, 0mm], global = true)
+padCenter = (opening / 2): mm + (padThickness / 2): mm
+rightPad = clone(pad)
+  |> translate(xyz = [padCenter, 6mm, 0mm], global = true)
+leftPad = pad
+  |> translate(xyz = [-padCenter, 6mm, 0mm], global = true)
+rightLock = clone(lockScrew)
+  |> translate(xyz = [24mm, -8mm, 10.75mm], global = true)
+leftLock = lockScrew
+  |> translate(xyz = [-24mm, -8mm, 10.75mm], global = true)
+export clampParts = [
+  sleeve,
+  leftJaw,
+  rightJaw,
+  leftPad,
+  rightPad,
+  leftLock,
+  rightLock
+]

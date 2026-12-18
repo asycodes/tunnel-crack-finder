@@ -1,0 +1,752 @@
+// Mannequin reference (illustrative only)
+// Upper body with head, neck, arms, hands and thighs, built by lofting cross-sections.
+// Proportions are illustrative adult values, not measurements of any user. Not a part:
+// excluded from mass and parts lists; serves no TR. The harness in harness.kcl is shaped
+// to these cross-sections, so change both files together.
+// Frame: X lateral, +Y forward, +Z up, z = 0 at the hip line, torso axis on x = y = 0.
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
+
+// Torso and pelvis
+torsoBodyS0 = sketch(on = offsetPlane(XY, offset = -200mm)) {
+  bottom = line(start = [var -62.5mm, var -107.5mm], end = [var 62.5mm, var -107.5mm])
+  rightArc = arc(start = [var 62.5mm, var -107.5mm], end = [var 62.5mm, var 107.5mm], center = [var 62.5mm, var 0mm])
+  top = line(start = [var 62.5mm, var 107.5mm], end = [var -62.5mm, var 107.5mm])
+  leftArc = arc(start = [var -62.5mm, var 107.5mm], end = [var -62.5mm, var -107.5mm], center = [var -62.5mm, var 0mm])
+  coincident([bottom.end, rightArc.start])
+  coincident([rightArc.end, top.start])
+  coincident([top.end, leftArc.start])
+  coincident([leftArc.end, bottom.start])
+  horizontal(bottom)
+  horizontal(top)
+  horizontalDistance([ORIGIN, rightArc.center]) == 62.5mm
+  verticalDistance([ORIGIN, rightArc.center]) == 0mm
+  horizontalDistance([ORIGIN, leftArc.center]) == -62.5mm
+  verticalDistance([ORIGIN, leftArc.center]) == 0mm
+  radius(rightArc) == 107.5mm
+  radius(leftArc) == 107.5mm
+}
+torsoBodyS1 = sketch(on = offsetPlane(XY, offset = -100mm)) {
+  bottom = line(start = [var -60mm, var -115mm], end = [var 60mm, var -115mm])
+  rightArc = arc(start = [var 60mm, var -115mm], end = [var 60mm, var 115mm], center = [var 60mm, var 0mm])
+  top = line(start = [var 60mm, var 115mm], end = [var -60mm, var 115mm])
+  leftArc = arc(start = [var -60mm, var 115mm], end = [var -60mm, var -115mm], center = [var -60mm, var 0mm])
+  coincident([bottom.end, rightArc.start])
+  coincident([rightArc.end, top.start])
+  coincident([top.end, leftArc.start])
+  coincident([leftArc.end, bottom.start])
+  horizontal(bottom)
+  horizontal(top)
+  horizontalDistance([ORIGIN, rightArc.center]) == 60mm
+  verticalDistance([ORIGIN, rightArc.center]) == 0mm
+  horizontalDistance([ORIGIN, leftArc.center]) == -60mm
+  verticalDistance([ORIGIN, leftArc.center]) == 0mm
+  radius(rightArc) == 115mm
+  radius(leftArc) == 115mm
+}
+torsoBodyS2 = sketch(on = offsetPlane(XY, offset = 0mm)) {
+  bottom = line(start = [var -55mm, var -110mm], end = [var 55mm, var -110mm])
+  rightArc = arc(start = [var 55mm, var -110mm], end = [var 55mm, var 110mm], center = [var 55mm, var 0mm])
+  top = line(start = [var 55mm, var 110mm], end = [var -55mm, var 110mm])
+  leftArc = arc(start = [var -55mm, var 110mm], end = [var -55mm, var -110mm], center = [var -55mm, var 0mm])
+  coincident([bottom.end, rightArc.start])
+  coincident([rightArc.end, top.start])
+  coincident([top.end, leftArc.start])
+  coincident([leftArc.end, bottom.start])
+  horizontal(bottom)
+  horizontal(top)
+  horizontalDistance([ORIGIN, rightArc.center]) == 55mm
+  verticalDistance([ORIGIN, rightArc.center]) == 0mm
+  horizontalDistance([ORIGIN, leftArc.center]) == -55mm
+  verticalDistance([ORIGIN, leftArc.center]) == 0mm
+  radius(rightArc) == 110mm
+  radius(leftArc) == 110mm
+}
+torsoBodyS3 = sketch(on = offsetPlane(XY, offset = 100mm)) {
+  bottom = line(start = [var -50mm, var -100mm], end = [var 50mm, var -100mm])
+  rightArc = arc(start = [var 50mm, var -100mm], end = [var 50mm, var 100mm], center = [var 50mm, var 0mm])
+  top = line(start = [var 50mm, var 100mm], end = [var -50mm, var 100mm])
+  leftArc = arc(start = [var -50mm, var 100mm], end = [var -50mm, var -100mm], center = [var -50mm, var 0mm])
+  coincident([bottom.end, rightArc.start])
+  coincident([rightArc.end, top.start])
+  coincident([top.end, leftArc.start])
+  coincident([leftArc.end, bottom.start])
+  horizontal(bottom)
+  horizontal(top)
+  horizontalDistance([ORIGIN, rightArc.center]) == 50mm
+  verticalDistance([ORIGIN, rightArc.center]) == 0mm
+  horizontalDistance([ORIGIN, leftArc.center]) == -50mm
+  verticalDistance([ORIGIN, leftArc.center]) == 0mm
+  radius(rightArc) == 100mm
+  radius(leftArc) == 100mm
+}
+torsoBodyS4 = sketch(on = offsetPlane(XY, offset = 220mm)) {
+  bottom = line(start = [var -47.5mm, var -107.5mm], end = [var 47.5mm, var -107.5mm])
+  rightArc = arc(start = [var 47.5mm, var -107.5mm], end = [var 47.5mm, var 107.5mm], center = [var 47.5mm, var 0mm])
+  top = line(start = [var 47.5mm, var 107.5mm], end = [var -47.5mm, var 107.5mm])
+  leftArc = arc(start = [var -47.5mm, var 107.5mm], end = [var -47.5mm, var -107.5mm], center = [var -47.5mm, var 0mm])
+  coincident([bottom.end, rightArc.start])
+  coincident([rightArc.end, top.start])
+  coincident([top.end, leftArc.start])
+  coincident([leftArc.end, bottom.start])
+  horizontal(bottom)
+  horizontal(top)
+  horizontalDistance([ORIGIN, rightArc.center]) == 47.5mm
+  verticalDistance([ORIGIN, rightArc.center]) == 0mm
+  horizontalDistance([ORIGIN, leftArc.center]) == -47.5mm
+  verticalDistance([ORIGIN, leftArc.center]) == 0mm
+  radius(rightArc) == 107.5mm
+  radius(leftArc) == 107.5mm
+}
+torsoBodyS5 = sketch(on = offsetPlane(XY, offset = 340mm)) {
+  bottom = line(start = [var -47.5mm, var -120mm], end = [var 47.5mm, var -120mm])
+  rightArc = arc(start = [var 47.5mm, var -120mm], end = [var 47.5mm, var 120mm], center = [var 47.5mm, var 0mm])
+  top = line(start = [var 47.5mm, var 120mm], end = [var -47.5mm, var 120mm])
+  leftArc = arc(start = [var -47.5mm, var 120mm], end = [var -47.5mm, var -120mm], center = [var -47.5mm, var 0mm])
+  coincident([bottom.end, rightArc.start])
+  coincident([rightArc.end, top.start])
+  coincident([top.end, leftArc.start])
+  coincident([leftArc.end, bottom.start])
+  horizontal(bottom)
+  horizontal(top)
+  horizontalDistance([ORIGIN, rightArc.center]) == 47.5mm
+  verticalDistance([ORIGIN, rightArc.center]) == 0mm
+  horizontalDistance([ORIGIN, leftArc.center]) == -47.5mm
+  verticalDistance([ORIGIN, leftArc.center]) == 0mm
+  radius(rightArc) == 120mm
+  radius(leftArc) == 120mm
+}
+torsoBodyS6 = sketch(on = offsetPlane(XY, offset = 440mm)) {
+  bottom = line(start = [var -55mm, var -120mm], end = [var 55mm, var -120mm])
+  rightArc = arc(start = [var 55mm, var -120mm], end = [var 55mm, var 120mm], center = [var 55mm, var 0mm])
+  top = line(start = [var 55mm, var 120mm], end = [var -55mm, var 120mm])
+  leftArc = arc(start = [var -55mm, var 120mm], end = [var -55mm, var -120mm], center = [var -55mm, var 0mm])
+  coincident([bottom.end, rightArc.start])
+  coincident([rightArc.end, top.start])
+  coincident([top.end, leftArc.start])
+  coincident([leftArc.end, bottom.start])
+  horizontal(bottom)
+  horizontal(top)
+  horizontalDistance([ORIGIN, rightArc.center]) == 55mm
+  verticalDistance([ORIGIN, rightArc.center]) == 0mm
+  horizontalDistance([ORIGIN, leftArc.center]) == -55mm
+  verticalDistance([ORIGIN, leftArc.center]) == 0mm
+  radius(rightArc) == 120mm
+  radius(leftArc) == 120mm
+}
+torsoBodyS7 = sketch(on = offsetPlane(XY, offset = 520mm)) {
+  bottom = line(start = [var -82.5mm, var -107.5mm], end = [var 82.5mm, var -107.5mm])
+  rightArc = arc(start = [var 82.5mm, var -107.5mm], end = [var 82.5mm, var 107.5mm], center = [var 82.5mm, var 0mm])
+  top = line(start = [var 82.5mm, var 107.5mm], end = [var -82.5mm, var 107.5mm])
+  leftArc = arc(start = [var -82.5mm, var 107.5mm], end = [var -82.5mm, var -107.5mm], center = [var -82.5mm, var 0mm])
+  coincident([bottom.end, rightArc.start])
+  coincident([rightArc.end, top.start])
+  coincident([top.end, leftArc.start])
+  coincident([leftArc.end, bottom.start])
+  horizontal(bottom)
+  horizontal(top)
+  horizontalDistance([ORIGIN, rightArc.center]) == 82.5mm
+  verticalDistance([ORIGIN, rightArc.center]) == 0mm
+  horizontalDistance([ORIGIN, leftArc.center]) == -82.5mm
+  verticalDistance([ORIGIN, leftArc.center]) == 0mm
+  radius(rightArc) == 107.5mm
+  radius(leftArc) == 107.5mm
+}
+torsoBodyS8 = sketch(on = offsetPlane(XY, offset = 570mm)) {
+  bottom = line(start = [var -95mm, var -85mm], end = [var 95mm, var -85mm])
+  rightArc = arc(start = [var 95mm, var -85mm], end = [var 95mm, var 85mm], center = [var 95mm, var 0mm])
+  top = line(start = [var 95mm, var 85mm], end = [var -95mm, var 85mm])
+  leftArc = arc(start = [var -95mm, var 85mm], end = [var -95mm, var -85mm], center = [var -95mm, var 0mm])
+  coincident([bottom.end, rightArc.start])
+  coincident([rightArc.end, top.start])
+  coincident([top.end, leftArc.start])
+  coincident([leftArc.end, bottom.start])
+  horizontal(bottom)
+  horizontal(top)
+  horizontalDistance([ORIGIN, rightArc.center]) == 95mm
+  verticalDistance([ORIGIN, rightArc.center]) == 0mm
+  horizontalDistance([ORIGIN, leftArc.center]) == -95mm
+  verticalDistance([ORIGIN, leftArc.center]) == 0mm
+  radius(rightArc) == 85mm
+  radius(leftArc) == 85mm
+}
+torsoBodyS9 = sketch(on = offsetPlane(XY, offset = 600mm)) {
+  bottom = line(start = [var -70mm, var -70mm], end = [var 70mm, var -70mm])
+  rightArc = arc(start = [var 70mm, var -70mm], end = [var 70mm, var 70mm], center = [var 70mm, var 0mm])
+  top = line(start = [var 70mm, var 70mm], end = [var -70mm, var 70mm])
+  leftArc = arc(start = [var -70mm, var 70mm], end = [var -70mm, var -70mm], center = [var -70mm, var 0mm])
+  coincident([bottom.end, rightArc.start])
+  coincident([rightArc.end, top.start])
+  coincident([top.end, leftArc.start])
+  coincident([leftArc.end, bottom.start])
+  horizontal(bottom)
+  horizontal(top)
+  horizontalDistance([ORIGIN, rightArc.center]) == 70mm
+  verticalDistance([ORIGIN, rightArc.center]) == 0mm
+  horizontalDistance([ORIGIN, leftArc.center]) == -70mm
+  verticalDistance([ORIGIN, leftArc.center]) == 0mm
+  radius(rightArc) == 70mm
+  radius(leftArc) == 70mm
+}
+torsoBodyS10 = sketch(on = offsetPlane(XY, offset = 625mm)) {
+  bottom = line(start = [var -25mm, var -60mm], end = [var 25mm, var -60mm])
+  rightArc = arc(start = [var 25mm, var -60mm], end = [var 25mm, var 60mm], center = [var 25mm, var 0mm])
+  top = line(start = [var 25mm, var 60mm], end = [var -25mm, var 60mm])
+  leftArc = arc(start = [var -25mm, var 60mm], end = [var -25mm, var -60mm], center = [var -25mm, var 0mm])
+  coincident([bottom.end, rightArc.start])
+  coincident([rightArc.end, top.start])
+  coincident([top.end, leftArc.start])
+  coincident([leftArc.end, bottom.start])
+  horizontal(bottom)
+  horizontal(top)
+  horizontalDistance([ORIGIN, rightArc.center]) == 25mm
+  verticalDistance([ORIGIN, rightArc.center]) == 0mm
+  horizontalDistance([ORIGIN, leftArc.center]) == -25mm
+  verticalDistance([ORIGIN, leftArc.center]) == 0mm
+  radius(rightArc) == 60mm
+  radius(leftArc) == 60mm
+}
+torsoBody = loft([
+    region(segments = [torsoBodyS0.bottom, torsoBodyS0.rightArc], intersectionIndex = -1, direction = CCW),
+    region(segments = [torsoBodyS1.bottom, torsoBodyS1.rightArc], intersectionIndex = -1, direction = CCW),
+    region(segments = [torsoBodyS2.bottom, torsoBodyS2.rightArc], intersectionIndex = -1, direction = CCW),
+    region(segments = [torsoBodyS3.bottom, torsoBodyS3.rightArc], intersectionIndex = -1, direction = CCW),
+    region(segments = [torsoBodyS4.bottom, torsoBodyS4.rightArc], intersectionIndex = -1, direction = CCW),
+    region(segments = [torsoBodyS5.bottom, torsoBodyS5.rightArc], intersectionIndex = -1, direction = CCW),
+    region(segments = [torsoBodyS6.bottom, torsoBodyS6.rightArc], intersectionIndex = -1, direction = CCW),
+    region(segments = [torsoBodyS7.bottom, torsoBodyS7.rightArc], intersectionIndex = -1, direction = CCW),
+    region(segments = [torsoBodyS8.bottom, torsoBodyS8.rightArc], intersectionIndex = -1, direction = CCW),
+    region(segments = [torsoBodyS9.bottom, torsoBodyS9.rightArc], intersectionIndex = -1, direction = CCW),
+    region(segments = [torsoBodyS10.bottom, torsoBodyS10.rightArc], intersectionIndex = -1, direction = CCW)
+  ])
+  |> appearance(color = "#cfc8bd", metalness = 0, roughness = 85)
+// Neck
+neckBaseS0 = sketch(on = offsetPlane(XY, offset = 600mm)) {
+  outline = circle(center = [var 0mm, var 0mm], start = [var 62mm, var 0mm])
+  coincident([outline.center, ORIGIN])
+  horizontal([outline.center, outline.start])
+  radius(outline) == 62mm
+}
+neckBaseS1 = sketch(on = offsetPlane(XY, offset = 640mm)) {
+  outline = circle(center = [var 0mm, var 0mm], start = [var 56mm, var 0mm])
+  coincident([outline.center, ORIGIN])
+  horizontal([outline.center, outline.start])
+  radius(outline) == 56mm
+}
+neckBaseS2 = sketch(on = offsetPlane(XY, offset = 705mm)) {
+  outline = circle(center = [var 0mm, var 0mm], start = [var 54mm, var 0mm])
+  coincident([outline.center, ORIGIN])
+  horizontal([outline.center, outline.start])
+  radius(outline) == 54mm
+}
+neckBase = loft([
+    region(segments = [neckBaseS0.outline]),
+    region(segments = [neckBaseS1.outline]),
+    region(segments = [neckBaseS2.outline])
+  ])
+neck = neckBase
+  |> translate(xyz = [0mm, -5mm, 0mm], global = true)
+  |> appearance(color = "#cfc8bd", metalness = 0, roughness = 85)
+// Head
+headBaseS0 = sketch(on = offsetPlane(XY, offset = 695mm)) {
+  outline = circle(center = [var 0mm, var 0mm], start = [var 45mm, var 0mm])
+  coincident([outline.center, ORIGIN])
+  horizontal([outline.center, outline.start])
+  radius(outline) == 45mm
+}
+headBaseS1 = sketch(on = offsetPlane(XY, offset = 715mm)) {
+  outline = circle(center = [var 0mm, var 0mm], start = [var 72mm, var 0mm])
+  coincident([outline.center, ORIGIN])
+  horizontal([outline.center, outline.start])
+  radius(outline) == 72mm
+}
+headBaseS2 = sketch(on = offsetPlane(XY, offset = 745mm)) {
+  outline = circle(center = [var 0mm, var 0mm], start = [var 88mm, var 0mm])
+  coincident([outline.center, ORIGIN])
+  horizontal([outline.center, outline.start])
+  radius(outline) == 88mm
+}
+headBaseS3 = sketch(on = offsetPlane(XY, offset = 790mm)) {
+  outline = circle(center = [var 0mm, var 0mm], start = [var 96mm, var 0mm])
+  coincident([outline.center, ORIGIN])
+  horizontal([outline.center, outline.start])
+  radius(outline) == 96mm
+}
+headBaseS4 = sketch(on = offsetPlane(XY, offset = 835mm)) {
+  outline = circle(center = [var 0mm, var 0mm], start = [var 92mm, var 0mm])
+  coincident([outline.center, ORIGIN])
+  horizontal([outline.center, outline.start])
+  radius(outline) == 92mm
+}
+headBaseS5 = sketch(on = offsetPlane(XY, offset = 875mm)) {
+  outline = circle(center = [var 0mm, var 0mm], start = [var 78mm, var 0mm])
+  coincident([outline.center, ORIGIN])
+  horizontal([outline.center, outline.start])
+  radius(outline) == 78mm
+}
+headBaseS6 = sketch(on = offsetPlane(XY, offset = 900mm)) {
+  outline = circle(center = [var 0mm, var 0mm], start = [var 55mm, var 0mm])
+  coincident([outline.center, ORIGIN])
+  horizontal([outline.center, outline.start])
+  radius(outline) == 55mm
+}
+headBaseS7 = sketch(on = offsetPlane(XY, offset = 912mm)) {
+  outline = circle(center = [var 0mm, var 0mm], start = [var 25mm, var 0mm])
+  coincident([outline.center, ORIGIN])
+  horizontal([outline.center, outline.start])
+  radius(outline) == 25mm
+}
+headBase = loft([
+    region(segments = [headBaseS0.outline]),
+    region(segments = [headBaseS1.outline]),
+    region(segments = [headBaseS2.outline]),
+    region(segments = [headBaseS3.outline]),
+    region(segments = [headBaseS4.outline]),
+    region(segments = [headBaseS5.outline]),
+    region(segments = [headBaseS6.outline]),
+    region(segments = [headBaseS7.outline])
+  ])
+head = headBase
+  |> translate(xyz = [0mm, 8mm, 0mm], global = true)
+  |> appearance(color = "#cfc8bd", metalness = 0, roughness = 85)
+// Left arm
+leftArmBaseS0 = sketch(on = offsetPlane(XY, offset = 585mm)) {
+  outline = circle(center = [var 0mm, var 0mm], start = [var 18mm, var 0mm])
+  coincident([outline.center, ORIGIN])
+  horizontal([outline.center, outline.start])
+  radius(outline) == 18mm
+}
+leftArmBaseS1 = sketch(on = offsetPlane(XY, offset = 570mm)) {
+  outline = circle(center = [var 0mm, var 0mm], start = [var 42mm, var 0mm])
+  coincident([outline.center, ORIGIN])
+  horizontal([outline.center, outline.start])
+  radius(outline) == 42mm
+}
+leftArmBaseS2 = sketch(on = offsetPlane(XY, offset = 540mm)) {
+  outline = circle(center = [var 0mm, var 0mm], start = [var 52mm, var 0mm])
+  coincident([outline.center, ORIGIN])
+  horizontal([outline.center, outline.start])
+  radius(outline) == 52mm
+}
+leftArmBaseS3 = sketch(on = offsetPlane(XY, offset = 470mm)) {
+  outline = circle(center = [var 0mm, var 0mm], start = [var 50mm, var 0mm])
+  coincident([outline.center, ORIGIN])
+  horizontal([outline.center, outline.start])
+  radius(outline) == 50mm
+}
+leftArmBaseS4 = sketch(on = offsetPlane(XY, offset = 380mm)) {
+  outline = circle(center = [var 0mm, var 0mm], start = [var 44mm, var 0mm])
+  coincident([outline.center, ORIGIN])
+  horizontal([outline.center, outline.start])
+  radius(outline) == 44mm
+}
+leftArmBaseS5 = sketch(on = offsetPlane(XY, offset = 290mm)) {
+  outline = circle(center = [var 0mm, var 0mm], start = [var 40mm, var 0mm])
+  coincident([outline.center, ORIGIN])
+  horizontal([outline.center, outline.start])
+  radius(outline) == 40mm
+}
+leftArmBaseS6 = sketch(on = offsetPlane(XY, offset = 210mm)) {
+  outline = circle(center = [var 0mm, var 0mm], start = [var 38mm, var 0mm])
+  coincident([outline.center, ORIGIN])
+  horizontal([outline.center, outline.start])
+  radius(outline) == 38mm
+}
+leftArmBaseS7 = sketch(on = offsetPlane(XY, offset = 150mm)) {
+  outline = circle(center = [var 0mm, var 0mm], start = [var 43mm, var 0mm])
+  coincident([outline.center, ORIGIN])
+  horizontal([outline.center, outline.start])
+  radius(outline) == 43mm
+}
+leftArmBaseS8 = sketch(on = offsetPlane(XY, offset = 60mm)) {
+  outline = circle(center = [var 0mm, var 0mm], start = [var 36mm, var 0mm])
+  coincident([outline.center, ORIGIN])
+  horizontal([outline.center, outline.start])
+  radius(outline) == 36mm
+}
+leftArmBaseS9 = sketch(on = offsetPlane(XY, offset = -40mm)) {
+  outline = circle(center = [var 0mm, var 0mm], start = [var 28mm, var 0mm])
+  coincident([outline.center, ORIGIN])
+  horizontal([outline.center, outline.start])
+  radius(outline) == 28mm
+}
+leftArmBase = loft([
+    region(segments = [leftArmBaseS0.outline]),
+    region(segments = [leftArmBaseS1.outline]),
+    region(segments = [leftArmBaseS2.outline]),
+    region(segments = [leftArmBaseS3.outline]),
+    region(segments = [leftArmBaseS4.outline]),
+    region(segments = [leftArmBaseS5.outline]),
+    region(segments = [leftArmBaseS6.outline]),
+    region(segments = [leftArmBaseS7.outline]),
+    region(segments = [leftArmBaseS8.outline]),
+    region(segments = [leftArmBaseS9.outline])
+  ])
+leftArm = leftArmBase
+  |> translate(xyz = [-215mm, 0mm, 0mm], global = true)
+  |> appearance(color = "#cfc8bd", metalness = 0, roughness = 85)
+// Left hand (palm toward the body)
+leftHandBaseS0 = sketch(on = offsetPlane(XY, offset = -30mm)) {
+  bottom = line(start = [var -9mm, var -20mm], end = [var 9mm, var -20mm])
+  rightArc = arc(start = [var 9mm, var -20mm], end = [var 9mm, var 20mm], center = [var 9mm, var 0mm])
+  top = line(start = [var 9mm, var 20mm], end = [var -9mm, var 20mm])
+  leftArc = arc(start = [var -9mm, var 20mm], end = [var -9mm, var -20mm], center = [var -9mm, var 0mm])
+  coincident([bottom.end, rightArc.start])
+  coincident([rightArc.end, top.start])
+  coincident([top.end, leftArc.start])
+  coincident([leftArc.end, bottom.start])
+  horizontal(bottom)
+  horizontal(top)
+  horizontalDistance([ORIGIN, rightArc.center]) == 9mm
+  verticalDistance([ORIGIN, rightArc.center]) == 0mm
+  horizontalDistance([ORIGIN, leftArc.center]) == -9mm
+  verticalDistance([ORIGIN, leftArc.center]) == 0mm
+  radius(rightArc) == 20mm
+  radius(leftArc) == 20mm
+}
+leftHandBaseS1 = sketch(on = offsetPlane(XY, offset = -100mm)) {
+  bottom = line(start = [var -30mm, var -16mm], end = [var 30mm, var -16mm])
+  rightArc = arc(start = [var 30mm, var -16mm], end = [var 30mm, var 16mm], center = [var 30mm, var 0mm])
+  top = line(start = [var 30mm, var 16mm], end = [var -30mm, var 16mm])
+  leftArc = arc(start = [var -30mm, var 16mm], end = [var -30mm, var -16mm], center = [var -30mm, var 0mm])
+  coincident([bottom.end, rightArc.start])
+  coincident([rightArc.end, top.start])
+  coincident([top.end, leftArc.start])
+  coincident([leftArc.end, bottom.start])
+  horizontal(bottom)
+  horizontal(top)
+  horizontalDistance([ORIGIN, rightArc.center]) == 30mm
+  verticalDistance([ORIGIN, rightArc.center]) == 0mm
+  horizontalDistance([ORIGIN, leftArc.center]) == -30mm
+  verticalDistance([ORIGIN, leftArc.center]) == 0mm
+  radius(rightArc) == 16mm
+  radius(leftArc) == 16mm
+}
+leftHandBaseS2 = sketch(on = offsetPlane(XY, offset = -170mm)) {
+  bottom = line(start = [var -30.5mm, var -12.5mm], end = [var 30.5mm, var -12.5mm])
+  rightArc = arc(start = [var 30.5mm, var -12.5mm], end = [var 30.5mm, var 12.5mm], center = [var 30.5mm, var 0mm])
+  top = line(start = [var 30.5mm, var 12.5mm], end = [var -30.5mm, var 12.5mm])
+  leftArc = arc(start = [var -30.5mm, var 12.5mm], end = [var -30.5mm, var -12.5mm], center = [var -30.5mm, var 0mm])
+  coincident([bottom.end, rightArc.start])
+  coincident([rightArc.end, top.start])
+  coincident([top.end, leftArc.start])
+  coincident([leftArc.end, bottom.start])
+  horizontal(bottom)
+  horizontal(top)
+  horizontalDistance([ORIGIN, rightArc.center]) == 30.5mm
+  verticalDistance([ORIGIN, rightArc.center]) == 0mm
+  horizontalDistance([ORIGIN, leftArc.center]) == -30.5mm
+  verticalDistance([ORIGIN, leftArc.center]) == 0mm
+  radius(rightArc) == 12.5mm
+  radius(leftArc) == 12.5mm
+}
+leftHandBaseS3 = sketch(on = offsetPlane(XY, offset = -230mm)) {
+  bottom = line(start = [var -21mm, var -9mm], end = [var 21mm, var -9mm])
+  rightArc = arc(start = [var 21mm, var -9mm], end = [var 21mm, var 9mm], center = [var 21mm, var 0mm])
+  top = line(start = [var 21mm, var 9mm], end = [var -21mm, var 9mm])
+  leftArc = arc(start = [var -21mm, var 9mm], end = [var -21mm, var -9mm], center = [var -21mm, var 0mm])
+  coincident([bottom.end, rightArc.start])
+  coincident([rightArc.end, top.start])
+  coincident([top.end, leftArc.start])
+  coincident([leftArc.end, bottom.start])
+  horizontal(bottom)
+  horizontal(top)
+  horizontalDistance([ORIGIN, rightArc.center]) == 21mm
+  verticalDistance([ORIGIN, rightArc.center]) == 0mm
+  horizontalDistance([ORIGIN, leftArc.center]) == -21mm
+  verticalDistance([ORIGIN, leftArc.center]) == 0mm
+  radius(rightArc) == 9mm
+  radius(leftArc) == 9mm
+}
+leftHandBase = loft([
+    region(segments = [leftHandBaseS0.bottom, leftHandBaseS0.rightArc], intersectionIndex = -1, direction = CCW),
+    region(segments = [leftHandBaseS1.bottom, leftHandBaseS1.rightArc], intersectionIndex = -1, direction = CCW),
+    region(segments = [leftHandBaseS2.bottom, leftHandBaseS2.rightArc], intersectionIndex = -1, direction = CCW),
+    region(segments = [leftHandBaseS3.bottom, leftHandBaseS3.rightArc], intersectionIndex = -1, direction = CCW)
+  ])
+leftHand = leftHandBase
+  |> rotate(axis = Z, angle = 90deg, global = true)
+  |> translate(xyz = [-215mm, 0mm, 0mm], global = true)
+  |> appearance(color = "#cfc8bd", metalness = 0, roughness = 85)
+// Left thigh
+leftThighBaseS0 = sketch(on = offsetPlane(XY, offset = -170mm)) {
+  outline = circle(center = [var 0mm, var 0mm], start = [var 100mm, var 0mm])
+  coincident([outline.center, ORIGIN])
+  horizontal([outline.center, outline.start])
+  radius(outline) == 100mm
+}
+leftThighBaseS1 = sketch(on = offsetPlane(XY, offset = -300mm)) {
+  outline = circle(center = [var 0mm, var 0mm], start = [var 88mm, var 0mm])
+  coincident([outline.center, ORIGIN])
+  horizontal([outline.center, outline.start])
+  radius(outline) == 88mm
+}
+leftThighBaseS2 = sketch(on = offsetPlane(XY, offset = -420mm)) {
+  outline = circle(center = [var 0mm, var 0mm], start = [var 78mm, var 0mm])
+  coincident([outline.center, ORIGIN])
+  horizontal([outline.center, outline.start])
+  radius(outline) == 78mm
+}
+leftThighBase = loft([
+    region(segments = [leftThighBaseS0.outline]),
+    region(segments = [leftThighBaseS1.outline]),
+    region(segments = [leftThighBaseS2.outline])
+  ])
+leftThigh = leftThighBase
+  |> translate(xyz = [-88mm, 0mm, 0mm], global = true)
+  |> appearance(color = "#cfc8bd", metalness = 0, roughness = 85)
+// Right arm
+rightArmBaseS0 = sketch(on = offsetPlane(XY, offset = 585mm)) {
+  outline = circle(center = [var 0mm, var 0mm], start = [var 18mm, var 0mm])
+  coincident([outline.center, ORIGIN])
+  horizontal([outline.center, outline.start])
+  radius(outline) == 18mm
+}
+rightArmBaseS1 = sketch(on = offsetPlane(XY, offset = 570mm)) {
+  outline = circle(center = [var 0mm, var 0mm], start = [var 42mm, var 0mm])
+  coincident([outline.center, ORIGIN])
+  horizontal([outline.center, outline.start])
+  radius(outline) == 42mm
+}
+rightArmBaseS2 = sketch(on = offsetPlane(XY, offset = 540mm)) {
+  outline = circle(center = [var 0mm, var 0mm], start = [var 52mm, var 0mm])
+  coincident([outline.center, ORIGIN])
+  horizontal([outline.center, outline.start])
+  radius(outline) == 52mm
+}
+rightArmBaseS3 = sketch(on = offsetPlane(XY, offset = 470mm)) {
+  outline = circle(center = [var 0mm, var 0mm], start = [var 50mm, var 0mm])
+  coincident([outline.center, ORIGIN])
+  horizontal([outline.center, outline.start])
+  radius(outline) == 50mm
+}
+rightArmBaseS4 = sketch(on = offsetPlane(XY, offset = 380mm)) {
+  outline = circle(center = [var 0mm, var 0mm], start = [var 44mm, var 0mm])
+  coincident([outline.center, ORIGIN])
+  horizontal([outline.center, outline.start])
+  radius(outline) == 44mm
+}
+rightArmBaseS5 = sketch(on = offsetPlane(XY, offset = 290mm)) {
+  outline = circle(center = [var 0mm, var 0mm], start = [var 40mm, var 0mm])
+  coincident([outline.center, ORIGIN])
+  horizontal([outline.center, outline.start])
+  radius(outline) == 40mm
+}
+rightArmBaseS6 = sketch(on = offsetPlane(XY, offset = 210mm)) {
+  outline = circle(center = [var 0mm, var 0mm], start = [var 38mm, var 0mm])
+  coincident([outline.center, ORIGIN])
+  horizontal([outline.center, outline.start])
+  radius(outline) == 38mm
+}
+rightArmBaseS7 = sketch(on = offsetPlane(XY, offset = 150mm)) {
+  outline = circle(center = [var 0mm, var 0mm], start = [var 43mm, var 0mm])
+  coincident([outline.center, ORIGIN])
+  horizontal([outline.center, outline.start])
+  radius(outline) == 43mm
+}
+rightArmBaseS8 = sketch(on = offsetPlane(XY, offset = 60mm)) {
+  outline = circle(center = [var 0mm, var 0mm], start = [var 36mm, var 0mm])
+  coincident([outline.center, ORIGIN])
+  horizontal([outline.center, outline.start])
+  radius(outline) == 36mm
+}
+rightArmBaseS9 = sketch(on = offsetPlane(XY, offset = -40mm)) {
+  outline = circle(center = [var 0mm, var 0mm], start = [var 28mm, var 0mm])
+  coincident([outline.center, ORIGIN])
+  horizontal([outline.center, outline.start])
+  radius(outline) == 28mm
+}
+rightArmBase = loft([
+    region(segments = [rightArmBaseS0.outline]),
+    region(segments = [rightArmBaseS1.outline]),
+    region(segments = [rightArmBaseS2.outline]),
+    region(segments = [rightArmBaseS3.outline]),
+    region(segments = [rightArmBaseS4.outline]),
+    region(segments = [rightArmBaseS5.outline]),
+    region(segments = [rightArmBaseS6.outline]),
+    region(segments = [rightArmBaseS7.outline]),
+    region(segments = [rightArmBaseS8.outline]),
+    region(segments = [rightArmBaseS9.outline])
+  ])
+rightArm = rightArmBase
+  |> translate(xyz = [215mm, 0mm, 0mm], global = true)
+  |> appearance(color = "#cfc8bd", metalness = 0, roughness = 85)
+// Right hand (palm toward the body)
+rightHandBaseS0 = sketch(on = offsetPlane(XY, offset = -30mm)) {
+  bottom = line(start = [var -9mm, var -20mm], end = [var 9mm, var -20mm])
+  rightArc = arc(start = [var 9mm, var -20mm], end = [var 9mm, var 20mm], center = [var 9mm, var 0mm])
+  top = line(start = [var 9mm, var 20mm], end = [var -9mm, var 20mm])
+  leftArc = arc(start = [var -9mm, var 20mm], end = [var -9mm, var -20mm], center = [var -9mm, var 0mm])
+  coincident([bottom.end, rightArc.start])
+  coincident([rightArc.end, top.start])
+  coincident([top.end, leftArc.start])
+  coincident([leftArc.end, bottom.start])
+  horizontal(bottom)
+  horizontal(top)
+  horizontalDistance([ORIGIN, rightArc.center]) == 9mm
+  verticalDistance([ORIGIN, rightArc.center]) == 0mm
+  horizontalDistance([ORIGIN, leftArc.center]) == -9mm
+  verticalDistance([ORIGIN, leftArc.center]) == 0mm
+  radius(rightArc) == 20mm
+  radius(leftArc) == 20mm
+}
+rightHandBaseS1 = sketch(on = offsetPlane(XY, offset = -100mm)) {
+  bottom = line(start = [var -30mm, var -16mm], end = [var 30mm, var -16mm])
+  rightArc = arc(start = [var 30mm, var -16mm], end = [var 30mm, var 16mm], center = [var 30mm, var 0mm])
+  top = line(start = [var 30mm, var 16mm], end = [var -30mm, var 16mm])
+  leftArc = arc(start = [var -30mm, var 16mm], end = [var -30mm, var -16mm], center = [var -30mm, var 0mm])
+  coincident([bottom.end, rightArc.start])
+  coincident([rightArc.end, top.start])
+  coincident([top.end, leftArc.start])
+  coincident([leftArc.end, bottom.start])
+  horizontal(bottom)
+  horizontal(top)
+  horizontalDistance([ORIGIN, rightArc.center]) == 30mm
+  verticalDistance([ORIGIN, rightArc.center]) == 0mm
+  horizontalDistance([ORIGIN, leftArc.center]) == -30mm
+  verticalDistance([ORIGIN, leftArc.center]) == 0mm
+  radius(rightArc) == 16mm
+  radius(leftArc) == 16mm
+}
+rightHandBaseS2 = sketch(on = offsetPlane(XY, offset = -170mm)) {
+  bottom = line(start = [var -30.5mm, var -12.5mm], end = [var 30.5mm, var -12.5mm])
+  rightArc = arc(start = [var 30.5mm, var -12.5mm], end = [var 30.5mm, var 12.5mm], center = [var 30.5mm, var 0mm])
+  top = line(start = [var 30.5mm, var 12.5mm], end = [var -30.5mm, var 12.5mm])
+  leftArc = arc(start = [var -30.5mm, var 12.5mm], end = [var -30.5mm, var -12.5mm], center = [var -30.5mm, var 0mm])
+  coincident([bottom.end, rightArc.start])
+  coincident([rightArc.end, top.start])
+  coincident([top.end, leftArc.start])
+  coincident([leftArc.end, bottom.start])
+  horizontal(bottom)
+  horizontal(top)
+  horizontalDistance([ORIGIN, rightArc.center]) == 30.5mm
+  verticalDistance([ORIGIN, rightArc.center]) == 0mm
+  horizontalDistance([ORIGIN, leftArc.center]) == -30.5mm
+  verticalDistance([ORIGIN, leftArc.center]) == 0mm
+  radius(rightArc) == 12.5mm
+  radius(leftArc) == 12.5mm
+}
+rightHandBaseS3 = sketch(on = offsetPlane(XY, offset = -230mm)) {
+  bottom = line(start = [var -21mm, var -9mm], end = [var 21mm, var -9mm])
+  rightArc = arc(start = [var 21mm, var -9mm], end = [var 21mm, var 9mm], center = [var 21mm, var 0mm])
+  top = line(start = [var 21mm, var 9mm], end = [var -21mm, var 9mm])
+  leftArc = arc(start = [var -21mm, var 9mm], end = [var -21mm, var -9mm], center = [var -21mm, var 0mm])
+  coincident([bottom.end, rightArc.start])
+  coincident([rightArc.end, top.start])
+  coincident([top.end, leftArc.start])
+  coincident([leftArc.end, bottom.start])
+  horizontal(bottom)
+  horizontal(top)
+  horizontalDistance([ORIGIN, rightArc.center]) == 21mm
+  verticalDistance([ORIGIN, rightArc.center]) == 0mm
+  horizontalDistance([ORIGIN, leftArc.center]) == -21mm
+  verticalDistance([ORIGIN, leftArc.center]) == 0mm
+  radius(rightArc) == 9mm
+  radius(leftArc) == 9mm
+}
+rightHandBase = loft([
+    region(segments = [rightHandBaseS0.bottom, rightHandBaseS0.rightArc], intersectionIndex = -1, direction = CCW),
+    region(segments = [rightHandBaseS1.bottom, rightHandBaseS1.rightArc], intersectionIndex = -1, direction = CCW),
+    region(segments = [rightHandBaseS2.bottom, rightHandBaseS2.rightArc], intersectionIndex = -1, direction = CCW),
+    region(segments = [rightHandBaseS3.bottom, rightHandBaseS3.rightArc], intersectionIndex = -1, direction = CCW)
+  ])
+rightHand = rightHandBase
+  |> rotate(axis = Z, angle = 90deg, global = true)
+  |> translate(xyz = [215mm, 0mm, 0mm], global = true)
+  |> appearance(color = "#cfc8bd", metalness = 0, roughness = 85)
+// Right thigh
+rightThighBaseS0 = sketch(on = offsetPlane(XY, offset = -170mm)) {
+  outline = circle(center = [var 0mm, var 0mm], start = [var 100mm, var 0mm])
+  coincident([outline.center, ORIGIN])
+  horizontal([outline.center, outline.start])
+  radius(outline) == 100mm
+}
+rightThighBaseS1 = sketch(on = offsetPlane(XY, offset = -300mm)) {
+  outline = circle(center = [var 0mm, var 0mm], start = [var 88mm, var 0mm])
+  coincident([outline.center, ORIGIN])
+  horizontal([outline.center, outline.start])
+  radius(outline) == 88mm
+}
+rightThighBaseS2 = sketch(on = offsetPlane(XY, offset = -420mm)) {
+  outline = circle(center = [var 0mm, var 0mm], start = [var 78mm, var 0mm])
+  coincident([outline.center, ORIGIN])
+  horizontal([outline.center, outline.start])
+  radius(outline) == 78mm
+}
+rightThighBase = loft([
+    region(segments = [rightThighBaseS0.outline]),
+    region(segments = [rightThighBaseS1.outline]),
+    region(segments = [rightThighBaseS2.outline])
+  ])
+rightThigh = rightThighBase
+  |> translate(xyz = [88mm, 0mm, 0mm], global = true)
+  |> appearance(color = "#cfc8bd", metalness = 0, roughness = 85)
+
+export bodyParts = [
+  torsoBody,
+  neck,
+  head,
+  leftArm,
+  rightArm,
+  leftHand,
+  rightHand,
+  leftThigh,
+  rightThigh
+]
+hide([
+  torsoBodyS0,
+  torsoBodyS1,
+  torsoBodyS2,
+  torsoBodyS3,
+  torsoBodyS4,
+  torsoBodyS5,
+  torsoBodyS6,
+  torsoBodyS7,
+  torsoBodyS8,
+  torsoBodyS9,
+  torsoBodyS10,
+  neckBaseS0,
+  neckBaseS1,
+  neckBaseS2,
+  headBaseS0,
+  headBaseS1,
+  headBaseS2,
+  headBaseS3,
+  headBaseS4,
+  headBaseS5,
+  headBaseS6,
+  headBaseS7,
+  leftArmBaseS0,
+  leftArmBaseS1,
+  leftArmBaseS2,
+  leftArmBaseS3,
+  leftArmBaseS4,
+  leftArmBaseS5,
+  leftArmBaseS6,
+  leftArmBaseS7,
+  leftArmBaseS8,
+  leftArmBaseS9,
+  leftHandBaseS0,
+  leftHandBaseS1,
+  leftHandBaseS2,
+  leftHandBaseS3,
+  leftThighBaseS0,
+  leftThighBaseS1,
+  leftThighBaseS2,
+  rightArmBaseS0,
+  rightArmBaseS1,
+  rightArmBaseS2,
+  rightArmBaseS3,
+  rightArmBaseS4,
+  rightArmBaseS5,
+  rightArmBaseS6,
+  rightArmBaseS7,
+  rightArmBaseS8,
+  rightArmBaseS9,
+  rightHandBaseS0,
+  rightHandBaseS1,
+  rightHandBaseS2,
+  rightHandBaseS3,
+  rightThighBaseS0,
+  rightThighBaseS1,
+  rightThighBaseS2
+])

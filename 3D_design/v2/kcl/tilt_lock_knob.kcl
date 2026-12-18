@@ -1,0 +1,46 @@
+// Tilt pivot lock knob
+// Grooved knob and integral pivot screw.
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
+
+knobDiameter = 18mm
+knobLength = 6mm
+pivotDiameter = 5mm
+pivotLength = 33mm
+grooveDiameter = 1.2mm
+grooveCount = 30
+
+headSketch = sketch(on = XY) {
+  outline = circle(center = [var 0mm, var 0mm], start = [var 9mm, var 0mm])
+  coincident([outline.center, ORIGIN])
+  horizontal([outline.center, outline.start])
+  diameter(outline) == knobDiameter
+}
+head = extrude(region(segments = [headSketch.outline]), length = knobLength)
+groovePlane = offsetPlane(XY, offset = -0.1mm)
+grooveSketch = sketch(on = groovePlane) {
+  groove = circle(center = [var 9mm, var 0mm], start = [var 9.6mm, var 0mm])
+  horizontalDistance([ORIGIN, groove.center]) == (knobDiameter / 2): mm
+  horizontal([ORIGIN, groove.center])
+  horizontal([groove.center, groove.start])
+  diameter(groove) == grooveDiameter
+}
+grooveSeed = extrude(region(segments = [grooveSketch.groove]), length = knobLength + 0.2mm)
+grooves = patternCircular3d(
+  grooveSeed,
+  instances = grooveCount,
+  axis = Z,
+  center = [0mm, 0mm, 0mm],
+)
+knurledHead = subtract(head, tools = grooves)
+
+shaftPlane = offsetPlane(XY, offset = -pivotLength)
+shaftSketch = sketch(on = shaftPlane) {
+  profile = circle(center = [var 0mm, var 0mm], start = [var 2.5mm, var 0mm])
+  coincident([profile.center, ORIGIN])
+  horizontal([profile.center, profile.start])
+  diameter(profile) == pivotDiameter
+}
+shaft = extrude(region(segments = [shaftSketch.profile]), length = pivotLength + 0.1mm)
+export knob = union([knurledHead, shaft])
+  |> appearance(color = "#343d46", metalness = 50, roughness = 55)
+hide([headSketch, grooveSketch, shaftSketch])

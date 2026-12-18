@@ -1,0 +1,262 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Runs — Tunnel Crack Monitor</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0037B0',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1D4ED8',
+        'on-primary-container': '#FFFFFF',
+        'primary-tint': '#EFF4FF',
+        'on-primary-tint': '#002682',
+        'secondary': '#4D5B94',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#DCE1FF',
+        'on-secondary-container': '#1D2C63',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#690005',
+        'warning': '#9B4500',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDBCA',
+        'on-warning-container': '#532200',
+        'success': '#006D30',
+        'on-success': '#FFFFFF',
+        'success-container': '#C5FFCA',
+        'on-success-container': '#003916',
+        'surface': '#F8F9FC',
+        'surface-dim': '#E2E8F0',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F5F9',
+        'surface-container': '#E8EEF5',
+        'surface-container-high': '#DCE4EF',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'outline': '#64748B',
+        'outline-variant': '#CBD5E1',
+        'inverse-surface': '#1E293B',
+        'inverse-on-surface': '#F8FAFC',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body data-demo-page="runs" class="bg-surface text-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top Navigation Bar (App Shell) -->
+  <header class="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-20">
+    <div class="max-w-[1440px] mx-auto px-gutter-xl flex items-center justify-between gap-gutter-xl">
+      <div class="flex items-center gap-gutter-xl">
+        <!-- Product Name -->
+        <div class="flex items-center gap-gutter-sm py-gutter-md">
+          <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true" data-original-icon="tunnel">circle</span>
+          <span class="font-headline text-title-lg text-on-surface whitespace-nowrap" data-design-text-token="title-lg">Tunnel Crack Monitor</span>
+        </div>
+
+        <!-- Primary Navigation Tabs -->
+        <nav aria-label="Primary navigation">
+          <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+            <div role="tablist" aria-label="Workspace views" class="flex items-center gap-gutter-xs">
+              <button role="tab" id="tab-runs" aria-selected="true" aria-controls="panel-runs" tabindex="0" type="button" class="px-gutter-lg py-gutter-lg border-b-2 border-primary text-primary font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Runs</span>
+              </button>
+              <button role="tab" id="tab-map" aria-selected="false" aria-controls="panel-map" tabindex="-1" type="button" class="px-gutter-lg py-gutter-lg border-b-2 border-transparent text-on-surface-variant hover:text-on-surface hover:border-outline-variant font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Map</span>
+              </button>
+              <button role="tab" id="tab-queue" aria-selected="false" aria-controls="panel-queue" tabindex="-1" type="button" class="px-gutter-lg py-gutter-lg border-b-2 border-transparent text-on-surface-variant hover:text-on-surface hover:border-outline-variant font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Queue</span>
+              </button>
+              <button role="tab" id="tab-health" aria-selected="false" aria-controls="panel-health" tabindex="-1" type="button" class="px-gutter-lg py-gutter-lg border-b-2 border-transparent text-on-surface-variant hover:text-on-surface hover:border-outline-variant font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Health</span>
+              </button>
+            </div>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Sample Data Indicator -->
+      <div class="flex items-center gap-gutter-md">
+        <!-- COMPONENT: badge-status -->
+        <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-surface-container-low text-on-surface-variant border border-outline-variant">
+          <span class="font-mono text-mono-sm uppercase tracking-wider" data-design-text-token="mono-sm">SAMPLE DATA</span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main id="panel-runs" role="tabpanel" aria-labelledby="tab-runs" class="flex-1 w-full max-w-[1440px] mx-auto px-gutter-xl py-gutter-xl flex flex-col gap-gutter-lg">
+
+    <!-- Page Header -->
+    <div class="flex flex-wrap items-end justify-between gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Inspection Runs</h1>
+        <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty max-w-prose">Runs recorded with the chest-harness phone along the 1 km tunnel; two passes (one per wall) are recommended, not required. Select any run row to inspect its coverage and crack records on the Map.</p>
+      </div>
+
+      <!-- Compact Run Count Summary -->
+      <div class="flex items-center gap-gutter-lg text-on-surface-variant">
+        <span id="runs-count" class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm"></span>
+        <span class="text-outline-variant" aria-hidden="true">|</span>
+        <span id="runs-unreviewed" class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm"></span>
+      </div>
+    </div>
+
+    <!-- Runs Data Table -->
+    <!-- COMPONENT: table-interactive -->
+    <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="w-full overflow-x-auto bg-surface-container-lowest border border-outline-variant rounded-md">
+      <table class="w-full border-collapse text-left">
+        <thead class="bg-surface-container-low border-b border-outline-variant">
+          <tr>
+            <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md text-on-surface-variant whitespace-nowrap">
+              <span data-design-text-token="label-md">Run ID</span>
+            </th>
+            <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md text-on-surface-variant whitespace-nowrap">
+              <span data-design-text-token="label-md">Date</span>
+            </th>
+            <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md text-on-surface-variant text-right whitespace-nowrap">
+              <span data-design-text-token="label-md">Length (m)</span>
+            </th>
+            <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md text-on-surface-variant text-right whitespace-nowrap">
+              <span data-design-text-token="label-md">Coverage (%)</span>
+            </th>
+            <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md text-on-surface-variant text-right whitespace-nowrap">
+              <span data-design-text-token="label-md">Cracks</span>
+            </th>
+            <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md text-on-surface-variant text-right whitespace-nowrap">
+              <span data-design-text-token="label-md">Unreviewed</span>
+            </th>
+            <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md text-on-surface-variant whitespace-nowrap">
+              <span data-design-text-token="label-md">Sync status</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody id="runs-tbody" class="divide-y divide-outline-variant">
+            </tbody>
+      </table>
+      <template id="run-row-template"><tr tabindex="0" role="button" class="run-row hover:bg-primary-tint focus-visible:bg-primary-tint focus-visible:outline-none cursor-pointer transition-colors duration-state-change ease-state-change">
+            <td class="px-gutter-lg py-gutter-md font-mono text-mono-md tabular-nums text-primary whitespace-nowrap">
+              <span data-design-text-token="mono-md"></span>
+            </td>
+            <td class="px-gutter-lg py-gutter-md font-mono text-mono-md tabular-nums text-on-surface whitespace-nowrap">
+              <span data-design-text-token="mono-md"></span>
+            </td>
+            <td class="px-gutter-lg py-gutter-md font-mono text-mono-md tabular-nums text-on-surface text-right whitespace-nowrap">
+              <span data-design-text-token="mono-md"></span>
+            </td>
+            <td class="px-gutter-lg py-gutter-md font-mono text-mono-md tabular-nums text-on-surface text-right whitespace-nowrap">
+              <span data-design-text-token="mono-md"></span>
+            </td>
+            <td class="px-gutter-lg py-gutter-md font-mono text-mono-md tabular-nums text-on-surface text-right whitespace-nowrap">
+              <span data-design-text-token="mono-md"></span>
+            </td>
+            <td class="px-gutter-lg py-gutter-md font-mono text-mono-md tabular-nums text-on-surface text-right whitespace-nowrap">
+              <span data-design-text-token="mono-md"></span>
+            </td>
+            <td class="px-gutter-lg py-gutter-md whitespace-nowrap">
+              <div class="flex items-center justify-between gap-gutter-md">
+                <!-- COMPONENT: badge-success -->
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-success-container text-on-success-container border border-outline-variant">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm"></span>
+                </span>
+                <span class="material-symbols-outlined text-[18px] text-outline" aria-hidden="true">chevron_right</span>
+              </div>
+            </td>
+          </tr></template>
+    </div>
+
+    <!-- Uncertainty & Data Footnote -->
+    <div class="flex flex-wrap items-center justify-between gap-gutter-md text-on-surface-variant">
+      <p class="font-body text-body-sm" data-design-text-token="body-sm">
+        <span class="font-mono text-mono-sm text-on-surface">--</span> indicates coverage not computed yet while a run is uploading. For a partial upload, coverage covers the uploaded passes only.
+      </p>
+      <div id="selection-status" role="status" aria-live="polite" class="font-mono text-mono-sm text-primary hidden"></div>
+    </div>
+
+  </main>
+
+
+<script src="demo_data.js"></script>
+<script src="demo.js"></script>
+</body></html>

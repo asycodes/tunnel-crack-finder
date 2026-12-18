@@ -1,0 +1,377 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Map — Tunnel Crack Monitor</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0037B0',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1D4ED8',
+        'on-primary-container': '#FFFFFF',
+        'primary-tint': '#EFF4FF',
+        'on-primary-tint': '#002682',
+        'secondary': '#4D5B94',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#DCE1FF',
+        'on-secondary-container': '#1D2C63',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#690005',
+        'warning': '#9B4500',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDBCA',
+        'on-warning-container': '#532200',
+        'success': '#006D30',
+        'on-success': '#FFFFFF',
+        'success-container': '#C5FFCA',
+        'on-success-container': '#003916',
+        'surface': '#F8F9FC',
+        'surface-dim': '#E2E8F0',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F5F9',
+        'surface-container': '#E8EEF5',
+        'surface-container-high': '#DCE4EF',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'outline': '#64748B',
+        'outline-variant': '#CBD5E1',
+        'inverse-surface': '#1E293B',
+        'inverse-on-surface': '#F8FAFC',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body data-demo-page="map" class="bg-surface text-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top Navigation Bar (App Shell) -->
+  <header class="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-20">
+    <div class="max-w-[1440px] mx-auto px-gutter-xl flex items-center justify-between gap-gutter-xl">
+      <div class="flex items-center gap-gutter-xl">
+        <!-- Product Name -->
+        <div class="flex items-center gap-gutter-sm py-gutter-md">
+          <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true" data-original-icon="tunnel">circle</span>
+          <span class="font-headline text-title-lg text-on-surface whitespace-nowrap" data-design-text-token="title-lg">Tunnel Crack Monitor</span>
+        </div>
+
+        <!-- Primary Navigation Tabs -->
+        <nav aria-label="Primary navigation">
+          <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+            <div role="tablist" aria-label="Workspace views" class="flex items-center gap-gutter-xs">
+              <button role="tab" id="tab-runs" aria-selected="false" aria-controls="panel-runs" tabindex="-1" type="button" class="px-gutter-lg py-gutter-lg border-b-2 border-transparent text-on-surface-variant hover:text-on-surface hover:border-outline-variant font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Runs</span>
+              </button>
+              <button role="tab" id="tab-map" aria-selected="true" aria-controls="panel-map" tabindex="0" type="button" class="px-gutter-lg py-gutter-lg border-b-2 border-primary text-primary font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Map</span>
+              </button>
+              <button role="tab" id="tab-queue" aria-selected="false" aria-controls="panel-queue" tabindex="-1" type="button" class="px-gutter-lg py-gutter-lg border-b-2 border-transparent text-on-surface-variant hover:text-on-surface hover:border-outline-variant font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Queue</span>
+              </button>
+              <button role="tab" id="tab-health" aria-selected="false" aria-controls="panel-health" tabindex="-1" type="button" class="px-gutter-lg py-gutter-lg border-b-2 border-transparent text-on-surface-variant hover:text-on-surface hover:border-outline-variant font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Health</span>
+              </button>
+            </div>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Sample Data Indicator -->
+      <div class="flex items-center gap-gutter-md">
+        <!-- COMPONENT: badge-status -->
+        <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-surface-container-low text-on-surface-variant border border-outline-variant">
+          <span class="font-mono text-mono-sm uppercase tracking-wider" data-design-text-token="mono-sm">SAMPLE DATA</span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main id="panel-map" role="tabpanel" aria-labelledby="tab-map" class="flex-1 w-full max-w-[1440px] mx-auto px-gutter-xl py-gutter-lg flex flex-col gap-gutter-lg">
+
+    <!-- Run Header & Anchor/Position Line -->
+    <div class="flex flex-wrap items-center justify-between gap-gutter-lg border-b border-outline-variant pb-gutter-md">
+      <div class="flex flex-wrap items-baseline gap-gutter-md">
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Longitudinal Tunnel Surface View</h1>
+        <span id="map-run-label" class="font-mono text-mono-md tabular-nums text-primary bg-primary-tint px-gutter-sm py-gutter-xs rounded border border-outline-variant" data-design-text-token="mono-md"></span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-gutter-lg">
+        <span id="map-anchor" class="font-mono text-mono-sm text-on-surface bg-surface-container-low px-gutter-md py-gutter-xs rounded border border-outline-variant" data-design-text-token="mono-sm"></span>
+        <span id="map-summary" class="font-mono text-mono-sm tabular-nums text-on-surface-variant" data-design-text-token="mono-sm"></span>
+      </div>
+    </div>
+
+    <!-- Top Half: Tunnel Alignment Map -->
+    <section aria-labelledby="alignment-heading" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <h2 id="alignment-heading" class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Tunnel Alignment Plan (0–1000 m)</h2>
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Translucent circle radius = position error (± m). Click any dot to open crack detail.</span>
+        </div>
+        <span class="font-mono text-mono-sm tabular-nums text-on-surface-variant" data-design-text-token="mono-sm">Portal P1 (0 m) → Portal P2 (1000 m)</span>
+      </div>
+
+      <!-- SVG Alignment Map -->
+      <div class="w-full overflow-x-auto bg-surface border border-outline-variant rounded p-gutter-md">
+        <svg id="alignment-svg" viewBox="0 0 1200 220" class="w-full min-w-[900px] h-auto select-none" role="img" aria-label="Tunnel alignment map from 0 to 1000 metres with crack position error circles">
+          <!-- Chainage grid lines -->
+          <g stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4 4">
+            <line x1="60" y1="24" x2="60" y2="184"></line>
+            <line x1="330" y1="24" x2="330" y2="184"></line>
+            <line x1="600" y1="24" x2="600" y2="184"></line>
+            <line x1="870" y1="24" x2="870" y2="184"></line>
+            <line x1="1140" y1="24" x2="1140" y2="184"></line>
+          </g>
+
+          <!-- Chainage axis labels -->
+          <g fill="#475569" font-family="&#39;Red Hat Mono&#39;, monospace" font-size="12" text-anchor="middle">
+            <text x="60" y="206">0 m (P1)</text>
+            <text x="330" y="206">250 m</text>
+            <text x="600" y="206">500 m</text>
+            <text x="870" y="206">750 m</text>
+            <text x="1140" y="206">1000 m (P2)</text>
+          </g>
+
+          <!-- Tunnel alignment corridor & centerline -->
+          <path d="M 60 112 L 380 112 Q 580 112 740 86 L 1140 86" fill="none" stroke="#DCE4EF" stroke-width="26" stroke-linecap="round"></path>
+          <path d="M 60 112 L 380 112 Q 580 112 740 86 L 1140 86" fill="none" stroke="#475569" stroke-width="2"></path>
+
+          <!-- Surveyed Portal P1 anchor -->
+          <rect x="52" y="96" width="16" height="32" rx="2" fill="#0F172A"></rect>
+          <text x="60" y="84" fill="#0F172A" font-family="&#39;Red Hat Mono&#39;, monospace" font-size="12" font-weight="600" text-anchor="middle">P1</text>
+
+          <!-- Portal P2 marker -->
+          <rect x="1134" y="72" width="12" height="28" rx="2" fill="#64748B"></rect>
+          <text x="1140" y="62" fill="#475569" font-family="&#39;Red Hat Mono&#39;, monospace" font-size="12" text-anchor="middle">P2</text>
+
+          <!-- Crack dots + translucent error circles injected by script for exact sync -->
+          <g id="alignment-cracks"></g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Bottom Half: Unfolded Lining Coverage Chart + Crack Detail Drawer -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+      <!-- Unfolded Lining Coverage Chart -->
+      <section id="lining-section" aria-labelledby="lining-heading" class="lg:col-span-12 bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <h2 id="lining-heading" class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Unfolded Lining Coverage</h2>
+          <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">4 surface lanes · chainage 0–1000 m (250 m ticks)</span>
+        </div>
+
+        <div class="w-full overflow-x-auto bg-surface border border-outline-variant rounded p-gutter-md">
+          <svg id="lining-svg" viewBox="0 0 1200 310" class="w-full min-w-[900px] h-auto select-none" role="img" aria-label="Unfolded tunnel lining coverage chart across Ceiling, Wall L, Wall R, and Floor from 0 to 1000 metres">
+            <defs>
+              <!-- Diagonal hatch pattern for NOT INSPECTED segments -->
+              <pattern id="not-inspected-hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+                <rect width="8" height="8" fill="#F8F9FC"></rect>
+                <line x1="0" y1="0" x2="0" y2="8" stroke="#94A3B8" stroke-width="2"></line>
+              </pattern>
+            </defs>
+
+            <!-- Lane labels (left) -->
+            <g fill="#0F172A" font-family="&#39;Lato&#39;, sans-serif" font-size="13" font-weight="700">
+              <text x="12" y="48">Ceiling (C)</text>
+              <text x="12" y="108">Wall L (WL)</text>
+              <text x="12" y="168">Wall R (WR)</text>
+              <text x="12" y="228">Floor (F)</text>
+            </g>
+
+            <!-- Vertical 250 m tick grid lines -->
+            <g stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3 3">
+              <line x1="110" y1="16" x2="110" y2="262"></line>
+              <line x1="365" y1="16" x2="365" y2="262"></line>
+              <line x1="620" y1="16" x2="620" y2="262"></line>
+              <line x1="875" y1="16" x2="875" y2="262"></line>
+              <line x1="1130" y1="16" x2="1130" y2="262"></line>
+            </g>
+
+            <!-- Lane backgrounds & coverage segments injected by script -->
+            <g id="lining-lanes"></g>
+
+            <!-- Crack markers & labels injected by script -->
+            <g id="lining-cracks"></g>
+
+            <!-- Horizontal Chainage Axis -->
+            <line x1="110" y1="262" x2="1130" y2="262" stroke="#475569" stroke-width="1.5"></line>
+            <g fill="#475569" font-family="&#39;Red Hat Mono&#39;, monospace" font-size="12" text-anchor="middle">
+              <text x="110" y="286">0 m</text>
+              <text x="365" y="286">250 m</text>
+              <text x="620" y="286">500 m</text>
+              <text x="875" y="286">750 m</text>
+              <text x="1130" y="286">1000 m</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Explicit Legend -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-lg pt-gutter-sm border-t border-outline-variant">
+          <div class="flex flex-wrap items-center gap-gutter-lg">
+            <!-- Inspected vs Not Inspected -->
+            <div class="flex items-center gap-gutter-sm">
+              <span class="inline-block w-5 h-3.5 rounded-sm bg-surface-container-high border border-outline" aria-hidden="true"></span>
+              <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Inspected (no cracks unless marked)</span>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <svg width="20" height="14" class="rounded-sm border border-outline" aria-hidden="true">
+                <defs>
+                  <pattern id="legend-hatch" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+                    <rect width="6" height="6" fill="#F8F9FC"></rect>
+                    <line x1="0" y1="0" x2="0" y2="6" stroke="#94A3B8" stroke-width="1.5"></line>
+                  </pattern>
+                </defs>
+                <rect width="20" height="14" fill="url(#legend-hatch)"></rect>
+              </svg>
+              <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Not inspected</span>
+            </div>
+
+            <span class="text-outline-variant" aria-hidden="true">|</span>
+
+            <!-- Proposed Severity Classes (Color-blind safe + text labels) -->
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">S1–S3 proposed classes (human if reviewed, else size rule):</span>
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-primary-tint text-primary border border-outline-variant font-mono text-mono-sm" data-design-text-token="mono-sm">● S1</span>
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-warning-container text-on-warning-container border border-outline-variant font-mono text-mono-sm" data-design-text-token="mono-sm">▲ S2</span>
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-error-container text-on-error-container border border-outline-variant font-mono text-mono-sm" data-design-text-token="mono-sm">■ S3</span>
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-surface-container-low text-on-surface-variant border border-outline-variant font-mono text-mono-sm" data-design-text-token="mono-sm">◆ ? = no scale</span>
+            </div>
+          </div>
+
+          <div class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">
+            WL/WR/C/F = surface (Wall Left, Wall Right, Ceiling, Floor)
+          </div>
+        </div>
+      </section>
+
+      <!-- Crack Detail Panel (Opens when clicking a dot or marker) -->
+      <aside id="crack-detail-panel" aria-labelledby="detail-crack-id" hidden class="lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Crack detail</span>
+            <span id="detail-crack-id" class="font-mono text-mono-md text-primary" data-design-text-token="mono-md"></span>
+          </div>
+          <!-- COMPONENT: button-icon -->
+          <button id="close-detail-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close crack detail" class="inline-flex items-center justify-center p-gutter-xs rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <dl class="grid grid-cols-2 gap-y-gutter-md gap-x-gutter-lg">
+          <div>
+            <dt class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Position (error)</dt>
+            <dd id="detail-position" class="font-mono text-mono-md tabular-nums text-on-surface" data-design-text-token="mono-md"></dd>
+          </div>
+          <div>
+            <dt class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Surface</dt>
+            <dd id="detail-surface" class="font-mono text-mono-md text-on-surface" data-design-text-token="mono-md"></dd>
+          </div>
+          <div>
+            <dt class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Width (scale source)</dt>
+            <dd id="detail-width" class="font-mono text-mono-md tabular-nums text-on-surface" data-design-text-token="mono-md"></dd>
+          </div>
+          <div>
+            <dt class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Severity (proposed)</dt>
+            <dd id="detail-severity" class="font-mono text-mono-md text-on-surface" data-design-text-token="mono-md"></dd>
+          </div>
+          <div>
+            <dt class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Review status</dt>
+            <dd id="detail-review" class="font-body text-body-md text-on-surface" data-design-text-token="body-md"></dd>
+          </div>
+        </dl>
+
+        <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-md">
+          <!-- COMPONENT: button-primary -->
+          <button id="open-in-queue-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Open crack page</span>
+          </button>
+          <span id="detail-action-status" role="status" aria-live="polite" class="font-mono text-mono-sm text-primary hidden"></span>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+
+<script src="demo_data.js"></script>
+<script src="demo.js"></script>
+</body></html>

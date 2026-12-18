@@ -1,0 +1,16 @@
+// Tripod mounting stud
+// Smooth nominal 1/4-20 representation without helical threads.
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
+
+studDiameter = 6.35mm
+studLength = 11mm
+studThreadCallout = "1/4-20 UNC"
+studSketch = sketch(on = XY) {
+  profile = circle(center = [var 0mm, var 0mm], start = [var 3.175mm, var 0mm])
+  coincident([profile.center, ORIGIN])
+  horizontal([profile.center, profile.start])
+  diameter(profile) == studDiameter
+}
+export stud = extrude(region(segments = [studSketch.profile]), length = studLength, symmetric = true)
+  |> appearance(color = "#c5cacf", metalness = 85, roughness = 28)
+hide(studSketch)

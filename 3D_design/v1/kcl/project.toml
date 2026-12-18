@@ -1,0 +1,8 @@
+title = "tunnel-crack-v1-hardware"
+default_file = "main.kcl"
+
+[settings.meta]
+id = "8ee8a571-65e3-4982-ad29-6d6d30eb73bc"
+
+[zookeeper."zoo.dev"]
+conversation_ids = [ "c94e3069-91ed-42a3-aef4-634bb44191f5" ]
