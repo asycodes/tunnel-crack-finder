@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Product video stage</title>
+<!-- 1920x1080 stage for the product video. render(t) draws the frame at time t (seconds) from timeline.json.
+     All screens are concept designs with sample data. -->
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;700&family=Lato:wght@400;700;900&family=Red+Hat+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@300..600,0..1&display=block" rel="stylesheet">
+<link rel="stylesheet" href="stage.css">
+</head>
+<body>
+<div id="stage">
+  <!-- TITLE -->
+  <section class="scene dark" id="TITLE">
+    <div class="title-wrap">
+      <div class="brand"><span class="ms">radio_button_unchecked</span>Tunnel Crack Finder</div>
+      <h1>Finding and grading cracks<br>in low-light tunnels</h1>
+      <p class="sub">A wearable phone, two on-device AI models and a review platform</p>
+      <span class="pill">Design concept · sample data</span>
+    </div>
+  </section>
+
+  <!-- S1 problem -->
+  <section class="scene dark" id="S1">
+    <svg id="tunnel" viewBox="0 0 1920 1080" width="1920" height="1080"></svg>
+    <div class="chip" id="s1-crack" style="left:300px;top:640px"><span class="ms">show_chart</span>Crack</div>
+    <div class="chip warn" id="s1-spall" style="left:1330px;top:360px"><span class="ms">texture</span>Spalling</div>
+    <div class="problem-list" id="s1-list">
+      <div data-cue="spalling"><span class="ms">compare</span>Tell cracks from similar damage</div>
+      <div data-cue="graded"><span class="ms">stacked_bar_chart</span>Grade severity</div>
+      <div data-cue="located"><span class="ms">place</span>Record where each one is</div>
+    </div>
+    <div class="facts" id="s1-facts">
+      <div data-cue="one-kilometre"><b>1 km</b> tunnel</div>
+      <div data-cue="one-kilometre"><b>low</b> light</div>
+      <div data-cue="one-kilometre"><b>on foot</b></div>
+      <div data-cue="Satellite" class="nogps"><span class="ms">location_off</span>no satellite positioning inside</div>
+    </div>
+  </section>
+
+  <!-- S2 concept -->
+  <section class="scene light" id="S2">
+    <div class="tt-bg"></div>
+    <iframe id="tt" src="turntable.html?w=900&h=1000&r=2.75" width="900" height="1000"></iframe>
+    <div class="concept-list">
+      <h2>The concept</h2>
+      <div data-cue="harness"><span class="ms">smartphone</span><div><b>Phone on a chest harness</b><br>hands-free, quick-release, camera head turns to face a wall</div></div>
+      <div data-cue="LED"><span class="ms">light_mode</span><div><b>LED panel on the clamp</b><br>lights the lining; battery on the back strap</div></div>
+      <div data-cue="two AI models"><span class="ms">memory</span><div><b>Two AI models on the phone</b><br>a segmenter finds cracks; a vision-language model checks and grades them</div></div>
+      <div data-cue="review platform"><span class="ms">dashboard</span><div><b>Review platform</b><br>records, evidence, coverage and review</div></div>
+    </div>
+  </section>
+
+  <!-- S3 site set-up -->
+  <section class="scene dark" id="S3">
+    <div class="plate-wrap" id="s3-plate"><svg viewBox="0 0 220 220" width="330" height="330" id="plate-svg"></svg><p>Fiducial plate, 200 × 200 mm<br><span class="mono">concept · illustrative code</span></p></div>
+    <div class="s3-text" id="s3-text"><h2>Plates at surveyed positions</h2><p>Fixed once to both walls. Each detected plate resets the phone's position, so every crack gets a chainage with a stated error.</p></div>
+    <svg class="strip" id="s3-strip" viewBox="0 0 1700 340" width="1700" height="340"></svg>
+  </section>
+
+  <!-- S4 the walk -->
+  <section class="scene dark" id="S4">
+    <svg class="strip" id="s4-strip" viewBox="0 0 1700 340" width="1260" height="252"></svg>
+    <div class="legend4" id="s4-legend"><span><i class="sw cov"></i>surface seen (estimated)</span><span><i class="sw cone"></i>camera view, yaw −90°</span></div>
+    <div class="chip big" id="s4-passes"><span class="ms">sync_alt</span>2 passes recommended · not required</div>
+    <div class="chip big ok" id="s4-net"><span class="ms">wifi_off</span>No network needed during the walk</div>
+    <div class="alert-explain" id="s4-ex1"><span class="ms">vibration</span><div><b>Stage 1</b> · the segmenter sees a crack: vibration and sound at once</div></div>
+    <div class="alert-explain" id="s4-ex2"><span class="ms">notifications_active</span><div><b>Stage 2</b> · once it has passed: width, proposed severity and the VLM's crack check</div></div>
+    <div class="phone" id="s4-phone"><img data-k="precheck" src="assets/phone_precheck.png"><img data-k="run" src="assets/phone_run.png"><img data-k="alert" src="assets/phone_alert.png"></div>
+  </section>
+
+  <!-- S5 after the run -->
+  <section class="scene dark" id="S5">
+    <div class="phone" id="s5-phone"><img data-k="docked" src="assets/phone_docked.png" style="opacity:1"></div>
+    <div class="s5-steps" id="s5-steps">
+      <div data-cue="docked"><span class="ms">battery_charging_full</span>Docked at the entrance</div>
+      <div data-cue="finishes"><span class="ms">memory</span>Finishes postponed VLM work on the phone</div>
+      <div data-cue="uploads"><span class="ms">cloud_upload</span>Uploads records, evidence, audit frames, low-resolution video</div>
+    </div>
+    <div class="shot" id="s5-runs"><img src="assets/ui_runs.png"><div class="hl" id="s5-hl-cov"></div><div class="hl" id="s5-hl-tel"></div></div>
+  </section>
+
+  <!-- S6 review -->
+  <section class="scene light" id="S6">
+    <div class="viewport" id="s6-vp"></div>
+    <div class="vp-caption" id="s6-cap"></div>
+  </section>
+
+  <!-- S7 improvement -->
+  <section class="scene dark" id="S7">
+    <svg id="fly" viewBox="0 0 1200 900" width="1200" height="900"></svg>
+    <div class="phone" id="s7-phone"><img data-k="update" src="assets/phone_update.png" style="opacity:1"></div>
+  </section>
+
+  <!-- S8 status -->
+  <section class="scene dark" id="S8">
+    <div class="status">
+      <div class="card" data-cue="design concept"><h3><span class="ms">check_circle</span>Exists now</h3><ul><li>Design concept v2 with traced requirements</li><li>3D model of the harness and mount</li><li>Platform and phone screens with sample data</li></ul></div>
+      <div class="card" data-cue="no performance"><h3><span class="ms">hourglass_empty</span>Not yet</h3><ul><li>Recordings from a tunnel</li><li>Measured detection, speed and battery figures</li><li>A chosen and evaluated device</li></ul></div>
+      <div class="card" data-cue="next steps"><h3><span class="ms">arrow_forward</span>Next</h3><ul><li>Walking tests in a dark corridor</li><li>Answers to open requirement questions</li><li>Device evaluation for the G3 decision</li></ul></div>
+    </div>
+  </section>
+
+  <!-- END -->
+  <section class="scene dark" id="END">
+    <div class="title-wrap">
+      <div class="brand"><span class="ms">radio_button_unchecked</span>Tunnel Crack Finder</div>
+      <h1 style="font-size:64px">Concept design v2</h1>
+      <p class="mono repo">github.com/asycodes/tunnel-crack-finder</p>
+      <div class="credits">
+        <p>Voice: “Brian”, generated with ElevenLabs · elevenlabs.io</p>
+        <p>Music: “Wallpaper” by Kevin MacLeod (incompetech.com) · licensed under CC BY 4.0</p>
+        <p>All screens show sample data. No performance figures are claimed.</p>
+      </div>
+    </div>
+  </section>
+
+  <div id="hud-label"></div>
+  <div id="hud-badge">CONCEPT · SAMPLE DATA</div>
+  <div id="caption"><span></span></div>
+</div>
+<script src="stage.js"></script>
+</body>
+</html>

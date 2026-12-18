@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>v2 assembly turntable</title>
+<style>html,body{margin:0;background:transparent;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+// Turntable of the v2 assembly exported from Zoo (glTF, metres, Y up, -Z forward).
+// setAngle(deg) renders one frame synchronously, so frames can be captured deterministically.
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const q = new URLSearchParams(location.search);
+const W = +(q.get('w') || 960), H = +(q.get('h') || 1080);
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1);
+renderer.setSize(W, H);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x445566, 0.6));
+const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(-1.5, 2.5, -2.5); scene.add(key);
+
+const camera = new THREE.PerspectiveCamera(26, W / H, 0.05, 20);
+const target = new THREE.Vector3(0, 0.30, -0.05);
+const radius = +(q.get('r') || 2.0);
+const elev = 0.10;
+
+const rig = new THREE.Group(); scene.add(rig);
+window.setAngle = (deg) => {
+  const a = THREE.MathUtils.degToRad(deg);
+  // angle 0 = front view (camera on the -Z side, looking back at the chest)
+  camera.position.set(target.x + radius * Math.sin(a), target.y + elev, target.z - radius * Math.cos(a));
+  camera.lookAt(target);
+  renderer.render(scene, camera);
+  return true;
+};
+
+new GLTFLoader().load('assets/assembly.glb', (g) => {
+  const box = new THREE.Box3(), c = new THREE.Vector3();
+  let hidden = 0;
+  g.scene.traverse((o) => {
+    if (!o.isMesh) return;
+    box.setFromObject(o).getCenter(c);
+    if (c.x > 0.5 || c.z < -0.8) { o.visible = false; hidden++; }   // wall plate placed 1 m aside, 1.5 m ahead
+    if (o.material) { o.material.side = THREE.DoubleSide; }
+  });
+  rig.add(g.scene);
+  window.setAngle(0);
+  window.turntableReady = { hidden };
+}, undefined, (e) => { window.turntableReady = { error: String(e) }; });
+</script>
+</body></html>

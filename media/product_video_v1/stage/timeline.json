@@ -1,0 +1,417 @@
+{
+ "fps": 30,
+ "total": 185.385,
+ "frames": 5562,
+ "scenes": [
+  {
+   "id": "TITLE",
+   "label": "",
+   "start": 0.0,
+   "end": 4.0,
+   "cues": {}
+  },
+  {
+   "id": "S1",
+   "label": "The problem",
+   "start": 4.0,
+   "end": 32.735,
+   "voice_at": 4.7,
+   "voice_dur": 26.935,
+   "cues": {
+    "spalling": 7.654,
+    "graded": 8.688,
+    "located": 9.268,
+    "one-kilometre": 13.483,
+    "Satellite": 17.848,
+    "depends": 23.92
+   }
+  },
+  {
+   "id": "S2",
+   "label": "The concept",
+   "start": 32.735,
+   "end": 50.603,
+   "voice_at": 33.435,
+   "voice_dur": 16.068,
+   "cues": {
+    "harness": 4.555,
+    "LED": 6.784,
+    "two AI models": 8.897,
+    "review platform": 15.63
+   }
+  },
+  {
+   "id": "S3",
+   "label": "Workflow 1 \u00b7 Site set-up (once)",
+   "start": 50.603,
+   "end": 63.967,
+   "voice_at": 51.303,
+   "voice_dur": 11.564,
+   "cues": {
+    "small printed plates": 2.616,
+    "reference points": 7.817,
+    "stated error": 11.288
+   }
+  },
+  {
+   "id": "S4",
+   "label": "Workflow 2 \u00b7 The walk",
+   "start": 63.967,
+   "end": 93.956,
+   "voice_at": 64.667,
+   "voice_dur": 28.189,
+   "cues": {
+    "starts at the plate": 1.478,
+    "turns the camera head": 4.032,
+    "walks to the far end": 6.493,
+    "walks back": 8.258,
+    "Two passes": 11.985,
+    "When a crack": 15.12,
+    "second alert": 19.427,
+    "No network": 26.916
+   }
+  },
+  {
+   "id": "S5",
+   "label": "Workflow 3 \u00b7 After the run",
+   "start": 93.956,
+   "end": 113.635,
+   "voice_at": 94.656,
+   "voice_dur": 17.879,
+   "cues": {
+    "docked": 2.082,
+    "finishes": 3.103,
+    "uploads": 6.482,
+    "The platform estimates": 10.708,
+    "temperature": 15.619
+   }
+  },
+  {
+   "id": "S6",
+   "label": "Workflow 4 \u00b7 Review",
+   "start": 113.635,
+   "end": 149.336,
+   "voice_at": 114.335,
+   "voice_dur": 33.901,
+   "cues": {
+    "each run": 1.594,
+    "The map": 3.359,
+    "circle": 6.168,
+    "not seen": 11.346,
+    "review queue": 13.981,
+    "where a width": 19.45,
+    "doubts": 23.211,
+    "A reviewer": 24.976,
+    "miss audit": 28.796,
+    "count the cracks": 32.546
+   }
+  },
+  {
+   "id": "S7",
+   "label": "Workflow 5 \u00b7 Improvement (planned, P1)",
+   "start": 149.336,
+   "end": 165.579,
+   "voice_at": 150.036,
+   "voice_dur": 14.443,
+   "cues": {
+    "Every review": 0.7,
+    "train the next": 4.543,
+    "tested on archived": 6.575,
+    "Phones download": 9.524,
+    "every record keeps": 12.809
+   }
+  },
+  {
+   "id": "S8",
+   "label": "Status",
+   "start": 165.579,
+   "end": 178.385,
+   "voice_at": 166.279,
+   "voice_dur": 11.006,
+   "cues": {
+    "design concept": 1.211,
+    "no performance": 4.45,
+    "next steps": 6.818
+   }
+  },
+  {
+   "id": "END",
+   "label": "",
+   "start": 178.385,
+   "end": 185.385,
+   "cues": {}
+  }
+ ],
+ "captions": [
+  {
+   "text": "Concrete tunnel linings develop cracks.",
+   "start": 4.7,
+   "end": 7.529
+  },
+  {
+   "text": "Each one has to be found, told apart from similar damage such",
+   "start": 7.579,
+   "end": 11.477
+  },
+  {
+   "text": "as spalling, graded, and located, so that engineers can decide",
+   "start": 11.527,
+   "end": 15.668
+  },
+  {
+   "text": "what to repair. In a one-kilometre tunnel with little or no",
+   "start": 15.718,
+   "end": 19.418
+  },
+  {
+   "text": "light, this is done on foot.",
+   "start": 19.468,
+   "end": 21.798
+  },
+  {
+   "text": "Satellite positioning does not reach inside a tunnel,",
+   "start": 21.848,
+   "end": 24.77
+  },
+  {
+   "text": "so locations are hard to record, and the result depends on",
+   "start": 24.82,
+   "end": 28.404
+  },
+  {
+   "text": "what the inspector could see and note at the time.",
+   "start": 28.454,
+   "end": 32.035
+  },
+  {
+   "text": "This concept puts the inspection on a phone worn on the chest.",
+   "start": 33.435,
+   "end": 37.031
+  },
+  {
+   "text": "A harness holds the phone hands-free,",
+   "start": 37.081,
+   "end": 39.213
+  },
+  {
+   "text": "an LED panel lights the lining, and two AI models on the phone",
+   "start": 39.263,
+   "end": 43.161
+  },
+  {
+   "text": "find cracks and grade them while the inspector walks.",
+   "start": 43.211,
+   "end": 46.911
+  },
+  {
+   "text": "Everything they find goes to a review platform.",
+   "start": 46.961,
+   "end": 49.903
+  },
+  {
+   "text": "Before the first inspection, small printed plates are fixed to",
+   "start": 51.303,
+   "end": 54.852
+  },
+  {
+   "text": "the tunnel walls at surveyed positions.",
+   "start": 54.902,
+   "end": 57.302
+  },
+  {
+   "text": "They give the phone fixed reference points,",
+   "start": 57.352,
+   "end": 59.508
+  },
+  {
+   "text": "so every crack can be placed along the tunnel with a stated",
+   "start": 59.558,
+   "end": 62.224
+  },
+  {
+   "text": "error.",
+   "start": 62.274,
+   "end": 63.267
+  },
+  {
+   "text": "An inspection starts at the plate by the entrance.",
+   "start": 64.667,
+   "end": 67.241
+  },
+  {
+   "text": "The inspector turns the camera head to face one wall and walks",
+   "start": 67.291,
+   "end": 70.701
+  },
+  {
+   "text": "to the far end, then walks back, so the same setting faces the",
+   "start": 70.751,
+   "end": 74.636
+  },
+  {
+   "text": "other wall. Two passes are recommended,",
+   "start": 74.686,
+   "end": 77.678
+  },
+  {
+   "text": "not required. When a crack comes into view,",
+   "start": 77.728,
+   "end": 80.279
+  },
+  {
+   "text": "the phone alerts the inspector.",
+   "start": 80.329,
+   "end": 82.114
+  },
+  {
+   "text": "Once it has passed, a second alert gives its measured width,",
+   "start": 82.164,
+   "end": 85.713
+  },
+  {
+   "text": "a proposed severity, and the vision-language model's check of",
+   "start": 85.763,
+   "end": 88.894
+  },
+  {
+   "text": "whether it really is a crack.",
+   "start": 88.944,
+   "end": 90.833
+  },
+  {
+   "text": "No network is needed during the walk.",
+   "start": 90.883,
+   "end": 93.256
+  },
+  {
+   "text": "Back at the entrance, the phone is docked.",
+   "start": 94.656,
+   "end": 96.835
+  },
+  {
+   "text": "It finishes any model work it postponed during the walk,",
+   "start": 96.885,
+   "end": 100.121
+  },
+  {
+   "text": "then uploads the records, evidence images and a low-resolution",
+   "start": 100.171,
+   "end": 103.522
+  },
+  {
+   "text": "video. The platform estimates how much of each surface was",
+   "start": 103.572,
+   "end": 107.284
+  },
+  {
+   "text": "actually seen, and keeps the phone's temperature,",
+   "start": 107.334,
+   "end": 110.222
+  },
+  {
+   "text": "frame rate and battery for every run.",
+   "start": 110.272,
+   "end": 112.936
+  },
+  {
+   "text": "On the platform, each run shows its coverage.",
+   "start": 114.335,
+   "end": 116.944
+  },
+  {
+   "text": "The map places every crack along the tunnel,",
+   "start": 116.994,
+   "end": 119.417
+  },
+  {
+   "text": "with a circle for its position error and the plates the phone",
+   "start": 119.467,
+   "end": 122.714
+  },
+  {
+   "text": "detected. Surfaces that were not seen are marked as not",
+   "start": 122.764,
+   "end": 126.29
+  },
+  {
+   "text": "inspected. The review queue puts uncertain records first:",
+   "start": 126.34,
+   "end": 130.225
+  },
+  {
+   "text": "where the size rule and the model disagree,",
+   "start": 130.275,
+   "end": 133.035
+  },
+  {
+   "text": "where a width sits close to a severity limit,",
+   "start": 133.085,
+   "end": 135.902
+  },
+  {
+   "text": "or where the model doubts it is a crack.",
+   "start": 135.952,
+   "end": 138.561
+  },
+  {
+   "text": "A reviewer checks the evidence and confirms or corrects it.",
+   "start": 138.611,
+   "end": 142.219
+  },
+  {
+   "text": "A miss audit shows random full-resolution frames,",
+   "start": 142.269,
+   "end": 145.307
+  },
+  {
+   "text": "so reviewers can count the cracks the models did not find.",
+   "start": 145.357,
+   "end": 148.636
+  },
+  {
+   "text": "Every review becomes a label.",
+   "start": 150.036,
+   "end": 152.064
+  },
+  {
+   "text": "Reviewed records and audit frames train the next models,",
+   "start": 152.114,
+   "end": 155.501
+  },
+  {
+   "text": "which are tested on archived runs before release.",
+   "start": 155.551,
+   "end": 158.81
+  },
+  {
+   "text": "Phones download a new model set only when docked,",
+   "start": 158.86,
+   "end": 161.875
+  },
+  {
+   "text": "and every record keeps the version that produced it.",
+   "start": 161.925,
+   "end": 164.879
+  },
+  {
+   "text": "This is a design concept.",
+   "start": 166.279,
+   "end": 168.11
+  },
+  {
+   "text": "The screens use sample data, and no performance figures exist",
+   "start": 168.16,
+   "end": 171.326
+  },
+  {
+   "text": "yet. The next steps are walking tests in a dark corridor,",
+   "start": 171.376,
+   "end": 174.913
+  },
+  {
+   "text": "and answers to the open requirement questions.",
+   "start": 174.963,
+   "end": 177.685
+  }
+ ]
+}

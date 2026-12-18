@@ -1,0 +1,6 @@
+work/
+preview/
+out/*_master.mp4
+stage/tt_test_*.png
+__pycache__/
+stage/assets/assembly.glb

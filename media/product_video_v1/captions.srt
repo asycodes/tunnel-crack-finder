@@ -1,0 +1,216 @@
+1
+00:00:04,700 --> 00:00:07,529
+Concrete tunnel linings develop cracks.
+
+2
+00:00:07,579 --> 00:00:11,477
+Each one has to be found, told apart from similar damage such
+
+3
+00:00:11,527 --> 00:00:15,668
+as spalling, graded, and located, so that engineers can decide
+
+4
+00:00:15,718 --> 00:00:19,418
+what to repair. In a one-kilometre tunnel with little or no
+
+5
+00:00:19,468 --> 00:00:21,798
+light, this is done on foot.
+
+6
+00:00:21,848 --> 00:00:24,770
+Satellite positioning does not reach inside a tunnel,
+
+7
+00:00:24,820 --> 00:00:28,404
+so locations are hard to record, and the result depends on
+
+8
+00:00:28,454 --> 00:00:32,035
+what the inspector could see and note at the time.
+
+9
+00:00:33,435 --> 00:00:37,031
+This concept puts the inspection on a phone worn on the chest.
+
+10
+00:00:37,081 --> 00:00:39,213
+A harness holds the phone hands-free,
+
+11
+00:00:39,263 --> 00:00:43,161
+an LED panel lights the lining, and two AI models on the phone
+
+12
+00:00:43,211 --> 00:00:46,911
+find cracks and grade them while the inspector walks.
+
+13
+00:00:46,961 --> 00:00:49,903
+Everything they find goes to a review platform.
+
+14
+00:00:51,303 --> 00:00:54,852
+Before the first inspection, small printed plates are fixed to
+
+15
+00:00:54,902 --> 00:00:57,302
+the tunnel walls at surveyed positions.
+
+16
+00:00:57,352 --> 00:00:59,508
+They give the phone fixed reference points,
+
+17
+00:00:59,558 --> 00:01:02,224
+so every crack can be placed along the tunnel with a stated
+
+18
+00:01:02,274 --> 00:01:03,267
+error.
+
+19
+00:01:04,667 --> 00:01:07,241
+An inspection starts at the plate by the entrance.
+
+20
+00:01:07,291 --> 00:01:10,701
+The inspector turns the camera head to face one wall and walks
+
+21
+00:01:10,751 --> 00:01:14,636
+to the far end, then walks back, so the same setting faces the
+
+22
+00:01:14,686 --> 00:01:17,678
+other wall. Two passes are recommended,
+
+23
+00:01:17,728 --> 00:01:20,279
+not required. When a crack comes into view,
+
+24
+00:01:20,329 --> 00:01:22,114
+the phone alerts the inspector.
+
+25
+00:01:22,164 --> 00:01:25,713
+Once it has passed, a second alert gives its measured width,
+
+26
+00:01:25,763 --> 00:01:28,894
+a proposed severity, and the vision-language model's check of
+
+27
+00:01:28,944 --> 00:01:30,833
+whether it really is a crack.
+
+28
+00:01:30,883 --> 00:01:33,256
+No network is needed during the walk.
+
+29
+00:01:34,656 --> 00:01:36,835
+Back at the entrance, the phone is docked.
+
+30
+00:01:36,885 --> 00:01:40,121
+It finishes any model work it postponed during the walk,
+
+31
+00:01:40,171 --> 00:01:43,522
+then uploads the records, evidence images and a low-resolution
+
+32
+00:01:43,572 --> 00:01:47,284
+video. The platform estimates how much of each surface was
+
+33
+00:01:47,334 --> 00:01:50,222
+actually seen, and keeps the phone's temperature,
+
+34
+00:01:50,272 --> 00:01:52,936
+frame rate and battery for every run.
+
+35
+00:01:54,335 --> 00:01:56,944
+On the platform, each run shows its coverage.
+
+36
+00:01:56,994 --> 00:01:59,417
+The map places every crack along the tunnel,
+
+37
+00:01:59,467 --> 00:02:02,714
+with a circle for its position error and the plates the phone
+
+38
+00:02:02,764 --> 00:02:06,290
+detected. Surfaces that were not seen are marked as not
+
+39
+00:02:06,340 --> 00:02:10,225
+inspected. The review queue puts uncertain records first:
+
+40
+00:02:10,275 --> 00:02:13,035
+where the size rule and the model disagree,
+
+41
+00:02:13,085 --> 00:02:15,902
+where a width sits close to a severity limit,
+
+42
+00:02:15,952 --> 00:02:18,561
+or where the model doubts it is a crack.
+
+43
+00:02:18,611 --> 00:02:22,219
+A reviewer checks the evidence and confirms or corrects it.
+
+44
+00:02:22,269 --> 00:02:25,307
+A miss audit shows random full-resolution frames,
+
+45
+00:02:25,357 --> 00:02:28,636
+so reviewers can count the cracks the models did not find.
+
+46
+00:02:30,036 --> 00:02:32,064
+Every review becomes a label.
+
+47
+00:02:32,114 --> 00:02:35,501
+Reviewed records and audit frames train the next models,
+
+48
+00:02:35,551 --> 00:02:38,810
+which are tested on archived runs before release.
+
+49
+00:02:38,860 --> 00:02:41,875
+Phones download a new model set only when docked,
+
+50
+00:02:41,925 --> 00:02:44,879
+and every record keeps the version that produced it.
+
+51
+00:02:46,279 --> 00:02:48,110
+This is a design concept.
+
+52
+00:02:48,160 --> 00:02:51,326
+The screens use sample data, and no performance figures exist
+
+53
+00:02:51,376 --> 00:02:54,913
+yet. The next steps are walking tests in a dark corridor,
+
+54
+00:02:54,963 --> 00:02:57,685
+and answers to the open requirement questions.
+
